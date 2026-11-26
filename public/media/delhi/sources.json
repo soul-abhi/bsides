@@ -1,0 +1,85 @@
+{
+  "retrievedAt": "2026-11-26T04:34:36.616895+00:00",
+  "bounds": [
+    77.2,
+    28.615,
+    77.23,
+    28.643
+  ],
+  "sources": [
+    {
+      "file": "centre-0.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.2,28.615,77.215,28.629",
+      "sha256": "d1dc1d8c583a854ebe5eafcf07dd25dc3cdd1bd9dc8f3c4e712c4e27e5cd400c"
+    },
+    {
+      "file": "centre-1.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.215,28.615,77.23,28.629",
+      "sha256": "01f07a0267e3ada32efd221c251245b4dbb8a9f61c897e4fec5196386fe41e62"
+    },
+    {
+      "file": "centre-2.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.2,28.629,77.215,28.643",
+      "sha256": "c0499d93e0d46595b78f9f05d0e4141157b7bb703956ff4a0d9bbb4a10dc3441"
+    },
+    {
+      "file": "centre-3.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.215,28.629,77.23,28.643",
+      "sha256": "1ac1c5d8a6354703dfc105763455410da63fe79c99b7e8e6e1708c8c624a7c8f"
+    },
+    {
+      "file": "blue-line.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/447209/full",
+      "sha256": "868dfbff1a294f7052bbbf23bc08f347f94b62553667568122e98e1d1dfca8e9"
+    },
+    {
+      "file": "yellow-line.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/447210/full",
+      "sha256": "9a511e2875b4b934ef07b635ea76d83421c4068057c55f00bc7c27d2b2401348"
+    },
+    {
+      "file": "violet-line.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/2535797/full",
+      "sha256": "4eab9564de03bc66e17f58f6cf852ad145760ae38380799dde527b9ea5c3a930"
+    },
+    {
+      "file": "airport-express.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/2535798/full",
+      "sha256": "3f8464732110ef45fb7f1283d7be2d128697d7e5ca53665458aea42843eeaaf9"
+    },
+    {
+      "file": "delhi-boundary.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/1942586/full",
+      "sha256": "543c227b4d39251c974656fe76dcd30c360dbb8251cfa98947d04960923e7bff"
+    }
+  ],
+  "overviewRoads": {
+    "source": "Public OpenStreetMap Overpass extract reused from the existing local map renderer",
+    "bounds": [
+      76.98,
+      28.49,
+      77.44,
+      28.79
+    ],
+    "sha256": "dd514d5161a8835da0d6ca164df863e15d529e92f296174b8d4846f449a3e99d"
+  },
+  "processing": {
+    "qgis": "3.40.6",
+    "blender": "4.3.2",
+    "blenderGIS": "2.2.14",
+    "heightReport": {
+      "buildings": 2547,
+      "heights": {
+        "estimated-default": 2249,
+        "estimated-from-levels": 284,
+        "osm-height": 14
+      },
+      "overviewRoads": 105888,
+      "metroRoutes": 4,
+      "boundaryAreaKm2": 1482.43,
+      "skipped": {
+        "invalid-or-tiny": 5
+      }
+    }
+  }
+}

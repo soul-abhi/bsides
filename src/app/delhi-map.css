@@ -1,0 +1,114 @@
+.delhi-event-map { margin: 42px 0 0; }
+.delhi-event-map__canvas { position: relative; overflow: hidden; background: var(--signal-bg); border-block: 1px solid var(--signal-rule); }
+.delhi-event-map__image { display: block; width: 100%; height: auto; }
+.delhi-event-map__heading { position: absolute; top: 30px; left: 30px; display: grid; gap: 8px; color: var(--signal-muted); }
+.delhi-event-map__heading > span { font-size: 10px; letter-spacing: 0.12em; }
+.delhi-event-map__heading > strong { color: var(--signal); font: 300 clamp(44px, 6vw, 78px)/1 var(--signal-serif); letter-spacing: -0.04em; }
+.delhi-event-map__north { position: absolute; top: 30px; right: 30px; color: var(--signal-muted); font-size: 12px; }
+.delhi-event-map__landmark { position: absolute; display: flex; align-items: center; gap: 9px; transform: translate(-3px, -3px); color: var(--signal-muted); font-size: 10px; line-height: 1; padding: 4px; background: rgb(6 9 6 / 80%); white-space: nowrap; }
+.delhi-event-map__landmark > span { width: 5px; height: 5px; background: var(--signal-muted); border-radius: 50%; flex-shrink: 0; }
+.delhi-event-map__event { position: absolute; }
+.delhi-event-map__pin { position: absolute; width: 42px; height: 42px; transform: translate(-50%, -50%); border: 1px solid rgb(199 239 191 / 50%); border-radius: 50%; display: grid; place-items: center; }
+.delhi-event-map__pin::before { content: ""; position: absolute; inset: -13px; border: 1px solid rgb(199 239 191 / 20%); border-radius: 50%; }
+.delhi-event-map__pin > span { width: 12px; height: 12px; background: var(--signal); border: 3px solid var(--signal-bg); border-radius: 50%; outline: 1px solid var(--signal); }
+.delhi-event-map__event-label { position: absolute; top: -49px; left: 46px; width: 258px; display: grid; gap: 9px; padding: 17px 20px; background: rgb(6 9 6 / 96%); border-left: 2px solid var(--signal); }
+.delhi-event-map__event-label::before { content: ""; position: absolute; top: 49px; right: 100%; width: 26px; height: 1px; background: var(--signal); }
+.delhi-event-map__event-label > .signal-eyebrow { font-size: 10px; color: var(--signal-muted); }
+.delhi-event-map__event-label > strong { color: var(--signal); font: 400 36px/1.1 var(--signal-serif); letter-spacing: -0.025em; }
+.delhi-event-map__event-label > span:last-child { color: var(--signal-body); font-size: 12px; }
+.delhi-event-map__city-note { position: absolute; bottom: 28px; left: 30px; font-size: 10px; letter-spacing: 0.09em; color: var(--signal-muted); }
+.delhi-event-map__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 16px; font-size: 11px; color: var(--signal-muted); line-height: 1.85; }
+.delhi-event-map__caption a { text-decoration: underline; text-underline-offset: 3px; }
+.delhi-event-map__details { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--signal-rule); }
+.delhi-event-map__details > p { display: grid; gap: 8px; color: var(--signal-text); font-size: 15px; }
+.delhi-event-map__details .signal-eyebrow, .delhi-event-map__status { color: var(--signal-muted); font-size: 11px; }
+
+@media (max-width: 900px) {
+  .delhi-event-map__event-label { left: 38px; width: 222px; padding-inline: 16px; }
+  .delhi-event-map__event-label::before { width: 18px; }
+  .delhi-event-map__event-label > strong { font-size: 32px; }
+}
+
+@media (max-width: 640px) {
+  .delhi-event-map { margin-top: 30px; }
+  .delhi-event-map__heading { display: none; }
+  .delhi-event-map__north { top: 16px; right: 14px; font-size: 10px; }
+  .delhi-event-map__landmark { font-size: 0; gap: 0; padding: 2px; background: none; }
+  .delhi-event-map__event-label { top: -105px; left: 0; transform: translateX(-50%); width: 204px; padding: 12px 15px; gap: 6px; border-left: 0; border-bottom: 1px solid var(--signal); }
+  .delhi-event-map__event-label::before { top: auto; bottom: -9px; left: 50%; width: 1px; height: 9px; }
+  .delhi-event-map__event-label > .signal-eyebrow { font-size: 9px; }
+  .delhi-event-map__event-label > strong { font-size: 29px; }
+  .delhi-event-map__event-label > span:last-child { font-size: 11px; }
+  .delhi-event-map__pin { width: 30px; height: 30px; }
+  .delhi-event-map__pin::before { inset: -8px; }
+  .delhi-event-map__city-note { display: none; }
+  .delhi-event-map__caption { font-size: 11px; }
+}
+
+.metro-journey { --journey-height: min(780px, calc(100svh - 48px)); margin-top: 42px; }
+.metro-journey .delhi-event-map { margin-top: 0; }
+.metro-journey__stage { display: none; position: sticky; top: 24px; height: var(--journey-height); min-height: 420px; overflow: hidden; isolation: isolate; background: var(--signal-bg); border: 1px solid var(--signal-rule-strong); }
+.metro-journey[data-enhanced="true"] { height: calc(var(--journey-height) + 340svh); }
+.metro-journey[data-enhanced="true"] .metro-journey__fallback { display: none; }
+.metro-journey[data-enhanced="true"] .metro-journey__stage { display: block; }
+.metro-journey__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.metro-journey__toolbar { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 24px; color: var(--signal-muted); background: linear-gradient(var(--signal-bg), rgb(6 9 6 / 76%), transparent); }
+.metro-journey__toolbar > span { font-size: 10px; letter-spacing: 0.09em; }
+.metro-journey__toolbar > div { display: flex; gap: 24px; }
+.metro-journey__toolbar button, .metro-journey__toolbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 11px; cursor: pointer; color: var(--signal); }
+.metro-journey__toolbar button { color: var(--signal-muted); }
+.metro-journey__caption { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 64px 28px 24px; pointer-events: none; background: linear-gradient(transparent, rgb(6 9 6 / 84%) 45%, var(--signal-bg)); }
+.metro-journey__story { max-width: 460px; }
+.metro-journey__story > .signal-eyebrow { color: var(--signal-muted); font-size: 10px; }
+.metro-journey__story > h3 { margin: 8px 0; font: 300 clamp(32px, 4vw, 52px)/1.05 var(--signal-serif); letter-spacing: -0.025em; color: var(--signal-text); }
+.metro-journey__story > p { font-size: 12px; line-height: 1.8; color: var(--signal-body); max-width: 380px; }
+.metro-journey__route { flex: 0 1 450px; pointer-events: auto; }
+.metro-journey__route ol { position: relative; display: flex; }
+.metro-journey__route ol::before, .metro-journey__route ol::after { content: ""; position: absolute; top: 15px; left: 8%; width: 84%; height: 1px; background: var(--signal-rule-strong); }
+.metro-journey__route ol::after { background: var(--signal); transform: scaleX(var(--journey-progress, 0)); transform-origin: left; }
+.metro-journey__route li { flex: 1; z-index: 1; }
+.metro-journey__route button { display: flex; width: 100%; min-height: 52px; flex-direction: column; align-items: center; gap: 12px; padding-top: 10px; font-size: 9px; color: var(--signal-muted); cursor: pointer; }
+.metro-journey__stop { width: 11px; height: 11px; border: 1px solid var(--signal-muted); background: var(--signal-bg); border-radius: 50%; }
+.metro-journey__route button[aria-current] { color: var(--signal); }
+.metro-journey__route button[aria-current] .metro-journey__stop { background: var(--signal); border-color: var(--signal); }
+.metro-journey__board { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; opacity: 0; color: var(--signal); text-align: center; pointer-events: none; container-type: inline-size; }
+.metro-journey__board > span { font-size: clamp(8px, 3.1cqw, 12px); line-height: 1.4; letter-spacing: 0.1em; }
+.metro-journey__board > strong { font: 400 clamp(23px, 10cqw, 60px)/1 var(--signal-serif); letter-spacing: -0.03em; }
+.metro-journey__board > em { font: 300 italic clamp(26px, 12cqw, 76px)/1.1 var(--signal-serif); letter-spacing: -0.03em; }
+.metro-journey__board > span:last-child { margin-top: 4px; color: var(--signal-body); letter-spacing: 0; }
+.metro-journey__fallback-note, .metro-journey__disclaimer { font-size: 11px; line-height: 1.85; color: var(--signal-muted); margin-top: 16px; }
+.metro-journey__disclaimer a { text-decoration: underline; text-underline-offset: 3px; }
+.metro-journey__replay { min-height: 44px; margin-left: 18px; color: var(--signal); font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.metro-journey:focus-visible, .metro-journey__replay:focus-visible, .metro-journey__toolbar button:focus-visible, .metro-journey__toolbar a:focus-visible, .metro-journey__route button:focus-visible, #delhi-announcement:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .metro-journey__caption { flex-direction: column; align-items: stretch; gap: 18px; }
+  .metro-journey__route { flex-basis: auto; max-width: 460px; width: 100%; }
+  .metro-journey__story > p { max-width: 480px; }
+}
+
+@media (max-width: 640px) {
+  .metro-journey { margin-top: 30px; --journey-height: calc(100svh - 32px); }
+  .metro-journey__stage { top: 16px; }
+  .metro-journey__toolbar { padding: 5px 12px; gap: 8px; }
+  .metro-journey__toolbar > span { display: none; }
+  .metro-journey__toolbar > div { width: 100%; justify-content: space-between; gap: 8px; }
+  .metro-journey__toolbar button, .metro-journey__toolbar a { font-size: 10px; }
+  .metro-journey__caption { padding: 56px 16px 12px; gap: 12px; }
+  .metro-journey__story > h3 { font-size: 36px; margin: 6px 0; }
+  .metro-journey__story > p { font-size: 11px; }
+  .metro-journey__route button { font-size: 8px; gap: 10px; min-height: 47px; }
+}
+
+@media (max-height: 540px) and (min-width: 641px) {
+  .metro-journey__stage { min-height: 280px; }
+  .metro-journey__caption { padding-top: 28px; }
+  .metro-journey__story > h3 { font-size: 29px; }
+  .metro-journey__story > p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-journey[data-enhanced="true"] { height: auto; }
+  .metro-journey[data-enhanced="true"] .metro-journey__stage { display: none; }
+  .metro-journey[data-enhanced="true"] .metro-journey__fallback { display: block; }
+}

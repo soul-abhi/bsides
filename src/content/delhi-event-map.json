@@ -1,0 +1,24 @@
+{
+  "image": "/media/delhi-street-map.webp",
+  "width": 1440,
+  "height": 1080,
+  "west": 76.98,
+  "east": 77.44,
+  "north": 28.79,
+  "south": 28.49,
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "event": {
+    "name": "BSides Delhi",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "venue": "Venue to be announced",
+    "note": "Illustrative city marker, not a confirmed venue."
+  },
+  "landmarks": [
+    { "name": "North Campus", "latitude": 28.688, "longitude": 77.21 },
+    { "name": "Old Delhi", "latitude": 28.6562, "longitude": 77.241 },
+    { "name": "Dwarka", "latitude": 28.5921, "longitude": 77.046 },
+    { "name": "Mehrauli", "latitude": 28.5244, "longitude": 77.1855 }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "retrievedAt": "2026-11-26T04:58:25.228968+00:00",
+  "sources": [
+    {
+      "file": "corridor-0.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.235,28.615,77.25,28.631",
+      "sha256": "d2edba6d0a61621c98ce838e32ef4246e6c3f624fc732d41b69172caebd5305e"
+    },
+    {
+      "file": "corridor-1.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.25,28.615,77.265,28.631",
+      "sha256": "d14df7569ebab446dd0816e18b0c6edc13de7d61948505aa2a46e3d3e7dccc60"
+    },
+    {
+      "file": "corridor-2.osm",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.265,28.615,77.28,28.631",
+      "sha256": "bcaf4b9ef62c6ddd04b61e6bcb2ed266f29b7f72e23431b4a0a0e19f76a384e7"
+    }
+  ],
+  "blueRoute": {
+    "url": "https://api.openstreetmap.org/api/0.6/relation/447209/full",
+    "sha256": "868dfbff1a294f7052bbbf23bc08f347f94b62553667568122e98e1d1dfca8e9"
+  },
+  "report": {
+    "buildings": 785,
+    "roads": 961,
+    "waterSegments": 2,
+    "skippedBuildings": 0,
+    "trackWay": 43766190,
+    "trackLength": 2247.09,
+    "stations": [
+      {
+        "name": "Supreme Court",
+        "osmId": 554257824,
+        "position": [
+          2377.165,
+          991.239
+        ],
+        "distance": 344.622
+      },
+      {
+        "name": "Indraprastha",
+        "osmId": 554257831,
+        "position": [
+          3070.943,
+          1297.08
+        ],
+        "distance": 1133.03
+      }
+    ]
+  }
+}

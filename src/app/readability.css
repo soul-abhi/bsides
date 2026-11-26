@@ -1,0 +1,101 @@
+/* Keep the reference composition, but give meaningful copy and controls a readable scale. */
+:root {
+  --reading-size: 15px;
+  --control-size: 13px;
+  --annotation-size: 11px;
+}
+
+.signal-brand > span { font-size: 12px; }
+.signal-nav__links a, .signal-footer__bottom nav a { font-size: var(--control-size); }
+.signal-nav__links a { padding-block: 12px; }
+.signal-button, .signal-button--small, .signal-text-link { font-size: var(--control-size); }
+.signal-button--small { min-height: 44px; }
+.signal-menu { min-width: 44px; min-height: 44px; }
+.signal-hero__coordinates, .signal-hero__binary, .signal-hero__scope { font-size: var(--annotation-size); }
+.signal-hero__scope { max-width: 100%; text-wrap: balance; }
+.signal-hero__message > p { max-width: 650px; font-size: var(--reading-size); line-height: 1.8; }
+.cicada-ascii__controls { font-size: 12px; }
+.cicada-ascii__controls button { min-width: 44px; min-height: 44px; }
+.signal-readout dt, .signal-readout dd > span { font-size: var(--annotation-size); }
+.signal-readout dd > span { display: block; margin: 8px 0 0; }
+.signal-readout__organiser dd { font-size: var(--control-size); }
+.signal-section__label, .signal-eyebrow, .signal-scope-note__label { font-size: var(--annotation-size); }
+.signal-prose, .signal-section__intro > p, .signal-community__detail > p,
+.signal-stage-detail__objective, .signal-stage-detail__description,
+.signal-round__description, .signal-schedule__intro > p,
+.signal-schedule__description, .signal-rules__list p { font-size: var(--reading-size); line-height: 1.85; }
+.signal-section__intro > p { max-width: 430px; }
+.signal-caption, .signal-scope-note { font-size: 14px; line-height: 1.85; }
+.signal-footnote, .signal-schedule__intro > .signal-footnote { font-size: 12px; line-height: 1.85; }
+.signal-facts dt, .signal-stage__number, .signal-system-list { font-size: var(--annotation-size); }
+.signal-facts > div { min-width: 0; }
+.signal-facts dt { max-width: 150px; }
+.signal-stage { min-height: 60px; font-size: 14px; }
+.signal-stage > span:nth-child(2) { min-width: 0; }
+.signal-stage-detail { min-height: 305px; padding-bottom: 24px; }
+.signal-mission__controls { font-size: 12px; gap: 12px; }
+.signal-mission__controls button { min-height: 44px; }
+.signal-community__programme, .signal-community__cities button { font-size: var(--control-size); }
+.signal-community__programme { flex-wrap: wrap; }
+.signal-community__cities { gap: 0 24px; }
+.signal-community__detail > p { min-height: 112px; }
+.signal-community__network[data-motion-active="false"] .signal-map__pulse,
+.signal-community__network[data-motion-active="false"] .signal-community__link { animation-play-state: paused; }
+.signal-map__meta, .signal-community__coordinates { font-size: 10px; flex-wrap: wrap; gap: 8px 16px; }
+.signal-map__node .signal-map__node-label { font-size: 10px; letter-spacing: 0.035em; }
+.signal-round__date, .signal-round__bottom, .signal-range ul { font-size: var(--control-size); }
+.signal-round__description { min-height: 150px; }
+.signal-round__bottom { flex-wrap: wrap; align-items: center; }
+.signal-schedule__number, .signal-schedule__date { font-size: var(--annotation-size); }
+.signal-footer__credit, .signal-footer__disclaimer { font-size: 12px; }
+.signal-footer__disclaimer p { max-width: 550px; }
+
+@media (max-width: 1100px) {
+  .signal-nav__links { gap: 20px; }
+  .signal-nav__links a { font-size: 12px; }
+  .signal-stage { gap: 16px; }
+  .signal-facts > div { flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 900px) {
+  .signal-section__intro { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .signal-section__intro > p { max-width: 650px; }
+  .signal-community__network { grid-template-columns: 1fr; gap: 32px; }
+  .signal-community__map { max-width: 720px; width: 100%; }
+  .signal-community__detail > p { min-height: 0; max-width: 650px; }
+  .signal-mission__grid { grid-template-columns: 1fr; gap: 38px; }
+  .signal-stage-detail { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --reading-size: 14px; }
+  .signal-brand > span { font-size: 10px; }
+  .signal-nav .signal-button--small { min-height: 44px; padding-inline: 12px; gap: 12px; font-size: 12px; }
+  .signal-menu { min-width: 44px; min-height: 44px; }
+  .signal-hero__coordinates { font-size: 10px; }
+  .signal-hero__binary { font-size: 10px; max-width: 100%; white-space: normal; mask-image: none; }
+  .signal-hero__message > p { max-width: 440px; }
+  .signal-hero__actions { flex-wrap: wrap; justify-content: center; gap: 18px 24px; }
+  .signal-hero__scope { font-size: 10px; line-height: 1.8; }
+  .signal-readout dt { font-size: 10px; }
+  .signal-readout__organiser dd { font-size: 13px; }
+  .signal-section__label { flex-wrap: wrap; gap: 8px 20px; font-size: 10px; }
+  .signal-section__label > span:last-child { text-align: left; }
+  .signal-community__programme { font-size: 12px; }
+  .signal-community__coordinates { flex-direction: column; font-size: 10px; }
+  .signal-community__map .signal-map__meta { font-size: 10px; }
+  .signal-community__registry > .signal-eyebrow { font-size: 11px; }
+  .signal-map__node .signal-map__node-label { font-size: 11px; letter-spacing: 0; }
+  .signal-stage { min-height: 56px; }
+  .signal-round__description { min-height: 0; }
+  .signal-footer__bottom nav a { font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+  .signal-nav__inner { padding-inline: 16px; gap: 8px; }
+  .signal-brand { font-size: 25px; }
+  .signal-brand > span { font-size: 9px; }
+  .signal-nav .signal-button--small { gap: 8px; padding-inline: 8px; font-size: 11px; }
+  .signal-facts { gap: 10px; }
+  .signal-facts dt { font-size: 10px; }
+}

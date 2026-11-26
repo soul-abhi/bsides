@@ -1,0 +1,13 @@
+{
+  "image": "/media/delhi-satellite.webp",
+  "width": 1440,
+  "height": 1296,
+  "west": 76.96,
+  "east": 77.46,
+  "north": 28.83,
+  "south": 28.435,
+  "year": 2016,
+  "source": "https://tiles.maps.eox.at/",
+  "layer": "s2cloudless_3857",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
