@@ -1,8 +1,8 @@
 .root {
   width: 100%;
   overflow-x: clip;
-  background: #000;
-  color: #e2e7ec;
+  background: var(--signal-surface);
+  color: var(--signal-text);
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
@@ -13,6 +13,7 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
+  background: #000;
 }
 
 .stage::after {
@@ -67,7 +68,7 @@
   margin-left: 16px;
   font-size: 10px;
   letter-spacing: 0.1em;
-  color: #9da8b3;
+  color: var(--signal-muted);
 }
 
 .skip {
@@ -90,7 +91,7 @@
   justify-content: space-between;
   font-size: 9px;
   letter-spacing: 0.1em;
-  color: #9da8b3;
+  color: var(--signal-muted);
   z-index: 10;
 }
 
@@ -108,7 +109,7 @@
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #9da8b3;
+  color: var(--signal-muted);
 }
 
 .copy h2 {
@@ -117,20 +118,20 @@
   font-weight: 300;
   font-family: var(--font-cormorant), serif;
   letter-spacing: -0.03em;
-  color: #e2e7ec;
+  color: var(--signal);
   max-width: 720px;
 }
 
 .detail {
   font-size: 14px;
   line-height: 1.7;
-  color: #b3bfae;
+  color: var(--signal-body);
   max-width: 520px;
 }
 
 .attribution {
   font-size: 10px;
-  color: #9da8b3;
+  color: var(--signal-muted);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -139,7 +140,7 @@
   max-width: 1344px;
   margin-inline: auto;
   padding: clamp(70px, 8.8vw, 128px) 48px;
-  border-top: 1px solid rgba(199, 239, 191, 0.16);
+  border-top: 1px solid var(--signal-rule);
 }
 
 .notes .eyebrow {
@@ -152,7 +153,7 @@
   font-weight: 400;
   font-family: var(--font-cormorant), serif;
   letter-spacing: -0.035em;
-  color: #f0f4ee;
+  color: var(--signal);
   white-space: pre-line;
   margin-bottom: 32px;
 }
@@ -163,17 +164,17 @@
   gap: 48px;
   font-size: 14px;
   line-height: 1.95;
-  color: #b3bfae;
+  color: var(--signal-body);
 }
 
 .notesGrid a {
-  color: #c7efbf;
-  border-bottom: 1px solid rgba(199, 239, 191, 0.36);
+  color: var(--signal);
+  border-bottom: 1px solid var(--signal-rule-strong);
   text-decoration: none;
 }
 
 .notesGrid a:hover {
-  border-color: #c7efbf;
+  border-color: var(--signal);
 }
 
 @media (max-width: 1440px) {

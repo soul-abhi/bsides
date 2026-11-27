@@ -21,7 +21,7 @@ function stairs(b: BlueprintBuilder, x: number, z0: number, z1: number, y0: numb
 }
 
 function distantStation() {
-  const b = new BlueprintBuilder("station:distant-envelope", "#929da7");
+  const b = new BlueprintBuilder("station:distant-envelope", "#999999");
   b.box([16.2, 0.4, 166], [9.9, 1.05, 0]);
   b.box([4.4, 0.4, 166], [-6.45, 1.05, 0]);
   for (let i = 0; i < 24; i++) {
@@ -42,7 +42,7 @@ function distantStation() {
 }
 
 export function createMetroStation(index: number) {
-  const b = new BlueprintBuilder(`station:${STATIONS[index].name}`, "#b8c1ca");
+  const b = new BlueprintBuilder(`station:${STATIONS[index].name}`, "#bababa");
   const floor = 1.25;
   // Side platform with an actual stairwell void in its floor.
   b.box([9.7, 0.4, 166], [6.65, floor - 0.2, 0]);
@@ -139,7 +139,7 @@ export function createMetroStation(index: number) {
     root.add(signPlane(nameTexture, 3.7, 0.86, [8.8, 4.8, z]));
     root.add(signPlane(signTexture([{ text: "1", size: 100 }], 160, 180), 0.65, 0.75, [4.1, 5, z]));
   }
-  const display = new BlueprintBuilder("passenger-information-display", "#f4f5f7");
+  const display = new BlueprintBuilder("passenger-information-display", "#f5f5f5");
   display.roundedPanel(5.6, 2.1, 0.27, [5.6, 4.8, 29], 0.12);
   for (const x of [3.8, 7.4]) {
     display.box([0.055, 3.1, 0.065], [x, 7.35, 29]);

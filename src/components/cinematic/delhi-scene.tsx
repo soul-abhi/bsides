@@ -30,13 +30,13 @@ function BlueprintAsset({ url, kind, center }: { url: string; kind: "overview" |
     const materials: (MeshBasicMaterial | LineBasicMaterial)[] = [];
     scene.traverse(object => {
       if (object instanceof Mesh) {
-        const material = new MeshBasicMaterial({ color: "#020304", side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+        const material = new MeshBasicMaterial({ color: "#050505", side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
         object.material = material;
         materials.push(material);
       } else if (object instanceof LineSegments) {
         const isRoad = object.name === "roads";
         const isBoundary = object.name === "boundary";
-        const material = new LineBasicMaterial({ color: isRoad ? "#76818c" : isBoundary ? "#ffffff" : kind === "overview" ? "#c6d3df" : "#e2e7ec", transparent: true, opacity: isRoad ? 0.42 : isBoundary ? 0.9 : 0.8, depthWrite: false });
+        const material = new LineBasicMaterial({ color: isRoad ? "#808080" : isBoundary ? "#ffffff" : kind === "overview" ? "#d1d1d1" : "#e5e5e5", transparent: true, opacity: isRoad ? 0.42 : isBoundary ? 0.9 : 0.8, depthWrite: false });
         object.material = material;
         materials.push(material);
       }

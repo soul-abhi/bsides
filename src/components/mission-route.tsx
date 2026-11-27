@@ -63,6 +63,9 @@ export function MissionRoute() {
         if (visible && !journey.completed && element.dataset.travelling === "true") journey.resume();
         else if (!visible) journey.pause();
       });
+
+      
+
       return () => {
         stopObserving();
         element.dataset.travelling = "false";

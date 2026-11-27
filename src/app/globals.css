@@ -18,5 +18,5 @@
   .intro-film { width: min(92vw, calc(140svh - 85px), 1120px); padding: 16px; border: 1px solid var(--signal-rule-strong); background: #000; }
   .intro-film::backdrop { background: rgb(0 0 0 / 85%); }
   .intro-film__controls { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-  .intro-film__video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  .intro-film__video { display: block; width: 100%; aspect-ratio: 16 / 9; filter: grayscale(1); }
 }

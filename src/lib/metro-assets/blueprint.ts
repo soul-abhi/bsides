@@ -12,7 +12,7 @@ export class BlueprintBuilder {
   group = new Group();
   private solids: BufferGeometry[] = [];
   private outlines: BufferGeometry[] = [];
-  constructor(public name: string, private edgeColor = "#cbd2d9") { this.group.name = name; }
+  constructor(public name: string, private edgeColor = "#d1d1d1") { this.group.name = name; }
 
   geometry(geometry: BufferGeometry, position: Triple = [0, 0, 0], rotation: Triple = [0, 0, 0], outline = true) {
     const q = new Quaternion().setFromEuler(new Euler(...rotation));
@@ -59,7 +59,7 @@ export class BlueprintBuilder {
   finish() {
     if (this.solids.length) {
       const geometry = mergeGeometries(this.solids);
-      const solid = new Mesh(geometry, new MeshBasicMaterial({ color: "#020304", side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, fog: true }));
+      const solid = new Mesh(geometry, new MeshBasicMaterial({ color: "#050505", side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, fog: true }));
       solid.name = `${this.name}:occluders`;
       this.group.add(solid);
     }
@@ -78,9 +78,9 @@ export function signTexture(lines: { text: string; size: number; weight?: string
   const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Station signage requires a Canvas2D context");
-  ctx.fillStyle = "#020304"; ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = "#a7b0b8"; ctx.lineWidth = 2; ctx.strokeRect(12, 12, width - 24, height - 24);
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#f4f5f6";
+  ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = "#adadad"; ctx.lineWidth = 2; ctx.strokeRect(12, 12, width - 24, height - 24);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#f5f5f5";
   const total = lines.reduce((sum, line) => sum + line.size * 1.4, 0);
   let y = (height - total) / 2;
   for (const line of lines) {
@@ -93,7 +93,7 @@ export function signTexture(lines: { text: string; size: number; weight?: string
     ctx.globalCompositeOperation = "destination-out";
     for (let x = 0; x < width; x += 5) ctx.fillRect(x, 0, 1, height);
     for (let y = 0; y < height; y += 5) ctx.fillRect(0, y, width, 1);
-    ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#020304"; ctx.fillRect(0, 0, width, height);
+    ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, width, height);
   }
   const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = 4;

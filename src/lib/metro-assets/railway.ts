@@ -6,7 +6,7 @@ export function createElevatedRailway() {
   const root = new Group(); root.name = "Blue-Line:OSM-43766190";
   // Small spatial batches permit frustum culling along the actual curved corridor.
   for (let start = 0; start < TRACK_LENGTH; start += 160) {
-    const b = new BlueprintBuilder(`viaduct:${start}`, "#7c8791");
+    const b = new BlueprintBuilder(`viaduct:${start}`, "#858585");
     const end = Math.min(start + 160, TRACK_LENGTH);
     for (let d = start; d < end; d += 8) {
       const length = Math.min(8, end - d), pose = railPose(d + length / 2);
@@ -37,7 +37,7 @@ export function createElevatedRailway() {
     root.add(b.finish());
   }
   const count = Math.floor(TRACK_LENGTH / 0.66);
-  const sleepers = new InstancedMesh(new BoxGeometry(2.5, 0.14, 0.22), new MeshBasicMaterial({ color: "#22282e" }), count);
+  const sleepers = new InstancedMesh(new BoxGeometry(2.5, 0.14, 0.22), new MeshBasicMaterial({ color: "#272727" }), count);
   sleepers.name = "instanced-prestressed-sleepers";
   const dummy = new Object3D();
   for (let i = 0; i < count; i++) {

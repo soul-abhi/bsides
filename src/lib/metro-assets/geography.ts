@@ -28,7 +28,7 @@ export function createCorridorGeography(data: CorridorData) {
     const cx = ring.reduce((sum, p) => sum + p[0], 0) / ring.length;
     const cz = ring.reduce((sum, p) => sum + p[1], 0) / ring.length;
     const tile = `${Math.floor(cx / 200)}:${Math.floor(cz / 200)}`;
-    if (!tiles.has(tile)) tiles.set(tile, new BlueprintBuilder(`footprints:${tile}`, "#66737f"));
+    if (!tiles.has(tile)) tiles.set(tile, new BlueprintBuilder(`footprints:${tile}`, "#707070"));
     const b = tiles.get(tile)!;
     const shape = new Shape(); ring.forEach(([x, z], i) => i === 0 ? shape.moveTo(x, -z) : shape.lineTo(x, -z));
     const geometry = new ExtrudeGeometry(shape, { depth: building.height, bevelEnabled: false, curveSegments: 1 });
@@ -42,13 +42,13 @@ export function createCorridorGeography(data: CorridorData) {
     }
   }
   tiles.forEach(builder => root.add(builder.finish()));
-  root.add(lines("local-highways", data.roads.map(road => road.points), "#7a8793"));
-  root.add(lines("Indian-Railways:OSM", data.railways, "#65717d", 0.15));
+  root.add(lines("local-highways", data.roads.map(road => road.points), "#838383"));
+  root.add(lines("Indian-Railways:OSM", data.railways, "#707070", 0.15));
   return root;
 }
 
 export function createYamuna(data: CorridorData) {
   const root = new Group(); root.name = "Yamuna:OSM-waterways";
-  root.add(lines("Yamuna:river-and-bank", data.water, "#c4cdd5", 0.1));
+  root.add(lines("Yamuna:river-and-bank", data.water, "#c9c9c9", 0.1));
   return root;
 }

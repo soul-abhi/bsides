@@ -1,13 +1,13 @@
 @layer base {
   :root {
-    --signal: #c7efbf;
-    --signal-bg: #060906;
-    --signal-surface: #0a100b;
-    --signal-text: #e1eddd;
-    --signal-body: #b3bfae;
-    --signal-muted: #91a18d;
-    --signal-rule: rgb(199 239 191 / 16%);
-    --signal-rule-strong: rgb(199 239 191 / 36%);
+    --signal: #f5f5f5;
+    --signal-bg: #101010;
+    --signal-surface: #1b1b1b;
+    --signal-text: #dedede;
+    --signal-body: #bfbfbf;
+    --signal-muted: #a1a1a1;
+    --signal-rule: rgb(255 255 255 / 17%);
+    --signal-rule-strong: rgb(255 255 255 / 38%);
     --signal-serif: var(--font-cormorant), "Times New Roman", serif;
     --signal-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   }
@@ -30,7 +30,7 @@
   .signal-button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; min-height: 48px; padding: 12px 24px; border: 1px solid var(--signal-rule-strong); color: var(--signal); font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
   .signal-button:hover { background: var(--signal); color: var(--signal-bg); border-color: var(--signal); }
   .signal-button--filled { background: var(--signal); border-color: var(--signal); color: var(--signal-bg); }
-  .signal-button--filled:hover { background: #e1eddd; border-color: #e1eddd; }
+  .signal-button--filled:hover { background: var(--signal-text); border-color: var(--signal-text); }
   .signal-button--small { min-height: 38px; padding: 8px 16px; gap: 24px; font-size: 10px; }
   .signal-text-link { display: inline-flex; align-items: center; gap: 24px; color: var(--signal); font-size: 11px; padding-block: 12px; border-bottom: 1px solid var(--signal-rule-strong); transition: border-color 180ms ease; }
   .signal-text-link:hover { border-color: var(--signal); }
@@ -41,7 +41,7 @@
   .signal-skip:focus { top: 12px; }
 
   .signal-hero { position: relative; isolation: isolate; overflow: hidden; }
-  .signal-hero__texture { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0, transparent 5px, rgb(199 239 191 / 3%) 6px, transparent 7px); mask-image: linear-gradient(#000, #000 70%, transparent); }
+  .signal-hero__texture { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0, transparent 5px, rgb(255 255 255 / 4%) 6px, transparent 7px); mask-image: linear-gradient(#000, #000 70%, transparent); }
   .signal-hero__coordinates { position: absolute; top: 119px; left: 48px; right: 48px; display: flex; justify-content: space-between; color: var(--signal-muted); font-size: 9px; letter-spacing: 0.1em; }
   .signal-hero__core { min-height: min(920px, 100svh); padding: 151px 28px 45px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .signal-hero__title { color: var(--signal); font: 300 clamp(80px, 9.2vw, 134px)/0.86 var(--signal-serif); letter-spacing: -0.045em; }
@@ -55,7 +55,7 @@
   .cicada-ascii__field { position: absolute; inset: -25% -25% auto; width: 150%; height: 125%; overflow: visible; pointer-events: none; }
   .cicada-ascii__transmission { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0; }
   .cicada-ascii__viewport { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
-  .cicada-ascii__layer { font-family: var(--signal-mono); font-size: 16px; font-weight: 400; font-variant-ligatures: none; letter-spacing: 0; white-space: pre; fill: currentColor; user-select: none; pointer-events: none; transform: translateY(var(--cicada-lift, 0px)); filter: drop-shadow(0 0 var(--cicada-glow, 8px) rgb(199 239 191 / 22%)); }
+  .cicada-ascii__layer { font-family: var(--signal-mono); font-size: 16px; font-weight: 400; font-variant-ligatures: none; letter-spacing: 0; white-space: pre; fill: currentColor; user-select: none; pointer-events: none; transform: translateY(var(--cicada-lift, 0px)); filter: drop-shadow(0 0 var(--cicada-glow, 8px) color-mix(in srgb, currentColor 10%, transparent)); }
   .cicada-ascii__wing { transform-box: view-box; transform-origin: var(--cicada-hinge-x) var(--cicada-hinge-y); }
   .cicada-ascii__wing--left { transform: translateY(var(--cicada-lift, 0px)) rotate(var(--cicada-left-angle, 0deg)); }
   .cicada-ascii__wing--right { transform: translateY(var(--cicada-lift, 0px)) rotate(var(--cicada-right-angle, 0deg)); }
@@ -107,7 +107,7 @@
   .signal-stage:hover { color: var(--signal); }
   .signal-stage.is-active .signal-stage__arrow, .signal-stage.is-active .signal-stage__number { color: var(--signal); opacity: 1; }
   .signal-mission__workspace { min-width: 0; display: flex; flex-direction: column; }
-  .signal-map { position: relative; padding: 18px 25px 8px; border: 1px solid var(--signal-rule); background: repeating-linear-gradient(0deg, transparent 0, transparent 23px, rgb(199 239 191 / 2%) 24px), repeating-linear-gradient(90deg, transparent 0, transparent 23px, rgb(199 239 191 / 2%) 24px); }
+  .signal-map { position: relative; padding: 18px 25px 8px; border: 1px solid var(--signal-rule); background: repeating-linear-gradient(0deg, transparent 0, transparent 23px, rgb(255 255 255 / 4%) 24px), repeating-linear-gradient(90deg, transparent 0, transparent 23px, rgb(255 255 255 / 4%) 24px); }
   .signal-map__meta { display: flex; justify-content: space-between; font-size: 8px; color: var(--signal-muted); letter-spacing: 0.06em; }
   .signal-map svg { width: 100%; display: block; margin-top: 20px; max-height: 260px; overflow: visible; }
   .signal-map__route { stroke: var(--signal-rule-strong); stroke-dasharray: 3 6; stroke-width: 1; }
@@ -189,7 +189,18 @@
   .signal-rules__list h3 { font: 400 27px/1.15 var(--signal-serif); color: var(--signal-text); }
   .signal-rules__list p { margin-top: 10px; font-size: 12px; line-height: 1.85; }
 
-  .signal-footer { background: var(--signal-surface); border-top: 1px solid var(--signal-rule-strong); }
+  .signal-footer {
+    --signal: #111;
+    --signal-bg: #ededed;
+    --signal-text: #303030;
+    --signal-body: #414141;
+    --signal-muted: #555;
+    --signal-rule: rgb(0 0 0 / 19%);
+    --signal-rule-strong: rgb(0 0 0 / 38%);
+    background: var(--signal-bg);
+    color: var(--signal-body);
+    border-top: 1px solid var(--signal-rule-strong);
+  }
   .signal-footer__inner { max-width: 1344px; margin-inline: auto; padding: 50px 0 28px; }
   .signal-footer__main { display: flex; justify-content: space-between; align-items: center; padding-bottom: 60px; gap: 60px; }
   .signal-footer__invitation > p { max-width: 780px; color: var(--signal); font: 300 clamp(60px, 7.7vw, 108px)/1 var(--signal-serif); letter-spacing: -0.04em; }
@@ -377,10 +388,6 @@
   .signal-footer__disclaimer { font-size: 7px; gap: 10px; margin-top: 22px; }
 }
 
-/* ============================================================
-   SKULL SIGIL — BSides Delhi 2027 (Static Green Theme)
-   ============================================================ */
-
 .skull-sigil {
   position: relative;
   width: 100%;
@@ -392,7 +399,7 @@
   content: "";
   position: absolute;
   inset: -15%;
-  background: radial-gradient(ellipse at 50% 45%, rgba(199, 239, 191, 0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 7%), transparent 70%);
   pointer-events: none;
   z-index: -1;
 }
@@ -415,7 +422,4 @@
   fill: currentColor;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(199, 239, 191, 0.35));
 }
-
-

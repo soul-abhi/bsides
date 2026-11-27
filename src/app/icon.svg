@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <title>BSides Delhi cicada</title>
-  <rect width="48" height="48" rx="8" fill="#060906"/>
-  <g fill="none" stroke="#c7efbf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="48" height="48" rx="8" fill="#101010"/>
+  <g fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M22 18C16 12 7 13 5 16C6 23 13 27 21 27M26 18C32 12 41 13 43 16C42 23 35 27 27 27"/>
     <path d="M21 23C16 24 12 26 11 29C14 32 19 32 22 29M27 23C32 24 36 26 37 29C34 32 29 32 26 29"/>
     <path d="M22 17L19 11M26 17L29 11M21 21L10 17M27 21L38 17M21 24L13 23M27 24L35 23"/>

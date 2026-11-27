@@ -6,9 +6,9 @@ export const DOOR_CENTERS = [-8, -2.65, 2.65, 8];
 export const DOOR_HALF_WIDTH = 0.72;
 
 function shell(lead: boolean) {
-  const b = new BlueprintBuilder(lead ? "driving-motor-car" : "trailer-car", "#e3e7eb");
-  const interior = new BlueprintBuilder("coach-interior:close", "#cbd2d9");
-  const simplified = new BlueprintBuilder("coach-interior:distant", "#8d99a4");
+  const b = new BlueprintBuilder(lead ? "driving-motor-car" : "trailer-car", "#eaeaea");
+  const interior = new BlueprintBuilder("coach-interior:close", "#c9c9c9");
+  const simplified = new BlueprintBuilder("coach-interior:distant", "#909090");
   // Full-size open shell: doors and windows are apertures, not painted rectangles.
   b.box([3.08, 0.13, 21.7], [0, 1.19, 0]);
   b.box([2.65, 0.32, 20.9], [0, 0.8, 0]);
@@ -104,7 +104,7 @@ function shell(lead: boolean) {
 }
 
 function doors(side: number, leaf: number) {
-  const b = new BlueprintBuilder(`doors:${side}:${leaf}`, "#f1f3f5");
+  const b = new BlueprintBuilder(`doors:${side}:${leaf}`, "#f5f5f5");
   for (const z of DOOR_CENTERS) {
     const zz = z + leaf * 0.365;
     b.roundedPanel(0.71, 0.6, 0.07, [side * 1.58, 1.59, zz], 0.06, [0, Math.PI / 2, 0]);
@@ -116,7 +116,7 @@ function doors(side: number, leaf: number) {
 }
 
 function wheels() {
-  const b = new BlueprintBuilder("wheelset", "#7f8a94");
+  const b = new BlueprintBuilder("wheelset", "#888888");
   b.cylinder(0.07, 2.6, [0, 0, 0], [0, 0, Math.PI / 2], 8);
   for (const x of [-1.12, 1.12]) {
     b.cylinder(0.42, 0.15, [x, 0, 0], [0, 0, Math.PI / 2], 16);
@@ -132,7 +132,7 @@ export function createMetroTrain() {
   const routeTexture = signTexture([{ text: "DELHI METRO  /  BLUE LINE", size: 28 }, { text: "INDRAPRASTHA  →", size: 42 }], 768, 160);
   const mapTexture = signTexture([{ text: "BLUE LINE  /  EASTBOUND", size: 26 }, { text: "MANDI HOUSE  —  SUPREME COURT  —  INDRAPRASTHA  —  YAMUNA BANK", size: 30 }], 1536, 160);
   const fleetTexture = signTexture([{ text: "DELHI METRO", size: 42 }, { text: "BLUE LINE  /  06 CARS", size: 23 }], 512, 160);
-  const hv = new BlueprintBuilder("roof-pantograph:25kV-AC", "#b7c1ca");
+  const hv = new BlueprintBuilder("roof-pantograph:25kV-AC", "#bdbdbd");
   for (const x of [-0.45, 0.45]) {
     hv.cylinder(0.08, 0.2, [x, 4.45, -4.5]);
     hv.beam([x, 4.56, -4.8], [x, 4.85, -3.9], 0.025);
