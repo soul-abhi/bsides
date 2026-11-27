@@ -96,12 +96,6 @@ export const content = {
     programmeNote: "The CTF below is a proposed programme, not a confirmed BSides Delhi announcement. Dates, team limits and format require organiser confirmation.",
   },
 
-  preloader: {
-    status: "Brief sealed",
-    a11y: "Loading BSides Delhi",
-    holdMs: 900,
-  },
-
   ingress: {
     transmission: "New Delhi. Independent by design.",
     headline: "Talks. Workshops. Capture the flag.",

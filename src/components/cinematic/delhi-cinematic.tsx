@@ -7,7 +7,8 @@ import { Component, type ReactNode, useCallback, useEffect, useRef, useState } f
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { METRO_CHAPTERS, sampleMetroCinematic } from "@/lib/metro-cinematic";
+import METRO_CHAPTERS from "@/content/metro-chapters.json";
+import type { sampleMetroCinematic } from "@/lib/metro-cinematic";
 import type { DelhiProgress } from "./delhi-scene";
 import styles from "./delhi-cinematic.module.css";
 
@@ -34,6 +35,15 @@ export default function DelhiCinematic() {
   const chapterRef = useRef(0);
   const ready = useCallback((invalidate: () => void) => { progress.current.invalidate = invalidate; setMode("ready"); }, []);
   const fail = useCallback(() => { progress.current.invalidate = null; setMode("failed"); setEnabled(false); }, []);
+  const updateHud = useCallback(({ progress, eye, chapter }: ReturnType<typeof sampleMetroCinematic>) => {
+    if (fill.current) fill.current.style.transform = `scaleX(${progress})`;
+    if (readout.current) {
+      const altitude = eye[1] >= 1000 ? `${(eye[1] / 1000).toFixed(1)} km` : `${Math.round(eye[1])} m`;
+      const label = `${Math.round(progress * 100).toString().padStart(3, "0")}% / ${altitude}`;
+      if (readout.current.textContent !== label) readout.current.textContent = label;
+    }
+    if (chapter !== chapterRef.current) { chapterRef.current = chapter; setChapter(chapter); }
+  }, []);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,15 +64,7 @@ export default function DelhiCinematic() {
   useGSAP(() => {
     if (!enabled || mode !== "ready" || !root.current || !stage.current) return;
     const state = progress.current;
-    const update = () => {
-      state.invalidate?.();
-      const viewport = stage.current;
-      const sample = sampleMetroCinematic(state.current, viewport ? viewport.clientWidth / viewport.clientHeight : 16 / 9);
-      if (fill.current) fill.current.style.transform = `scaleX(${state.current})`;
-      if (readout.current) readout.current.textContent = `${Math.round(state.current * 100).toString().padStart(3, "0")}% / ${sample.eye[1] >= 1000 ? `${(sample.eye[1] / 1000).toFixed(1)} km` : `${Math.round(sample.eye[1])} m`}`;
-      if (root.current) root.current.dataset.progress = state.current.toFixed(5);
-      if (sample.chapter !== chapterRef.current) { chapterRef.current = sample.chapter; setChapter(sample.chapter); }
-    };
+    const update = () => state.invalidate?.();
     const context = gsap.context(() => {
       const tween = gsap.fromTo(state, { current: 0 }, { current: 1, ease: "none", onUpdate: update,
         scrollTrigger: { id: "delhi-cinematic", trigger: root.current, pin: stage.current,
@@ -88,7 +90,7 @@ export default function DelhiCinematic() {
         <div className={styles.fallback} aria-hidden={mode === "ready"}>
           <Image src="/media/delhi-street-map.webp" alt="Delhi road network rendered from OpenStreetMap geometry" fill sizes="100vw" priority className={styles.map} />
         </div>
-        {enabled && <div className={styles.canvas} aria-hidden="true"><SceneBoundary onFailure={fail}><DelhiScene progress={progress} onReady={ready} onFailure={fail} /></SceneBoundary></div>}
+        {enabled && <div className={styles.canvas} aria-hidden="true"><SceneBoundary onFailure={fail}><DelhiScene progress={progress} onReady={ready} onFailure={fail} onFrame={updateHud} /></SceneBoundary></div>}
         <header className={styles.header}>
           <Link href="/" className={styles.brand}>BSides Delhi<span> / THE METRO JOURNEY</span></Link>
           <a href="#cinematic-notes" className={styles.skip} onClick={event => {
@@ -110,7 +112,7 @@ export default function DelhiCinematic() {
           <div className={styles.hudTop}>
             <span>{mode === "ready" ? "SCROLL TO TRAVEL / REVERSE TO RETURN" : mode === "failed" ? "3D UNAVAILABLE / STATIC MAP" : mode === "loading" ? "BUILDING THE METRO WORLD" : "MOTION DISABLED / STATIC MAP"}</span>
             {mode === "ready" && <button onClick={staticView}>Static view</button>}
-            <output ref={readout} aria-label="Journey progress and camera altitude">000% / 71.0 km</output>
+            <output ref={readout} aria-label="Journey progress and camera altitude" aria-live="off">000% / 71.0 km</output>
           </div>
           <div className={styles.track} aria-hidden="true"><span ref={fill} /></div>
            {mode === "ready" && <nav className={styles.chapters} aria-label="Journey chapters">{METRO_CHAPTERS.map((item, index) => <button key={item.label} aria-current={chapter === index ? "step" : undefined} onClick={() => jump(item.at)}><span>{`0${index + 1}`}</span>{item.label}</button>)}</nav>}

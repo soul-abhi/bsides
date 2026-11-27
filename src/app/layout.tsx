@@ -25,14 +25,9 @@ export const metadata: Metadata = {
   description: "Community-run security talks, workshops, villages and capture the flag in New Delhi / NCR. Event date and venue TBA; CTF programme proposed.",
 };
 
-const introPreference = `try{if(document.cookie.split(';').some(function(c){return c.trim()==='void-intro=1'})){document.documentElement.dataset.intro='seen'}}catch{}`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introPreference }} />
-      </head>
+    <html lang="en" className={`${cormorant.variable} ${jetbrains.variable}`}>
       <body>{children}</body>
     </html>
   );

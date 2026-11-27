@@ -1,21 +1,20 @@
 "use client";
 
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content } from "@/content/site";
-import { SkullSigil } from "@/components/skull-sigil";
+import { IntroVideo } from "@/components/hero/intro-video";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const SIGNAL = "BSIDES.DELHI / 28.61 N 77.21 E / COMMUNITY SIGNAL";
 
-export function Ingress({ opened }: { opened: boolean }) {
+export function Ingress({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement | null>(null);
 
   useGSAP(() => {
-    if (!opened) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".signal-hero__reveal", { y: 18, duration: 1.1, stagger: 0.1, ease: "power3.out" });
@@ -25,7 +24,7 @@ export function Ingress({ opened }: { opened: boolean }) {
       });
     });
     return () => mm.revert();
-  }, { scope: root, dependencies: [opened], revertOnUpdate: true });
+  }, { scope: root });
 
   return (
     <section ref={root} id="main-content" className="signal-hero" aria-labelledby="signal-title">
@@ -35,7 +34,7 @@ export function Ingress({ opened }: { opened: boolean }) {
         <h1 id="signal-title" className="signal-hero__title signal-hero__reveal">{content.wordmark.first} <span>{content.wordmark.second}</span></h1>
         <p className="signal-hero__transmission signal-hero__reveal">{content.ingress.transmission}<span className="signal-cursor" aria-hidden="true" /></p>
         <p className="signal-hero__binary" aria-hidden="true">{SIGNAL}</p>
-        <div className="signal-hero__sigil signal-hero__reveal"><SkullSigil /></div>
+        <div className="signal-hero__sigil signal-hero__reveal">{children}</div>
         <div className="signal-hero__message signal-hero__reveal">
           <h2>{content.ingress.headline}</h2>
           <p>{content.ingress.sub}</p>
@@ -43,6 +42,7 @@ export function Ingress({ opened }: { opened: boolean }) {
         <div className="signal-hero__actions signal-hero__reveal">
           <a href={content.ingress.cta.href} className="signal-button signal-button--filled" target="_blank" rel="noopener noreferrer">{content.ingress.cta.label}<span aria-hidden="true">↗</span></a>
           <a href={content.ingress.secondary.href} className="signal-text-link">{content.ingress.secondary.label}<span aria-hidden="true">↓</span></a>
+          <IntroVideo />
         </div>
         <p className="signal-hero__scope">DATE + VENUE TBA / CTF PROGRAMME PROPOSED</p>
       </div>

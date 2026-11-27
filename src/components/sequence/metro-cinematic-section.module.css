@@ -33,15 +33,12 @@
 
 .canvas {
   opacity: 0;
-  transition: opacity 700ms ease;
+  transition: opacity 320ms ease;
+  pointer-events: none;
 }
 
 .root[data-mode="ready"] .canvas {
   opacity: 1;
-}
-
-.root[data-mode="ready"] .fallback {
-  visibility: hidden;
 }
 
 .map {
@@ -74,6 +71,8 @@
 }
 
 .skip {
+  display: inline-flex;
+  align-items: center;
   font-size: 11px;
   min-height: 44px;
   padding: 12px 0;
@@ -86,7 +85,7 @@
 
 .coordinates {
   position: absolute;
-  inset: auto 40px 26px;
+  inset: 86px 40px auto;
   display: flex;
   justify-content: space-between;
   font-size: 9px;
@@ -112,7 +111,7 @@
   color: #9da8b3;
 }
 
-.copy h1 {
+.copy h2 {
   font-size: clamp(28px, 4vw, 48px);
   line-height: 1.1;
   font-weight: 300;
@@ -127,6 +126,13 @@
   line-height: 1.7;
   color: #b3bfae;
   max-width: 520px;
+}
+
+.attribution {
+  font-size: 10px;
+  color: #9da8b3;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .notes {
@@ -224,7 +230,7 @@
     font-size: 8px;
     margin-left: 8px;
   }
-  .copy h1 {
+  .copy h2 {
     font-size: clamp(24px, 8vw, 36px);
   }
   .detail {
@@ -236,11 +242,5 @@
   .canvas {
     opacity: 0 !important;
     visibility: hidden;
-  }
-  .fallback {
-    visibility: visible !important;
-  }
-  .root[data-mode="static"] .fallback {
-    visibility: visible;
   }
 }

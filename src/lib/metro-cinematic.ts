@@ -1,16 +1,8 @@
 import { CatmullRomCurve3, Matrix4, Quaternion, Vector3 } from "three";
+import METRO_CHAPTERS from "../content/metro-chapters.json" with { type: "json" };
 import corridor from "../content/metro-corridor.json" with { type: "json" };
 
 export type Vec3 = [number, number, number];
-export const METRO_CHAPTERS = [
-  { at: 0, label: "Delhi", title: "Delhi, connected.", detail: "NCT / Blue Line / eastbound" },
-  { at: 0.12, label: "Descent", title: "Supreme Court", detail: "From the city to the station" },
-  { at: 0.27, label: "Station", title: "Through the station", detail: "Entrance → concourse → platform" },
-  { at: 0.42, label: "Board", title: "Mind the gap", detail: "Boarding / coach 03" },
-  { at: 0.55, label: "Journey", title: "Across the city", detail: "Supreme Court → Indraprastha" },
-  { at: 0.75, label: "Arrival", title: "Indraprastha", detail: "Arrival / platform exit" },
-  { at: 0.9, label: "Reveal", title: "Coming soon", detail: "BSides Delhi 2027 / date and venue TBA" },
-] as const;
 
 export const COACH_LENGTH = 22.1;
 export const COACH_PITCH = 22.55;

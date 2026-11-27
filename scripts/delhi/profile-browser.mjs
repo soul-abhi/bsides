@@ -33,7 +33,7 @@ try {
   for (const [width, height] of [[1440, 1000], [390, 844]]) {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 });
-    await send("Page.navigate", { url: `${base}/cinematic` });
+    await send("Page.navigate", { url: `${base}/cinematic?profile=1` });
     await wait("document.querySelector('main')?.dataset.mode==='ready' && document.querySelector('.pin-spacer')");
     const renderer = await evaluate(`(()=>{const gl=document.querySelector('canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');return {vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR),device:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),timerQuery:!!gl.getExtension('EXT_disjoint_timer_query_webgl2')}})()`);
     const samples = [];

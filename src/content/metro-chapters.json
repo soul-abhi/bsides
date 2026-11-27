@@ -1,0 +1,9 @@
+[
+  { "at": 0, "label": "Delhi", "title": "Delhi, connected.", "detail": "NCT / Blue Line / eastbound" },
+  { "at": 0.12, "label": "Descent", "title": "Supreme Court", "detail": "From the city to the station" },
+  { "at": 0.27, "label": "Station", "title": "Through the station", "detail": "Entrance → concourse → platform" },
+  { "at": 0.42, "label": "Board", "title": "Mind the gap", "detail": "Boarding / coach 03" },
+  { "at": 0.55, "label": "Journey", "title": "Across the city", "detail": "Supreme Court → Indraprastha" },
+  { "at": 0.75, "label": "Arrival", "title": "Indraprastha", "detail": "Arrival / platform exit" },
+  { "at": 0.9, "label": "Reveal", "title": "Coming soon", "detail": "BSides Delhi 2027 / date and venue TBA" }
+]

@@ -1,5 +1,3 @@
-"use client";
-
 import { type CSSProperties } from "react";
 import { SKULL_COLUMNS, SKULL_HINGE, SKULL_ROWS, renderSkull, splitSkull } from "@/lib/skull-ascii";
 

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { content } from "@/content/site";
 
 const LINKS = [
-  { label: "Community", href: "#community" },
+  { label: "Community", href: "#metro-cinematic" },
   { label: "Mission stages", href: "#mission" },
   { label: "Event status", href: "#root-protocol" },
   { label: "Rules", href: "#rules" },
