@@ -161,15 +161,17 @@ const SNOW = {
   // Maximum particles per device class (actual count scales with viewport area).
   maxParticles: { desktop: 260, tablet: 150, mobile: 80 },
   // Depth layers: z=0 is extreme distance, z=1 is foreground.
-  // Each layer defines size, opacity, speed and particle share of the total.
+  // Each layer defines size, opacity, fall speed (grid px per second), lateral
+  // sway and particle share of the total. Depth scaling in the render loop
+  // slows distant layers further, so these are already full-speed values.
   depthLayers: [
-    { z: 0.0, size: [0.4, 1.0], opacity: [0.04, 0.16], vy: [3, 10], vx: [-3, 3], share: 0.22 },
-    { z: 0.33, size: [0.7, 1.6], opacity: [0.08, 0.28], vy: [8, 18], vx: [-5, 8], share: 0.24 },
-    { z: 0.66, size: [1.0, 2.4], opacity: [0.14, 0.45], vy: [14, 32], vx: [6, 16], share: 0.28 },
-    { z: 1.0, size: [1.4, 4.0], opacity: [0.22, 0.70], vy: [32, 70], vx: [10, 26], share: 0.26 },
+    { z: 0.0, size: [0.5, 1.1], opacity: [0.06, 0.2], vy: [4, 10], sway: [1, 3], share: 0.22 },
+    { z: 0.33, size: [0.8, 1.7], opacity: [0.12, 0.34], vy: [12, 22], sway: [2, 4], share: 0.24 },
+    { z: 0.66, size: [1.1, 2.6], opacity: [0.2, 0.52], vy: [30, 50], sway: [3, 6], share: 0.28 },
+    { z: 1.0, size: [1.6, 4.0], opacity: [0.34, 0.8], vy: [62, 96], sway: [4, 8], share: 0.26 },
   ],
-  // Shared environmental wind field.
-  wind: { drift: 0.4, oscillation: 0.25, turbulence: 0.35, gustFreq: 0.0015, gustStrength: 1.2, decay: 0.92 },
+  // Shared environmental wind field (grid px per second).
+  wind: { drift: 2.5, oscillation: 1.5, turbulence: 3.5, gustFreq: 0.0012, gustStrength: 8, decay: 0.93 },
   // Valley fog bands between mountain ridges.
   fog: { bands: 3, density: 0.45, speed: 0.08 },
   // Ridge snow accumulation.
@@ -180,7 +182,7 @@ const SNOW = {
     settleChance: 0.008,
   },
   // Subtle cursor disturbance (disabled on touch / reduced motion).
-  cursor: { radius: 90, strength: 0.5, decay: 0.92 },
+  cursor: { radius: 90, strength: 20, decay: 0.92 },
   // Never exceed this device pixel ratio for the snow canvas.
   maxDpr: 2,
 }
@@ -496,12 +498,14 @@ export default function RidgelineDitherFooter({
     x: number
     y: number
     z: number // 0 = farthest, 1 = nearest
-    vx: number
     vy: number
     size: number
     opacity: number
     life: number
     maxLife: number
+    swayAmp: number
+    swayPhase: number
+    swaySpeed: number
     settled: boolean
     settleX: number
     settleY: number
@@ -539,7 +543,7 @@ export default function RidgelineDitherFooter({
   React.useEffect(() => {
     opts.current = { mist, drift, radius, interactive, altimeter }
   }, [mist, drift, radius, interactive, altimeter])
-  const key = [seed, layers, pixel, tones.join(",")].join("|")
+  const key = [seed, layers, pixel, tones.join(","), colors.ink].join("|")
 
   // "auto" follows a .dark class on the page, the way 21st and shadcn theme.
   React.useEffect(() => {
@@ -623,16 +627,23 @@ export default function RidgelineDitherFooter({
     let windX = 0
     let altShown = false
     let altLabel = ""
+    // Pre-rendered soft flake sprites, one inked for pale ridges and one in
+    // paper for dark ridges, so the snowfall stays visible across the range.
+    let snowFlakeDark: HTMLCanvasElement | null = null
+    let snowFlakeLight: HTMLCanvasElement | null = null
 
     // Reset (or initialise) a single snow particle with depth-correct properties.
+    // `spread` seeds the particle somewhere on screen (used for the first frame)
+    // instead of just above the canvas.
     function resetParticle(
       index: number,
       total: number,
       cols: number,
       rows: number,
+      spread = false,
     ): SnowParticle {
       // Pick a depth layer weighted by its share.
-      let r = Math.random()
+      const r = Math.random()
       let layer = SNOW.depthLayers.length - 1
       let acc = 0
       for (let i = 0; i < SNOW.depthLayers.length; i++) {
@@ -645,18 +656,23 @@ export default function RidgelineDitherFooter({
 
       // Start above the canvas, with slight jitter so particles don't fall in lockstep.
       const x = Math.random() * cols
-      const y = -10 - Math.random() * 60
+      const y = spread ? Math.random() * rows : -10 - Math.random() * 60
       const size = lerp(dl.size[0], dl.size[1], Math.random())
       const opacity = lerp(dl.opacity[0], dl.opacity[1], Math.random())
-      const vy = lerp(dl.vy[0], dl.vy[1], Math.random()) * (0.8 + 0.4 * zInv)
-      const vx = lerp(dl.vx[0], dl.vx[1], Math.random())
+      const vy = lerp(dl.vy[0], dl.vy[1], Math.random())
 
       return {
         x, y, z,
-        vx, vy,
+        vy,
         size, opacity,
         life: 0,
-        maxLife: 30 + Math.random() * 40 + zInv * 60,
+        // Seconds of travel before recycling, comfortably longer than the fall.
+        maxLife: (14 + Math.random() * 18 + zInv * 24) * 1000,
+        // Each flake swings gently on its own rhythm, so the field never
+        // moves in lockstep.
+        swayAmp: lerp(dl.sway[0], dl.sway[1], Math.random()),
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.25 + Math.random() * 0.5,
         settled: false,
         settleX: x, settleY: y, settleLife: 0,
         turbulence: 0.1 + Math.random() * 0.4,
@@ -664,6 +680,27 @@ export default function RidgelineDitherFooter({
     }
 
     function lerp(a: number, b: number, t: number) { return a + (b - a) * t }
+
+    // A single soft flake, painted once as a radial gradient in the given colour
+    // and then scaled per particle. Soft edges read as snow rather than dots.
+    function buildFlakeSprite(color: string) {
+      const S = 32
+      const c = document.createElement("canvas")
+      c.width = S
+      c.height = S
+      const g = c.getContext("2d")
+      if (!g) return null
+      const rgb = rdfHex(color) || [18, 26, 31]
+      const tint = `${rgb[0]}, ${rgb[1]}, ${rgb[2]}`
+      const grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2)
+      grad.addColorStop(0, `rgba(${tint}, 1)`)
+      grad.addColorStop(0.38, `rgba(${tint}, 0.78)`)
+      grad.addColorStop(0.7, `rgba(${tint}, 0.2)`)
+      grad.addColorStop(1, `rgba(${tint}, 0)`)
+      g.fillStyle = grad
+      g.fillRect(0, 0, S, S)
+      return c
+    }
 
     const layout = () => {
       const rect = scene.getBoundingClientRect()
@@ -707,6 +744,8 @@ export default function RidgelineDitherFooter({
         snowCanvas.style.height = rows * p + "px"
         snowCtx.current = snowCanvas.getContext("2d", { alpha: true })
       }
+      snowFlakeDark = buildFlakeSprite(colors.ink)
+      snowFlakeLight = buildFlakeSprite(colors.paper)
 
       // Fog bands: one value per band, offset across the width.
       const fb = SNOW.fog.bands
@@ -726,11 +765,12 @@ export default function RidgelineDitherFooter({
       let maxP = SNOW.maxParticles.desktop
       if (vw < 768) maxP = SNOW.maxParticles.mobile
       else if (vw < 1024) maxP = SNOW.maxParticles.tablet
-      const particleCount = Math.max(8, Math.floor(maxP * (rect.width / 1920)))
+      const particleCount = Math.max(36, Math.min(maxP, Math.floor(maxP * (rect.width / 1440))))
 
       const parts: SnowParticle[] = []
       for (let i = 0; i < particleCount; i++) {
-        parts.push(resetParticle(i, particleCount, cols, rows))
+        // Seed the first frame across the scene so the sky is never empty.
+        parts.push(resetParticle(i, particleCount, cols, rows, true))
       }
       snowParticles.current = parts
     }
@@ -926,14 +966,17 @@ export default function RidgelineDitherFooter({
       const wind = snowWind.current
       const dt = Math.min(64, now - snowLastTick.current)
       snowLastTick.current = now
+      // Movement is time-based (seconds), while probabilities stay per-frame.
+      const step = dt / 1000
+      const frame = dt / 16.7
 
       const t = now / 1000
       wind.global = Math.sin(t * 0.5) * SNOW.wind.drift + Math.sin(t * 1.3 + 2) * SNOW.wind.oscillation * 0.5
-      if (t > wind.gustUntil && Math.random() < SNOW.wind.gustFreq * (dt / 16.7)) {
+      if (t > wind.gustUntil && Math.random() < SNOW.wind.gustFreq * frame) {
         wind.gust = (Math.random() - 0.5) * SNOW.wind.gustStrength
         wind.gustUntil = t + 3 + Math.random() * 6
       }
-      wind.gust *= Math.pow(SNOW.wind.decay, dt / 16.7)
+      wind.gust *= Math.pow(SNOW.wind.decay, frame)
 
       const cx = wind.cursorX
       const cy = wind.cursorY
@@ -948,11 +991,7 @@ export default function RidgelineDitherFooter({
         if (pr.settled) {
           pr.settleLife += dt
           if (pr.settleLife > 2000 + Math.random() * 4000) {
-            pr.settled = false
-            pr.y = -10 - Math.random() * 60
-            pr.x = Math.random() * cols
-            pr.life = 0
-            pr.maxLife = 30 + Math.random() * 40
+            Object.assign(pr, resetParticle(i, partsLen, w, h))
           }
           continue
         }
@@ -977,15 +1016,16 @@ export default function RidgelineDitherFooter({
 
         const turb = Math.sin(t * 2 + pr.x * 0.5 + pr.turbulence) * Math.cos(t * 1.1 + pr.y * 0.3)
         const tvx = turb * SNOW.wind.turbulence * zInv
+        const sway = Math.sin(t * pr.swaySpeed + pr.swayPhase) * pr.swayAmp
 
-        pr.x += (windX + cursorVx + tvx) * depthScale * (dt / 16.7)
-        pr.y += (pr.vy + cursorVy * 0.3) * depthScale * (dt / 16.7)
+        pr.x += (windX + sway + cursorVx + tvx) * depthScale * step
+        pr.y += (pr.vy + cursorVy * 0.3) * depthScale * step
 
         if (pr.x < 0) pr.x += w
         if (pr.x >= w) pr.x -= w
 
         if (pr.z < 1 && pr.life > pr.maxLife * 0.6) {
-          pr.z = Math.min(1, pr.z + 0.0002 * (dt / 16.7))
+          pr.z = Math.min(1, pr.z + 0.0002 * frame)
         }
 
         pr.life += dt
@@ -1011,10 +1051,10 @@ export default function RidgelineDitherFooter({
         }
         if (occluded) continue
 
-        if (py < 0 || py >= h) continue
+        if (py < -8 || py >= h) continue
 
         const ridgeTop = colTop[mLayer * cols + px]
-        if (!pr.settled && Math.abs(pr.y - ridgeTop) < 1.5 && Math.random() < SNOW.accumulation.settleChance * (dt / 16.7)) {
+        if (!pr.settled && Math.abs(pr.y - ridgeTop) < 1.5 && Math.random() < SNOW.accumulation.settleChance * frame) {
           pr.settled = true
           pr.settleX = pr.x
           pr.settleY = ridgeTop
@@ -1038,29 +1078,50 @@ export default function RidgelineDitherFooter({
         // Size in backing-store pixels (canvas is at grid resolution, CSS scales it).
         // Use a minimum visible radius so tiny distant particles still render.
         const size = Math.max(0.5, pr.size)
-        const alpha = pr.opacity * fogAtt
-        if (alpha <= 0) continue
+        // Fade flakes in as they drift through the top edge of the scene.
+        const enter = pr.y < 18 ? Math.max(0, (pr.y + 8) / 26) : 1
+        const alpha = pr.opacity * fogAtt * enter
+        if (alpha <= 0.004) continue
 
         const jx = (pr.x - px) * 0.5
         const jy = (pr.y - py) * 0.5
+        const flakeR = Math.max(0.55, size * 0.85)
+        const dx0 = px + jx - flakeR
+        const dy0 = py + jy - flakeR
+        const d2 = flakeR * 2
+        const a = Math.min(1, alpha)
 
-        sCtx.fillStyle = `rgba(0, 0, 0, ${alpha.toFixed(3)})`
-        sCtx.beginPath()
-        sCtx.arc(px + jx, py + jy, size * 0.5, 0, Math.PI * 2)
-        sCtx.fill()
-        // Tiny dark highlight speck.
-        if (size > 1.5 && alpha > 0.3) {
-          sCtx.fillStyle = `rgba(30, 30, 30, ${(alpha * 0.4).toFixed(3)})`
+        // Pick whichever tone contrasts with the ridge pixel under the flake:
+        // pale snow over the dark foreground, inked snow over pale mist.
+        let light = 0
+        if (py >= 0 && py < h) {
+          const v = buf[py * cols + px]
+          const lum = ((v & 255) + ((v >> 8) & 255) + ((v >> 16) & 255)) / 765
+          light = Math.min(1, Math.max(0, (0.6 - lum) / 0.22))
+        }
+
+        if (snowFlakeLight && light > 0.02) {
+          sCtx.globalAlpha = a * light
+          sCtx.drawImage(snowFlakeLight, dx0, dy0, d2, d2)
+        }
+        if (snowFlakeDark && light < 0.98) {
+          sCtx.globalAlpha = a * (1 - light)
+          sCtx.drawImage(snowFlakeDark, dx0, dy0, d2, d2)
+        }
+        if (!snowFlakeLight && !snowFlakeDark) {
+          sCtx.globalAlpha = a
+          sCtx.fillStyle = colors.ink
           sCtx.beginPath()
-          sCtx.arc(px + jx - size * 0.25, py + jy - size * 0.25, size * 0.25, 0, Math.PI * 2)
+          sCtx.arc(px + jx, py + jy, flakeR * 0.6, 0, Math.PI * 2)
           sCtx.fill()
         }
       }
+      sCtx.globalAlpha = 1
 
       if (snowAccum.current) {
         for (let x = 0; x < w; x++) {
           if (snowAccum.current[x] > 0) {
-            snowAccum.current[x] *= 1 - SNOW.accumulation.erosion * (dt / 16.7)
+            snowAccum.current[x] *= 1 - SNOW.accumulation.erosion * frame
             if (snowAccum.current[x] < 0.01) snowAccum.current[x] = 0
           }
         }
@@ -1124,6 +1185,7 @@ export default function RidgelineDitherFooter({
       visible = entries[0] ? entries[0].isIntersecting : true
       if (visible) {
         lastTick = performance.now()
+        snowLastTick.current = performance.now()
         wake()
       }
     })
