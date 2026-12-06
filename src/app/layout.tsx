@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./signal.css";
 import "./readability.css";
 import "./delhi-map.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+// Self-hosted variable fonts: no build-time Google Fonts request, so the build
+// is unaffected by TLS-intercepting proxies (SELF_SIGNED_CERT_IN_CHAIN).
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/CormorantGaramond-Variable.woff2", weight: "300 700", style: "normal" },
+    { path: "../fonts/CormorantGaramond-Italic-Variable.woff2", weight: "300 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrains = localFont({
+  src: "../fonts/JetBrainsMono-Variable.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });

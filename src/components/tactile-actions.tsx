@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { createAnimatable } from "animejs/animatable";
 import { createScope } from "animejs/scope";
 
-const ACTIONS = ".signal-button, .signal-text-link, .signal-stage, .signal-mission__controls button, .cicada-ascii__controls button, .signal-menu, .signal-drawer a, .signal-community__cities button";
+const ACTIONS = ".signal-button, .signal-text-link, .signal-stage, .signal-mission__controls button, .signal-menu, .signal-drawer a, .signal-community__cities button";
 
 export function TactileActions({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement | null>(null);

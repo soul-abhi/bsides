@@ -1,16 +1,20 @@
 import { SiteNav } from "@/components/hero/site-nav";
-import { Ingress } from "@/components/sequence/ingress";
+import { DelhiHero } from "@/components/hero/delhi-hero";
 import { Statement } from "@/components/sequence/statement";
 import { MetroCinematicSection } from "@/components/sequence/metro-cinematic-section";
-import { SkullSigil } from "@/components/skull-sigil";
+import "@/components/hero/delhi-hero.css";
 
 export function VoidLanding() {
   return (
     <div className="relative">
-      <SiteNav />
-      <Ingress><SkullSigil /></Ingress>
-      <MetroCinematicSection />
-      <Statement />
+      <div className="landing-top">
+        <SiteNav />
+        <DelhiHero />
+      </div>
+      <div id="main-content" tabIndex={-1}>
+        <MetroCinematicSection />
+        <Statement />
+      </div>
     </div>
   );
 }

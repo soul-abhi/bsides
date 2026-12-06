@@ -1,0 +1,28 @@
+/* Site-specific typography for the dither footer. */
+.site-footer .rdf-logo {
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.site-footer .rdf-tag {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.site-footer .rdf-credit {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* Snow canvas layer — rendered inside the footer component. */
+.site-footer .rdf-snow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: transparent;
+  image-rendering: auto;
+}
