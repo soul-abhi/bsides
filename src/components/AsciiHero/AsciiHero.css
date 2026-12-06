@@ -1,0 +1,262 @@
+.ascii-landing-top {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100svh;
+  background: #000;
+}
+
+.ascii-landing-top > .ascii-hero { height: 100%; }
+
+.ascii-landing-top .signal-nav__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding: 10px clamp(16px, 3.2vw, 48px);
+}
+
+.ascii-landing-top .signal-brand { justify-self: start; }
+.ascii-landing-top .signal-nav__actions { justify-self: end; }
+
+@media (max-width: 900px) {
+  .ascii-landing-top .signal-nav__inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+}
+
+.ascii-hero {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+  container-name: ascii-viewport;
+  background: #000;
+}
+
+.ascii-hero__field {
+  --plate-gutter: clamp(8px, 1.6cqw, 28px);
+  --plate-inset: clamp(8px, 1.75cqh, 24px);
+  --plate-size: min(calc(100cqw - 2 * var(--plate-gutter)), calc(100cqh - 2 * var(--plate-inset)));
+  --plate-slack: calc(100cqh - var(--plate-size));
+  position: relative;
+  display: grid;
+  place-items: center;
+  place-self: start center;
+  width: var(--plate-size);
+  height: var(--plate-size);
+  margin-block-start: calc(var(--plate-slack) / 2);
+  container: ascii-plate / size;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.ascii-hero__hd {
+  --hd-zoom: 1.06;
+  --hd-aspect: calc(var(--hd-width-in-em) / var(--hd-height-in-em));
+  --hd-height: min(calc(100cqh * var(--hd-zoom)), calc(100cqw / var(--hd-aspect)));
+  --hd-width: calc(var(--hd-height) * var(--hd-aspect));
+  --hd-top: calc((100cqh - var(--hd-height)) / 2);
+  position: relative;
+}
+
+.ascii-hero__poster {
+  --ascii-pitch: 1.125;
+  position: absolute;
+  top: var(--hd-top);
+  left: 50%;
+  width: var(--hd-width);
+  margin: 0;
+  translate: -50% 0;
+  color: #fff;
+  font-size: calc(var(--hd-height) / var(--hd-height-in-em));
+  line-height: var(--ascii-pitch);
+  font-variant-ligatures: none;
+  white-space: pre;
+  -webkit-font-smoothing: auto;
+}
+
+/* Scale the laid-out grid so a browser's minimum font size can't enlarge its individual glyphs. */
+@supports (scale: tan(atan2(1px, 2px))) {
+  .ascii-hero__poster {
+    --hd-grid-font-size: 32px;
+    --hd-grid-height: calc(var(--hd-height-in-em) * var(--hd-grid-font-size));
+    width: calc(var(--hd-width-in-em) * var(--hd-grid-font-size));
+    height: var(--hd-grid-height);
+    font-size: var(--hd-grid-font-size);
+    transform-origin: top center;
+    scale: tan(atan2(var(--hd-height), var(--hd-grid-height)));
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+}
+
+.ascii-hero__poster .ascii-hero__source { user-select: text; }
+
+/* Clean red year inside the poster's existing [ ] frame, replacing the
+   low-resolution ASCII digits. Percentages map to the 240x133 grid:
+   columns 100-139, rows 114-120. */
+.ascii-hero__year {
+  position: absolute;
+  left: 41.6667%;
+  top: 85.7143%;
+  width: 16.6667%;
+  height: 5.2632%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.41em;
+  background: #000;
+  color: #e0161d;
+  font-family: inherit;
+  font-size: 4.4em;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ascii-hero__hd,
+.ascii-hero__field { z-index: 1; }
+
+@container ascii-viewport (aspect-ratio < 6 / 5) {
+  .ascii-hero__hd {
+    --hd-height: min(100cqh, calc(100cqw / var(--hd-aspect)));
+    --hd-top: min(28px, calc((100cqh - var(--hd-height)) / 2));
+  }
+}
+
+.ascii-hero__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ascii-hero__scene {
+  position: relative;
+  display: none;
+  width: calc(var(--ascii-columns) * 1ch);
+  height: calc(var(--ascii-rows) * var(--ascii-pitch) * 1em);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: min(
+    calc(100cqw / var(--ascii-columns) / var(--ascii-advance)),
+    calc(100cqw / var(--ascii-rows) / var(--ascii-pitch))
+  );
+  font-weight: 500;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0;
+  line-height: var(--ascii-pitch);
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
+  contain: layout paint style;
+}
+
+.ascii-hero__grid {
+  margin: 0;
+  font: inherit;
+  font-variant-ligatures: none;
+  white-space: pre;
+  color: #fff;
+  user-select: none;
+}
+
+.ascii-hero__intro,
+.ascii-hero__overrides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ascii-hero__overrides > span {
+  position: absolute;
+  width: 1ch;
+  height: calc(var(--ascii-pitch) * 1em);
+  background: #000;
+  white-space: pre;
+}
+
+[data-ascii-playing] > .ascii-hero__source {
+  visibility: hidden;
+}
+
+.ascii-hero__scene[data-ascii-scene="desktop"] { display: block; }
+
+@container ascii-plate (width >= 1190px) {
+  .ascii-hero__scene[data-ascii-scene="desktop"] { display: none; }
+  .ascii-hero__scene[data-ascii-scene="master"] { display: block; }
+}
+
+@container ascii-plate (510px <= width < 780px) {
+  .ascii-hero__scene[data-ascii-scene="desktop"] { display: none; }
+  .ascii-hero__scene[data-ascii-scene="tablet"] { display: block; }
+}
+
+@container ascii-plate (width < 510px) {
+  .ascii-hero__scene[data-ascii-scene="desktop"] { display: none; }
+  .ascii-hero__scene[data-ascii-scene="mobile"] { display: block; }
+}
+
+/* Full-bleed Morse rain. The canvas engine owns all motion and decoding; this
+   layer only establishes stacking, sizing and hit-testing. */
+.morse-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.morse-rain__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.ascii-hero[data-ascii-motion="playing"] .morse-rain { display: none; }
+
+/* If hydration is delayed or unavailable, the completed source is the fallback. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ascii-hero[data-ascii-motion="pending"] .ascii-hero__source {
+    animation: ascii-hero-fallback 0s 750ms both;
+  }
+  @keyframes ascii-hero-fallback {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Without JavaScript the server-rendered hero still resolves. */
+@media (scripting: none) and (prefers-reduced-motion: no-preference) {
+  .ascii-hero__hd { animation: ascii-hero-resolve 700ms ease-out both; }
+  @keyframes ascii-hero-resolve {
+    from { opacity: 0.85; }
+    to { opacity: 1; }
+  }
+}
+
+/* Keyboard users bypass the nav entrance immediately. */
+.signal-nav:focus-within .signal-nav__inner { opacity: 1 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-hero,
+  .ascii-hero__hd,
+  .ascii-hero__field,
+  .ascii-hero__year > span,
+  .morse-rain,
+  .signal-nav__inner {
+    transform: none !important;
+  }
+  .ascii-hero__hd,
+  .ascii-hero__field,
+  .ascii-hero__poster,
+  .ascii-hero__year > span,
+  .morse-rain,
+  .signal-nav__inner {
+    opacity: 1 !important;
+  }
+}

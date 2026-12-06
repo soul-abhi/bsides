@@ -10,6 +10,7 @@
     --signal-rule-strong: rgb(255 255 255 / 38%);
     --signal-serif: var(--font-cormorant), "Times New Roman", serif;
     --signal-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+    --nav-height: 76px;
   }
 
   html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -19,8 +20,8 @@
 }
 
 @layer components {
-  .signal-nav { position: absolute; top: 0; inset-inline: 0; z-index: 40; border-bottom: 1px solid var(--signal-rule); }
-  .signal-nav__inner { max-width: 1440px; margin-inline: auto; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .signal-nav { position: relative; z-index: 40; background: #000; border-bottom: 1px solid var(--signal-rule); }
+  .signal-nav__inner { max-width: 1440px; margin-inline: auto; padding: 14px 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
   .signal-brand { color: var(--signal); font-family: var(--signal-serif); font-size: 30px; line-height: 1; letter-spacing: 0.045em; white-space: nowrap; }
   .signal-brand > span { font-family: var(--signal-mono); font-size: 10px; letter-spacing: 0.12em; vertical-align: middle; }
   .signal-nav__links { display: flex; align-items: center; gap: clamp(20px, 2.3vw, 36px); }
@@ -34,36 +35,15 @@
   .signal-button--small { min-height: 38px; padding: 8px 16px; gap: 24px; font-size: 10px; }
   .signal-text-link { display: inline-flex; align-items: center; gap: 24px; color: var(--signal); font-size: 11px; padding-block: 12px; border-bottom: 1px solid var(--signal-rule-strong); transition: border-color 180ms ease; }
   .signal-text-link:hover { border-color: var(--signal); }
-  .signal-button > span[aria-hidden], .signal-text-link > span[aria-hidden], .signal-stage__arrow, .signal-mission__controls button > span, .cicada-ascii__controls [data-tactile-label], .signal-menu > span, .signal-drawer a > span:last-child, .signal-community__cities button > span { display: inline-block; }
+  .signal-button > span[aria-hidden], .signal-text-link > span[aria-hidden], .signal-stage__arrow, .signal-mission__controls button > span, .signal-menu > span, .signal-drawer a > span:last-child, .signal-community__cities button > span { display: inline-block; }
   .signal-menu { display: none; min-width: 40px; min-height: 40px; border: 1px solid var(--signal-rule); color: var(--signal); font: 24px var(--signal-serif); cursor: pointer; }
   .signal-drawer { display: none; }
-  .signal-skip { position: absolute; left: 16px; top: -80px; padding: 12px 20px; background: var(--signal); color: var(--signal-bg); font-size: 13px; }
-  .signal-skip:focus { top: 12px; }
+  .signal-skip { position: absolute; left: 16px; top: 12px; clip-path: inset(50%); padding: 12px 20px; background: var(--signal); color: var(--signal-bg); font-size: 13px; }
+  .signal-skip:focus { clip-path: none; }
 
-  .signal-hero { position: relative; isolation: isolate; overflow: hidden; }
-  .signal-hero__texture { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0, transparent 5px, rgb(255 255 255 / 4%) 6px, transparent 7px); mask-image: linear-gradient(#000, #000 70%, transparent); }
-  .signal-hero__coordinates { position: absolute; top: 119px; left: 48px; right: 48px; display: flex; justify-content: space-between; color: var(--signal-muted); font-size: 9px; letter-spacing: 0.1em; }
-  .signal-hero__core { min-height: min(920px, 100svh); padding: 151px 28px 45px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .signal-hero__title { color: var(--signal); font: 300 clamp(80px, 9.2vw, 134px)/0.86 var(--signal-serif); letter-spacing: -0.045em; }
-  .signal-hero__title > span { margin-left: 0.02em; font-style: italic; }
-  .signal-hero__transmission { margin-top: 17px; color: var(--signal); font: italic 400 24px/1.2 var(--signal-serif); }
-  .signal-cursor { display: inline-block; width: 5px; height: 12px; margin-left: 9px; background: var(--signal); animation: signal-cursor 1.6s steps(2, end) infinite; }
-  .signal-hero:has(.cicada-sigil[data-motion-active="false"]) .signal-cursor { animation-play-state: paused; }
-  .signal-hero__binary { margin-top: 24px; max-width: 100%; color: var(--signal-muted); font-size: 9px; letter-spacing: 0.13em; white-space: nowrap; overflow: hidden; }
-  .signal-hero__sigil { width: min(720px, 85vw); margin: 32px 0 24px; }
-  .cicada-sigil { position: relative; width: 100%; color: var(--signal); }
-  .cicada-ascii__field { position: absolute; inset: -25% -25% auto; width: 150%; height: 125%; overflow: visible; pointer-events: none; }
-  .cicada-ascii__transmission { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0; }
-  .cicada-ascii__viewport { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
-  .cicada-ascii__layer { font-family: var(--signal-mono); font-size: 16px; font-weight: 400; font-variant-ligatures: none; letter-spacing: 0; white-space: pre; fill: currentColor; user-select: none; pointer-events: none; transform: translateY(var(--cicada-lift, 0px)); filter: drop-shadow(0 0 var(--cicada-glow, 8px) color-mix(in srgb, currentColor 10%, transparent)); }
-  .cicada-ascii__wing { transform-box: view-box; transform-origin: var(--cicada-hinge-x) var(--cicada-hinge-y); }
-  .cicada-ascii__wing--left { transform: translateY(var(--cicada-lift, 0px)) rotate(var(--cicada-left-angle, 0deg)); }
-  .cicada-ascii__wing--right { transform: translateY(var(--cicada-lift, 0px)) rotate(var(--cicada-right-angle, 0deg)); }
-  .cicada-ascii__controls { position: relative; display: flex; justify-content: center; align-items: center; gap: 24px; padding-top: 8px; font-size: 10px; color: var(--signal-muted); }
-  .cicada-ascii__controls > div { display: flex; gap: 16px; }
-  .cicada-ascii__controls button { min-width: 32px; min-height: 32px; cursor: pointer; transition: color 160ms ease; }
-  .cicada-ascii__controls button:hover, .cicada-ascii__controls button[aria-pressed="true"] { color: var(--signal); }
-  .cicada-ascii__controls button:disabled { opacity: 0.45; cursor: default; }
+  .signal-hero { position: relative; background: #000; }
+  .signal-hero__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .signal-hero__core { padding: 20px 28px 45px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .signal-hero__message h2 { color: var(--signal-text); font: 400 clamp(26px, 2.65vw, 38px)/1.12 var(--signal-serif); letter-spacing: -0.02em; }
   .signal-hero__message > p { max-width: 590px; margin: 15px auto 0; font-size: 12px; line-height: 1.85; text-wrap: pretty; }
   .signal-hero__actions { display: flex; align-items: center; gap: 32px; margin-top: 25px; }
@@ -212,35 +192,26 @@
   .signal-footer__disclaimer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 30px; margin-top: 28px; color: var(--signal-muted); font-size: 8px; line-height: 1.9; }
 }
 
-@keyframes signal-cursor { 0%, 49% { opacity: 0.8; } 50%, 100% { opacity: 0; } }
 @keyframes signal-pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
 @keyframes chapter-link { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 @media (max-width: 1440px) {
   .signal-section, .signal-readout, .signal-footer__inner { margin-inline: 48px; }
-  .signal-hero__core { padding-top: 144px; }
 }
 
 @media (min-width: 901px) and (max-height: 850px) {
-  .signal-hero__coordinates { top: 104px; }
-  .signal-hero__core { padding-top: 120px; padding-bottom: 25px; min-height: calc(100svh - 108px); }
-  .signal-hero__title { font-size: clamp(88px, 8vw, 112px); }
-  .signal-hero__transmission { font-size: 22px; margin-top: 12px; }
-  .signal-hero__binary { margin-top: 15px; font-size: 8px; }
-  .signal-hero__sigil { width: 560px; margin-top: 24px; margin-bottom: 16px; }
   .signal-hero__message h2 { font-size: 30px; }
   .signal-hero__message > p { margin-top: 12px; }
   .signal-hero__actions { margin-top: 20px; }
   .signal-hero__scope { margin-top: 15px; }
-  .cicada-ascii__controls button { min-height: 28px; }
 }
 
 @media (max-width: 1100px) {
+  :root { --nav-height: 74px; }
   .signal-nav__inner { padding-inline: 32px; gap: 20px; }
   .signal-nav__links { gap: 19px; }
   .signal-nav__links a { font-size: 10px; }
   .signal-section, .signal-readout, .signal-footer__inner { margin-inline: 32px; }
-  .signal-hero__coordinates { left: 32px; right: 32px; }
   .signal-readout > div { padding-inline: 24px; }
   .signal-readout dd { font-size: 23px; }
   .signal-readout dd > span { display: block; margin: 6px 0 0; }
@@ -257,14 +228,10 @@
 @media (max-width: 900px) {
   .signal-nav__links { display: none; }
   .signal-menu { display: inline-grid; place-items: center; }
-  .signal-drawer { display: grid; background: var(--signal-bg); border-top: 1px solid var(--signal-rule); padding: 16px 32px; }
+  .signal-drawer { position: absolute; inset: 100% 0 auto; display: grid; background: var(--signal-bg); border-top: 1px solid var(--signal-rule); padding: 16px 32px; }
   .signal-drawer > a { display: flex; align-items: center; gap: 20px; padding: 15px 0; font-size: 13px; border-bottom: 1px solid var(--signal-rule); color: var(--signal-text); }
   .signal-drawer > a > span:last-child { margin-left: auto; color: var(--signal); }
   .signal-drawer__index { color: var(--signal-muted); font-size: 9px; }
-  .signal-hero__core { min-height: auto; padding: 140px 32px 45px; }
-  .signal-hero__coordinates { top: 105px; }
-  .signal-hero__title { font-size: clamp(65px, 12vw, 108px); }
-  .signal-hero__sigil { width: min(640px, 88vw); }
   .signal-section__intro { gap: 32px; }
   .signal-heading { font-size: 56px; }
   .signal-editorial { grid-template-columns: 1fr; gap: 38px; }
@@ -291,6 +258,7 @@
 }
 
 @media (max-width: 640px) {
+  :root { --nav-height: 84px; }
   html { scroll-padding-top: 25px; }
   .signal-nav__inner { padding: 19px 22px; gap: 12px; }
   .signal-brand { font-size: 27px; }
@@ -300,14 +268,7 @@
   .signal-nav__actions { gap: 8px; }
   .signal-drawer { padding: 8px 22px 20px; }
   .signal-section, .signal-readout, .signal-footer__inner { margin-inline: 22px; }
-  .signal-hero__coordinates { left: 22px; right: 22px; top: 105px; font-size: 7px; letter-spacing: 0.05em; }
-  .signal-hero__core { padding: 150px 22px 35px; }
-  .signal-hero__title { font-size: clamp(46px, 13.5vw, 80px); letter-spacing: -0.045em; }
-  .signal-hero__transmission { font-size: 19px; margin-top: 15px; }
-  .signal-hero__binary { font-size: 7px; margin-top: 22px; max-width: 290px; letter-spacing: 0.02em; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .signal-hero__sigil { width: 100%; margin: 28px 0 22px; }
-  .cicada-ascii__controls { font-size: 9px; }
-  .cicada-ascii__controls button { min-width: 44px; min-height: 44px; }
+  .signal-hero__core { padding: 16px 22px 35px; }
   .signal-hero__message h2 { font-size: 29px; max-width: 330px; margin-inline: auto; text-wrap: balance; }
   .signal-hero__message > p { font-size: 11px; line-height: 1.85; max-width: 345px; margin-top: 16px; }
   .signal-hero__actions { gap: 25px; margin-top: 26px; }
@@ -386,40 +347,4 @@
   .signal-footer__bottom nav a { font-size: 10px; }
   .signal-footer__credit { font-size: 8px; margin-top: 0; }
   .signal-footer__disclaimer { font-size: 7px; gap: 10px; margin-top: 22px; }
-}
-
-.skull-sigil {
-  position: relative;
-  width: 100%;
-  color: var(--signal);
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-}
-
-.skull-sigil::before {
-  content: "";
-  position: absolute;
-  inset: -15%;
-  background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 7%), transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.skull-ascii__viewport {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.skull-ascii__layer {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 15px;
-  font-weight: 400;
-  font-variant-ligatures: none;
-  letter-spacing: 0;
-  white-space: pre;
-  fill: currentColor;
-  user-select: none;
-  pointer-events: none;
 }

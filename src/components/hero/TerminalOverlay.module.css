@@ -1,0 +1,56 @@
+/* Readable terminal text overlaid on the ASCII artwork. All positions are
+   percentages of the 1254 × 1250 poster so they scale with the canvas. */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-ligatures: none;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+
+.label {
+  position: absolute;
+  inset: calc(var(--y) * 1%) auto auto calc(var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  font-size: calc(var(--size, 20) * 0.07974cqw);
+  line-height: calc(var(--line, 31) * 0.07974cqw);
+  color: #b8b8b8;
+  background: #000;
+  white-space: pre;
+  letter-spacing: 0;
+}
+
+.status { --x: 3.2; --y: 3.6; --w: 20; --size: 20; --line: 31; }
+.status p { padding-left: 0.3%; }
+
+.accent, .corner, .chevrons { color: #ff1818; }
+
+.coordinates {
+  --x: 81.7; --y: 4.4; --w: 15.5;
+  --size: 20; --line: 32;
+  padding: 0.3% 0;
+  text-align: center;
+  color: #c8c8c8;
+}
+
+.corner { position: absolute; font-size: calc(28 * 0.07974cqw); line-height: 1; }
+.topLeft { top: 0; left: 0; }
+.topRight { top: 0; right: 0; }
+.bottomLeft { bottom: 0; left: 0; }
+.bottomRight { bottom: 0; right: 0; }
+
+.channels { --x: 3.2; --y: 50.1; --w: 12.5; --size: 20; --line: 38; }
+
+.chevrons {
+  --x: 89.5; --y: 44.6; --w: 5.5;
+  --size: 29; --line: 35;
+  letter-spacing: calc(3 * 0.07974cqw);
+}
+
+@media (max-width: 640px) {
+  .label { --size: 30; }
+  .channels { --line: 46; }
+  .chevrons { --size: 40; }
+}

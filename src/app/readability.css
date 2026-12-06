@@ -11,11 +11,8 @@
 .signal-button, .signal-button--small, .signal-text-link { font-size: var(--control-size); }
 .signal-button--small { min-height: 44px; }
 .signal-menu { min-width: 44px; min-height: 44px; }
-.signal-hero__coordinates, .signal-hero__binary, .signal-hero__scope { font-size: var(--annotation-size); }
-.signal-hero__scope { max-width: 100%; text-wrap: balance; }
+.signal-hero__scope { max-width: 100%; font-size: var(--annotation-size); text-wrap: balance; }
 .signal-hero__message > p { max-width: 650px; font-size: var(--reading-size); line-height: 1.8; }
-.cicada-ascii__controls { font-size: 12px; }
-.cicada-ascii__controls button { min-width: 44px; min-height: 44px; }
 .signal-readout dt, .signal-readout dd > span { font-size: var(--annotation-size); }
 .signal-readout dd > span { display: block; margin: 8px 0 0; }
 .signal-readout__organiser dd { font-size: var(--control-size); }
@@ -72,8 +69,6 @@
   .signal-brand > span { font-size: 10px; }
   .signal-nav .signal-button--small { min-height: 44px; padding-inline: 12px; gap: 12px; font-size: 12px; }
   .signal-menu { min-width: 44px; min-height: 44px; }
-  .signal-hero__coordinates { font-size: 10px; }
-  .signal-hero__binary { font-size: 10px; max-width: 100%; white-space: normal; mask-image: none; }
   .signal-hero__message > p { max-width: 440px; }
   .signal-hero__actions { flex-wrap: wrap; justify-content: center; gap: 18px 24px; }
   .signal-hero__scope { font-size: 10px; line-height: 1.8; }
