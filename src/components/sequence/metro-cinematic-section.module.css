@@ -42,6 +42,28 @@
   opacity: 1;
 }
 
+.loadingBar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 9%);
+  z-index: 12;
+}
+
+.loadingBar span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  background: var(--signal);
+  animation: loadingSweep 1.4s ease-in-out infinite;
+}
+
+@keyframes loadingSweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(400%); }
+}
+
 .map {
   object-fit: cover;
   opacity: 0.32;
@@ -243,5 +265,10 @@
   .canvas {
     opacity: 0 !important;
     visibility: hidden;
+  }
+  .loadingBar span {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
   }
 }
