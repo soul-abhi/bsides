@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { DelhiProgress } from "@/components/cinematic/delhi-scene";
+import { holdPageScroll } from "@/lib/scroll-lock";
 import styles from "./metro-cinematic-section.module.css";
 
 const DelhiScene = dynamic(() => import("@/components/cinematic/delhi-scene"), { ssr: false });
@@ -24,54 +25,46 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-// Hold the page while a slow journey finishes loading. Compensate for the
-// disappearing scrollbar so locking does not shift the layout.
-function holdPageScroll() {
-  const html = document.documentElement;
-  const y = window.scrollY;
-  const gutter = window.innerWidth - html.clientWidth;
-  const previousOverflow = html.style.overflow;
-  const previousPadding = html.style.paddingRight;
-  html.style.overflow = "hidden";
-  if (gutter > 0) html.style.paddingRight = `${gutter}px`;
-  const block = (event: Event) => event.preventDefault();
-  window.addEventListener("wheel", block, { passive: false });
-  window.addEventListener("touchmove", block, { passive: false });
-  let active = true;
-  return () => {
-    if (!active) return;
-    active = false;
-    window.removeEventListener("wheel", block);
-    window.removeEventListener("touchmove", block);
-    html.style.overflow = previousOverflow;
-    html.style.paddingRight = previousPadding;
-    window.scrollTo(0, y);
-  };
-}
-
 export function MetroCinematicSection() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef<DelhiProgress>({ current: 0, invalidate: null });
   const releaseHold = useRef<(() => void) | null>(null);
+  // Set only when the gate releases on purpose (timeout or skip link), so a
+  // cancelled or superseded lock does not immediately re-engage.
+  const gaveUp = useRef(false);
   const [mode, setMode] = useState<"idle" | "loading" | "ready" | "static" | "failed">("idle");
   const [held, setHeld] = useState(false);
   const enabled = mode === "loading" || mode === "ready";
-  // The page is only locked while the journey is loading and has reached the
-  // top of the viewport; readiness releases it.
   const holding = held && mode === "loading";
+  const release = useCallback(() => {
+    releaseHold.current?.();
+    releaseHold.current = null;
+    setHeld(false);
+  }, []);
+  const giveUp = useCallback(() => {
+    gaveUp.current = true;
+    release();
+  }, [release]);
+  // Latch synchronously from the scroll handler so momentum, keyboard jumps and
+  // in-page anchors cannot carry the visitor past the stage before the lock
+  // effect would have run. Re-entrant calls are cheap no-ops while locked.
+  const engageHold = useCallback((targetY: number) => {
+    if (gaveUp.current || releaseHold.current) return;
+    releaseHold.current = holdPageScroll(targetY);
+    setHeld(true);
+    setMode(current => current === "idle" ? "loading" : current);
+  }, []);
   const ready = useCallback((invalidate: () => void) => {
     progress.current.invalidate = invalidate;
-    releaseHold.current?.();
-    setHeld(false);
+    release();
     setMode(current => current === "loading" ? "ready" : current);
-  }, []);
+  }, [release]);
   const fail = useCallback(() => {
     progress.current.invalidate = null;
-    releaseHold.current?.();
-    setHeld(false);
+    release();
     setMode(current => current === "loading" || current === "ready" ? "failed" : current);
-  }, []);
+  }, [release]);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -110,40 +103,56 @@ export function MetroCinematicSection() {
     };
   }, [mode]);
 
-  // If the film is still loading when its stage reaches the top of the
-  // viewport, hold the page there until it is ready. Without this a visitor
-  // can scroll straight through the pin before the first frame exists and
-  // never see the journey at all.
+  // Gate the journey. While it is still loading, the visitor is stopped on the
+  // section's first frame rather than being allowed to scroll through an empty
+  // stage. The handler latches the moment the stage's start reaches the
+  // viewport top, from either idle or loading. Scrolling back up, or scrolling
+  // down from below the section, is never intercepted.
   useEffect(() => {
-    if (mode !== "loading") return;
+    if (mode !== "idle" && mode !== "loading") return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const element = stage.current;
     if (!element) return;
-    let triggered = false;
+
+    let lastY = window.scrollY;
     const check = () => {
-      if (triggered) return;
+      const y = window.scrollY;
+      const movingDown = y >= lastY;
+      lastY = y;
+      if (!movingDown) return;
       const rect = element.getBoundingClientRect();
+      // The stage must have reached the top of the viewport while some of it is
+      // still on screen. That excludes positions below the notes, so a later
+      // section never yanks a visitor back.
       if (rect.top > 0 || rect.bottom <= 0) return;
-      triggered = true;
-      window.scrollTo(0, window.scrollY + rect.top);
-      setHeld(true);
+      engageHold(y + rect.top);
     };
+
     check();
     window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, [mode]);
-
-  useEffect(() => {
-    if (!holding) return;
-    const release = holdPageScroll();
-    releaseHold.current = release;
-    // Never trap a visitor behind a stalled download.
-    const timer = window.setTimeout(() => setHeld(false), 12000);
+    window.addEventListener("resize", check);
     return () => {
-      window.clearTimeout(timer);
-      releaseHold.current = null;
-      release();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
     };
-  }, [holding]);
+  }, [mode, engageHold]);
+
+  // Never trap a visitor behind a stalled download.
+  useEffect(() => {
+    if (!held) return;
+    const timer = window.setTimeout(giveUp, 12000);
+    return () => window.clearTimeout(timer);
+  }, [held, giveUp]);
+
+  // Release the lock whenever the scene reaches a terminal state (including a
+  // reduced-motion change mid-load) and on unmount.
+  useEffect(() => {
+    if (mode === "ready" || mode === "failed" || mode === "static") release();
+  }, [mode, release]);
+  useEffect(() => () => {
+    releaseHold.current?.();
+    releaseHold.current = null;
+  }, []);
 
   useGSAP((_context, contextSafe) => {
     const section = root.current;
@@ -170,8 +179,15 @@ export function MetroCinematicSection() {
       state.invalidate?.();
     });
 
-    // Add the pin as soon as the stage enters the viewport, a screen before its
-    // start, so the film is armed before the visitor can reach the pin itself.
+    // Arm the pin as soon as the film is ready unless the visitor has already
+    // scrolled past the section. Waiting for IntersectionObserver left a window
+    // where a fast scroll could clear the stage before the pin existed.
+    const rect = element.getBoundingClientRect();
+    if (rect.bottom > 0) {
+      pin();
+      return;
+    }
+    // The visitor is already below the section: arm the pin if they scroll back.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
@@ -200,8 +216,7 @@ export function MetroCinematicSection() {
             const notes = document.getElementById("metro-cinematic-notes");
             if (!notes) return;
             event.preventDefault();
-            releaseHold.current?.();
-            setHeld(false);
+            giveUp();
             if (mode === "idle" || mode === "loading") setMode("static");
             notes.focus({ preventScroll: true });
             notes.scrollIntoView({ behavior: "instant" });
