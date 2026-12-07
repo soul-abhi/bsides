@@ -69,10 +69,10 @@
     align-items: center;
     gap: 10px 12px;
     margin-bottom: clamp(18px, 2.6vh, 30px);
-    font-size: 9.5px;
-    letter-spacing: 0.28em;
+    font-size: 10px;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--dh-muted);
+    color: #b3b3b3;
   }
   .dh-tag { color: #fff; }
   .dh-rule {
@@ -86,18 +86,16 @@
     width: 7px;
     height: 11px;
     background: #fff;
+    opacity: 0.9;
     vertical-align: -1px;
-    animation: dh-blink 1.15s steps(1) infinite;
-  }
-  @keyframes dh-blink {
-    50% { opacity: 0; }
   }
 
   .dh-title {
-    font-size: clamp(2.35rem, 5.4vw, 4.9rem);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-    font-weight: 500;
+    font-family: var(--signal-display);
+    font-size: clamp(2.1rem, 4.9vw, 4.3rem);
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    font-weight: 400;
     text-transform: uppercase;
     color: #fff;
   }
@@ -112,27 +110,18 @@
   }
   .dh-word--stroke {
     color: transparent;
-    -webkit-text-stroke: 1.4px rgb(255 255 255 / 92%);
+    -webkit-text-stroke: 1.6px rgb(255 255 255 / 92%);
   }
   @supports not ((-webkit-text-stroke: 1px #fff)) {
     .dh-word--stroke { color: #fff; }
   }
-  .dh-caret {
-    display: inline-block;
-    width: 0.42em;
-    height: 0.72em;
-    margin-left: 0.08em;
-    background: #fff;
-    vertical-align: -0.02em;
-    animation: dh-blink 1.15s steps(1) infinite;
-  }
 
   .dh-sub {
     margin-top: clamp(20px, 3vh, 30px);
-    max-width: 46ch;
-    color: #a8a8a8;
-    font-size: clamp(13px, 0.98vw, 14.5px);
-    line-height: 1.68;
+    max-width: 48ch;
+    color: #c0c0c0;
+    font-size: clamp(14px, 1.02vw, 15.5px);
+    line-height: 1.7;
     animation: dh-fade-up 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) 0.42s both;
   }
 
@@ -152,8 +141,8 @@
     padding: 0 18px;
     border: 1px solid transparent;
     font-family: inherit;
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: 11px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
@@ -200,16 +189,16 @@
     gap: 5px;
   }
   .dh-meta dt {
-    font-size: 8.5px;
-    letter-spacing: 0.24em;
+    font-size: 9px;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--dh-faint);
+    color: #7d7d7d;
   }
   .dh-meta dd {
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
+    font-size: 11px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #d8d8d8;
+    color: #ededed;
     white-space: nowrap;
   }
   @keyframes dh-fade-up {
@@ -298,7 +287,7 @@
       gap: 26px;
     }
     .dh-copy { max-width: none; }
-    .dh-title { font-size: clamp(2.05rem, 9.8vw, 3.7rem); }
+    .dh-title { font-size: clamp(1.8rem, 9vw, 3.4rem); }
     .dh-sub { margin-top: 17px; }
     .dh-actions { margin-top: 22px; }
     .dh-meta { margin-top: 24px; padding-top: 13px; }
@@ -316,8 +305,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .dh-blink,
-    .dh-caret,
     .dh-line,
     .dh-sub,
     .dh-actions,
