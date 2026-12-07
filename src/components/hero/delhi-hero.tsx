@@ -42,9 +42,6 @@ export function DelhiHero() {
                       </span>
                     );
                   })}
-                  {lineNumber === HEADLINE.length - 1 ? (
-                    <span className="dh-caret" aria-hidden="true" />
-                  ) : null}
                 </span>
               ))}
             </h1>
@@ -60,10 +57,6 @@ export function DelhiHero() {
               >
                 {content.ingress.cta.label}
                 <span className="dh-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a className="dh-btn dh-btn--ghost" href={content.ingress.secondary.href}>
-                {content.ingress.secondary.label}
-                <span className="dh-arrow" aria-hidden="true">→</span>
               </a>
             </div>
 
