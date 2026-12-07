@@ -155,6 +155,7 @@ export const content = {
       { label: "Contact", href: "mailto:poc@bsidesdelhi.com" },
       { label: "Rules", href: "/#rules" },
     ],
+    attribution: "No intelligence-agency affiliation.",
     disclaimer: "Fictional scenario. Isolated cyber-range. Event details await organiser confirmation.",
   },
 } as const;
