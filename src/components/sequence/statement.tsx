@@ -10,7 +10,11 @@ export function Statement() {
       </div>
       <div className="signal-editorial">
         <div data-reveal>
-          <h2 id="briefing-title" className="signal-heading">{content.briefing.title}</h2>
+          <h2 id="briefing-title" className="signal-heading" aria-label={content.briefing.title.replace("\n", " ")}>
+            {content.briefing.title.split("\n").map((line, i) => i === 1
+              ? <em key={line}>{line}</em>
+              : <span key={line} className="signal-heading__line">{line}{" "}</span>)}
+          </h2>
           <p className="signal-caption">A proposed capture-the-flag competition.<br />Not a confirmed event programme.</p>
         </div>
         <div className="signal-prose" data-reveal>

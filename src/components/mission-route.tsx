@@ -103,7 +103,7 @@ export function MissionRoute() {
         <span>EXTERNAL → OT</span>
       </div>
       <div className="signal-section__intro" data-reveal>
-        <h2 id="mission-title" className="signal-heading">The route<br /><em>to the control room.</em></h2>
+        <h2 id="mission-title" className="signal-heading">The route <em>to the control room.</em></h2>
         <p>From the external perimeter to the final control room.<br />Select a stage to read its objective.</p>
       </div>
       <div className="signal-mission__grid" data-reveal>
@@ -151,11 +151,15 @@ export function MissionRoute() {
             </svg>
           </div>
           <div ref={detail} id="mission-detail" className="signal-stage-detail" aria-live="polite" aria-atomic="true">
+            <span className="signal-stage-detail__ghost" aria-hidden="true">{String(active + 1).padStart(2, "0")}</span>
             <p className="signal-eyebrow">STAGE {String(active + 1).padStart(2, "0")} / {stage.area}</p>
             <h3>{stage.name}</h3>
             <p className="signal-stage-detail__objective">{stage.objective}</p>
             <p className="signal-stage-detail__description">{stage.description}</p>
             <ul className="signal-system-list">{stage.systems.map((system) => <li key={system}>{system}</li>)}</ul>
+          </div>
+          <div className="signal-mission__progress" aria-hidden="true">
+            <span style={{ width: `${((active + 1) / missionStages.length) * 100}%` }} />
           </div>
           <div className="signal-mission__controls">
             <button type="button" disabled={active === 0} onClick={() => select(active - 1)}><span aria-hidden="true">←</span> Previous</button>
