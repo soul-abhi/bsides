@@ -1,344 +1,206 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Home } from "lucide-react";
+import styles from "./page-not-found.module.css";
 
-// Combined component for 404 page
 export default function NotFoundPage() {
-  const router = useRouter();
-
   return (
-    <div className="w-full h-screen bg-black overflow-x-hidden flex justify-center items-center relative">
-      <MessageDisplay router={router} />
-      <CharactersAnimation />
+    <main className={styles.page} aria-labelledby="not-found-title">
       <CircleAnimation />
-    </div>
+      <CharactersAnimation />
+      <MessageDisplay />
+    </main>
   );
 }
 
-// 1. Message Display Component
-function MessageDisplay({ router }: { router: ReturnType<typeof useRouter> }) {
+function MessageDisplay() {
+  const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 1200);
-
-    return () => clearTimeout(timer);
+    const timer = window.setTimeout(() => setIsVisible(true),
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200);
+    return () => window.clearTimeout(timer);
   }, []);
-
-  const handleGoBack = () => {
-    router.back();
-  };
-
-  const handleGoHome = () => {
-    router.push("/");
+  const goBack = () => {
+    // A direct visit may have no useful history, or may have come from another site.
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    if (window.history.length > 1 && referrer?.origin === window.location.origin) router.back();
+    else router.replace("/");
   };
 
   return (
-    <div className="absolute flex flex-col justify-center items-center w-[90%] h-[90%] z-[100]">
-      <div
-        className={`flex flex-col items-center transition-opacity duration-500 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="text-[35px] font-semibold text-black m-[1%]">
-          Page Not Found
-        </div>
-        <div className="text-[80px] font-bold text-black m-[1%]">
-          404
-        </div>
-        <div className="text-[15px] w-1/2 min-w-[40%] text-center text-black m-[1%]">
-          The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
-        </div>
-        <div className="flex gap-6 mt-8">
-          <button
-            onClick={handleGoBack}
-            className="text-black border-2 border-black hover:bg-black hover:text-white transition-all duration-300 ease-in-out px-6 py-2 h-auto text-base font-medium flex items-center gap-2 hover:scale-105"
-          >
-            <ArrowLeft
-              className="transition-transform group-hover:translate-x-1"
-              width={20}
-              height={20}
-            />
-            Go Back
-          </button>
-          <button
-            onClick={handleGoHome}
-            className="bg-black text-white hover:bg-gray-900 transition-all duration-300 ease-in-out px-6 py-2 h-auto text-base font-medium flex items-center gap-2 hover:scale-105"
-          >
-            <Home
-              className="transition-transform group-hover:translate-x-1"
-              width={20}
-              height={20}
-            />
-            Go Home
-          </button>
-        </div>
+    <div className={styles.message}>
+      <div className={`${styles.content} ${isVisible ? styles.visible : ""}`} inert={!isVisible}>
+      <p className={styles.label}>Page Not Found</p>
+      <h1 id="not-found-title" className={styles.code}>404</h1>
+      <p className={styles.description}>
+        The page you are looking for might have been removed, had its name changed,
+        or is temporarily unavailable.
+      </p>
+      <div className={styles.actions}>
+        <button type="button" onClick={goBack} className={styles.back}>
+          <ArrowLeft size={20} aria-hidden="true" /> Go Back
+        </button>
+        <Link href="/" className={styles.home}>
+          <Home size={20} aria-hidden="true" /> Go Home
+        </Link>
+      </div>
       </div>
     </div>
   );
 }
 
-// 2. Characters Animation Component
-type StickFigure = {
-  top?: string;
-  bottom?: string;
-  src: string;
-  transform?: string;
-  speedX: number;
-  speedRotation?: number;
-};
+const FIGURES = [
+  { src: "character-running", top: "0%", duration: 1500, rotation: -90 },
+  { src: "character-tumbling", top: "10%", duration: 3000, spin: 2000 },
+  { src: "character-falling", top: "20%", duration: 5000, spin: 1000 },
+  { src: "character-running", top: "25%", duration: 2500, spin: 1500 },
+  { src: "character-running", top: "35%", duration: 2000, spin: 300 },
+  { src: "character-resting", top: "77%", duration: 0 },
+];
 
 function CharactersAnimation() {
-  const charactersRef = useRef<HTMLDivElement>(null);
+  const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Define stick figures with their properties using Unsplash stock images
-    const stickFigures: StickFigure[] = [
-      {
-        top: "0%",
-        src: "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=200&q=80",
-        transform: "rotateZ(-90deg)",
-        speedX: 1500,
-      },
-      {
-        top: "10%",
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-        speedX: 3000,
-        speedRotation: 2000,
-      },
-      {
-        top: "20%",
-        src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-        speedX: 5000,
-        speedRotation: 1000,
-      },
-      {
-        top: "25%",
-        src: "https://images.unsplash.com/photo-1500640767787-2e44c2cf33e0?auto=format&fit=crop&w=200&q=80",
-        speedX: 2500,
-        speedRotation: 1500,
-      },
-      {
-        top: "35%",
-        src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-        speedX: 2000,
-        speedRotation: 300,
-      },
-      {
-        bottom: "5%",
-        src: "https://images.unsplash.com/photo-1519075672329-93edf835fc0f?auto=format&fit=crop&w=200&q=80",
-        speedX: 0, // No horizontal movement
-      },
-    ];
-
-    // Clear existing content
-    if (charactersRef.current) {
-      charactersRef.current.innerHTML = "";
-    }
-
-    // Create and animate each stick figure
-    stickFigures.forEach((figure, index) => {
-      const stick = document.createElement("img");
-      stick.classList.add("characters");
-      stick.style.position = "absolute";
-      stick.style.width = "18%";
-      stick.style.height = "18%";
-      stick.style.objectFit = "contain";
-
-      // Set position
-      if (figure.top) stick.style.top = figure.top;
-      if (figure.bottom) stick.style.bottom = figure.bottom;
-
-      // Set image source
-      stick.src = figure.src;
-      stick.alt = "Character";
-
-      // Set initial transform if specified
-      if (figure.transform) stick.style.transform = figure.transform;
-
-      // Append to the container
-      charactersRef.current?.appendChild(stick);
-
-      // Skip animation for the last figure (index 5)
-      if (index === 5) return;
-
-      // Horizontal movement animation
-      stick.animate(
-        [{ left: "100%" }, { left: "-20%" }],
-        { duration: figure.speedX, easing: "linear", fill: "forwards" }
-      );
-
-      // Skip rotation for the first figure (index 0)
-      if (index === 0) return;
-
-      // Rotation animation
-      if (figure.speedRotation) {
-        stick.animate(
-          [{ transform: "rotate(0deg)" }, { transform: "rotate(-360deg)" }],
-          { duration: figure.speedRotation, iterations: Infinity, easing: "linear" }
-        );
-      }
+    const element = container.current;
+    if (!element) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animations: Animation[] = [];
+    const cancel = () => { animations.forEach(animation => animation.cancel()); animations = []; };
+    const visibility = () => animations.forEach(animation => {
+      if (document.hidden) animation.pause();
+      else if (animation.playState === "paused") animation.play();
     });
-
-    // Cleanup function
+    const start = () => {
+      cancel();
+      if (media.matches) return;
+      Array.from(element.children).forEach((node, index) => {
+        const figure = FIGURES[index];
+        if (!figure.duration) return;
+        // Viewport units adapt to resizing without destroying the characters.
+        const travel = node.animate([
+          { transform: "translateX(99vw)" },
+          { transform: "translateX(-19.8vw)" },
+        ], { duration: figure.duration, easing: "linear", fill: "forwards" });
+        animations.push(travel);
+        const image = node.firstElementChild;
+        if (figure.spin && image) {
+          animations.push(image.animate([
+            { transform: "rotate(0deg)" }, { transform: "rotate(-360deg)" },
+          ], { duration: figure.spin, iterations: Math.ceil(figure.duration / figure.spin), easing: "linear" }));
+        }
+      });
+      visibility();
+    };
+    start();
+    media.addEventListener("change", start);
+    document.addEventListener("visibilitychange", visibility);
     return () => {
-      if (charactersRef.current) {
-        charactersRef.current.innerHTML = "";
-      }
+      cancel();
+      media.removeEventListener("change", start);
+      document.removeEventListener("visibilitychange", visibility);
     };
-  }, []);
-
-  // Handle window resize
-  useEffect(() => {
-    const handleResize = () => {
-      if (charactersRef.current) {
-        charactersRef.current.innerHTML = "";
-
-        // Re-create animations after resize
-        charactersRef.current.dispatchEvent(new Event("contentchanged"));
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <div
-      ref={charactersRef}
-      className="absolute w-[99%] h-[95%]"
-    />
+    <div ref={container} className={styles.characters} aria-hidden="true">
+      {FIGURES.map((figure, index) => (
+        <div key={index} className={figure.duration ? styles.moving : styles.resting} style={{ top: figure.top }}>
+          {/* Local decorative SVGs preserve the supplied component's character artwork. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/media/404/${figure.src}.svg`} alt="" width={180} height={180}
+            style={figure.rotation ? { transform: `rotate(${figure.rotation}deg)` } : undefined} />
+        </div>
+      ))}
+    </div>
   );
-}
-
-// 3. Circle Animation Component
-interface Circulo {
-  x: number;
-  y: number;
-  size: number;
 }
 
 function CircleAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const requestIdRef = useRef<number | undefined>(undefined);
-  const timerRef = useRef(0);
-  const circulosRef = useRef<Circulo[]>([]);
 
-  // Initialize circles array
-  const initArr = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    circulosRef.current = [];
-
-    for (let index = 0; index < 300; index++) {
-      const randomX = Math.floor(
-        Math.random() * ((canvas.width * 3) - (canvas.width * 1.2) + 1)
-      ) + (canvas.width * 1.2);
-
-      const randomY = Math.floor(
-        Math.random() * ((canvas.height) - (canvas.height * (-0.2) + 1))
-      ) + (canvas.height * (-0.2));
-
-      const size = canvas.width / 1000;
-
-      circulosRef.current.push({ x: randomX, y: randomY, size });
-    }
-  };
-
-  // Drawing function
-  const draw = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    timerRef.current++;
-    context.setTransform(1, 0, 0, 1, 0, 0);
-
-    const distanceX = canvas.width / 80;
-    const growthRate = canvas.width / 1000;
-
-    context.fillStyle = "white";
-    context.clearRect(0, 0, canvas.width, canvas.height);
-
-    circulosRef.current.forEach((circulo) => {
-      context.beginPath();
-
-      if (timerRef.current < 65) {
-        circulo.x = circulo.x - distanceX;
-        circulo.size = circulo.size + growthRate;
-      }
-
-      if (timerRef.current > 65 && timerRef.current < 500) {
-        circulo.x = circulo.x - (distanceX * 0.02);
-        circulo.size = circulo.size + (growthRate * 0.2);
-      }
-
-      context.arc(circulo.x, circulo.y, circulo.size, 0, 360);
-      context.fill();
-    });
-
-    if (timerRef.current > 500) {
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
-      }
-      return;
-    }
-
-    requestIdRef.current = requestAnimationFrame(draw);
-  };
-
-  // Initialize canvas and start animation
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let elapsed = 0;
+    let previous = 0;
+    let width = 1;
+    let height = 1;
+    let settled = false;
+    let circles: { x: number; y: number; radius: number }[] = [];
+    const duration = 500 * (1000 / 60);
 
-    // Set canvas dimensions
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    // Initialize and start animation
-    timerRef.current = 0;
-    initArr();
-    draw();
-
-    // Handle window resize
-    const handleResize = () => {
-      if (!canvas) return;
-
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      timerRef.current = 0;
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
-      }
-
-      const context = canvas.getContext("2d");
-      if (context) {
-        context.reset();
-      }
-
-      initArr();
-      draw();
+    const paintWhite = () => {
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, width, height);
     };
-
-    window.addEventListener("resize", handleResize);
-
-    // Clean up
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
+    const draw = (now: number) => {
+      frame = 0;
+      elapsed += previous ? Math.min(now - previous, 50) : 0;
+      previous = now;
+      if (media.matches) {
+        settled = true;
+        paintWhite();
+        return;
       }
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = "#fff";
+      // Preserve the supplied 500-frame, two-stage sweep at any refresh rate.
+      const tick = Math.min(elapsed / (1000 / 60), 500);
+      const fast = Math.min(tick, 64);
+      const slow = Math.max(0, tick - 65);
+      circles.forEach(circle => {
+        context.beginPath();
+        context.arc(circle.x - (width / 80) * (fast + slow * .02), circle.y,
+          circle.radius + (width / 1000) * (fast + slow * .2), 0, Math.PI * 2);
+        context.fill();
+      });
+      if (elapsed >= duration) settled = true;
+      else frame = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      cancelAnimationFrame(frame);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      circles = Array.from({ length: 300 }, () => ({
+        x: width * (1.2 + Math.random() * 1.8),
+        y: height * (-.2 + Math.random() * 1.2),
+        radius: width / 1000,
+      }));
+      previous = 0;
+      if (media.matches) { settled = true; paintWhite(); }
+      else if (settled) { elapsed = duration; draw(performance.now()); }
+      else if (!document.hidden) frame = requestAnimationFrame(draw);
+    };
+    const visibility = () => {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (!document.hidden && !settled) frame = requestAnimationFrame(draw);
+    };
+    const motion = () => { if (media.matches) { settled = true; resize(); } };
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    media.addEventListener("change", motion);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      media.removeEventListener("change", motion);
+      document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="w-full h-full" />;
+  return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
 }
