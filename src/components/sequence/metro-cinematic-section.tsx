@@ -68,14 +68,19 @@ export function MetroCinematicSection() {
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
+    const apply = () => {
       progress.current.invalidate = null;
       setMode(media.matches ? "static" : "idle");
     };
-    if (media.matches) update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+    const onChange = () => {
+      // A lock held mid-load is released if the visitor switches to reduced motion.
+      if (media.matches) release();
+      apply();
+    };
+    if (media.matches) apply();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [release]);
 
   // Warm the journey as soon as the hero has settled so it is usually ready
   // before the visitor arrives. Scrolling early short-circuits the wait.
@@ -144,11 +149,7 @@ export function MetroCinematicSection() {
     return () => window.clearTimeout(timer);
   }, [held, giveUp]);
 
-  // Release the lock whenever the scene reaches a terminal state (including a
-  // reduced-motion change mid-load) and on unmount.
-  useEffect(() => {
-    if (mode === "ready" || mode === "failed" || mode === "static") release();
-  }, [mode, release]);
+  // Release the lock on unmount.
   useEffect(() => () => {
     releaseHold.current?.();
     releaseHold.current = null;
@@ -234,17 +235,26 @@ export function MetroCinematicSection() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>DELHI / A SCROLL-CONTROLLED FILM</p>
           <h2 id="metro-cinematic-title">{METRO_CHAPTERS[0].title}</h2>
-          <p className={styles.detail} aria-live="polite">{mode === "ready" ? METRO_CHAPTERS[0].detail : mode === "loading" ? holding ? "Loading the 3D journey — scrolling unlocks as soon as it is ready." : "Preparing the 3D journey…" : "BSides Delhi 2027 / date and venue TBA"}</p>
+          <p className={styles.detail} aria-live="polite">{mode === "ready" ? METRO_CHAPTERS[0].detail : mode === "loading" ? holding ? "Loading the 3D journey. Scrolling unlocks as soon as it is ready." : "Preparing the 3D journey…" : "BSides Delhi 2027 / date and venue TBA"}</p>
           <a className={styles.attribution} href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors / ODbL</a>
         </div>
       </div>
       <div className={styles.notes} id="metro-cinematic-notes" tabIndex={-1}>
         <p className={styles.eyebrow}>READING THE MODEL</p>
-        <h2>Real geography.<br />Honest limitations.</h2>
+        <h2>Real geography.<br /><em>Honest limitations.</em></h2>
         <div className={styles.notesGrid}>
           <p>This cinematic follows the real elevated Blue Line alignment from Supreme Court to Indraprastha. Delhi&apos;s boundary, roads, four Metro alignments, Yamuna segments and 785 corridor building footprints come from OpenStreetMap. Station positions are mapped; this is not a confirmed BSides route or venue. Event date and venue remain TBA. The announcement is part of a creative study, not a DMRC endorsement.</p>
           <p>Train, station architecture, interiors, platforms and entrances are procedural, reference-based approximations, not manufacturer CAD or surveyed reproductions. The viaduct uses a constant estimated 14 m rail height. Terrain is flat; building heights without reliable tags default to 10 m. Outer-Delhi road and building coverage is incomplete. Four routes are not the complete Metro network.</p>
-          <p><a href="/media/delhi/corridor-sources.json">Corridor provenance and coverage</a><br /><a href="/media/delhi/corridor.json.gz">Download corridor geographic database / ODbL</a><br /><a href="/media/delhi/source-geometry.json.gz">Download overview geographic database / ODbL</a><br /><a href="/media/delhi/sources.json">Overview source provenance</a><br /><Link href="/cinematic" prefetch={false}>Open the full Metro journey</Link></p>
+          <div className={styles.notesSources}>
+            <p className={styles.notesSourcesLabel}>Sources / ODbL</p>
+            <ul>
+              <li><a href="/media/delhi/corridor-sources.json">Corridor provenance and coverage</a></li>
+              <li><a href="/media/delhi/corridor.json.gz">Download corridor geographic database / ODbL</a></li>
+              <li><a href="/media/delhi/source-geometry.json.gz">Download overview geographic database / ODbL</a></li>
+              <li><a href="/media/delhi/sources.json">Overview source provenance</a></li>
+              <li><Link href="/cinematic" prefetch={false}>Open the full Metro journey</Link></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

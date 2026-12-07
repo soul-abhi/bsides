@@ -1,28 +1,92 @@
-/* Site-specific typography for the dither footer. */
-.site-footer .rdf-logo {
-  font-family: var(--font-cormorant), "Times New Roman", serif;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+/* Minimal footer: pure black, text and links only. No rules, borders,
+   backgrounds, gradients or animation. */
+
+.footer {
+  background: #000;
+  color: #fff;
 }
 
-.site-footer .rdf-tag {
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px 48px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo img {
+  flex: none;
+}
+
+.footer-name {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.footer-note {
+  max-width: 46ch;
+  margin-top: 12px;
+  font-size: 13px;
   line-height: 1.7;
+  color: rgb(255 255 255 / 60%);
+  text-wrap: pretty;
 }
 
-.site-footer .rdf-credit {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-/* Snow canvas layer — rendered inside the footer component. */
-.site-footer .rdf-snow {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 50;
-  background: transparent;
-  image-rendering: auto;
+.footer-nav a {
+  color: rgb(255 255 255 / 80%);
+  transition: color 160ms ease;
+}
+
+.footer-nav a:hover {
+  color: #fff;
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 45%);
+}
+
+@media (max-width: 720px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding: 56px 20px 44px;
+  }
+
+  .footer-nav {
+    gap: 10px 22px;
+  }
+
+  .footer-legal {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-nav a {
+    transition: none;
+  }
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { content } from "@/content/site";
+import { BrandEmblem } from "./BrandEmblem";
 
 const LINKS = [
   { label: "Community", href: "#metro-cinematic" },
@@ -39,7 +40,10 @@ export function SiteNav() {
     <header className="signal-nav">
       <a href="#main-content" className="signal-skip">Skip to content</a>
       <div className="signal-nav__inner">
-        <Link href="/" className="signal-brand" aria-label="BSides Delhi home">{content.wordmark.first}<span> / {content.wordmark.second}</span></Link>
+        <Link href="/" className="signal-brand" aria-label="BSides Delhi home">
+          <BrandEmblem height={36} />
+          <span className="signal-brand-text" aria-hidden="true">{content.wordmark.first}<span> / {content.wordmark.second}</span></span>
+        </Link>
         <nav className="signal-nav__links" aria-label="Primary">
           {LINKS.map((link) => <a key={link.label} href={hrefFor(link.href)} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</a>)}
         </nav>

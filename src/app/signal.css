@@ -14,7 +14,7 @@
   }
 
   html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-  body { background: var(--signal-bg); color: var(--signal-body); }
+  body { background: #000; color: var(--signal-body); }
   ::selection { background: var(--signal); color: var(--signal-bg); }
   :focus-visible { outline: 2px solid var(--signal); outline-offset: 5px; }
 }
@@ -22,7 +22,8 @@
 @layer components {
   .signal-nav { position: relative; z-index: 40; background: #000; border-bottom: 1px solid var(--signal-rule); }
   .signal-nav__inner { max-width: 1440px; margin-inline: auto; padding: 14px 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-  .signal-brand { color: var(--signal); font-family: var(--signal-serif); font-size: 30px; line-height: 1; letter-spacing: 0.045em; white-space: nowrap; }
+  .signal-brand { display: inline-flex; align-items: center; gap: 14px; color: var(--signal); font-family: var(--signal-serif); font-size: 30px; line-height: 1; letter-spacing: 0.045em; white-space: nowrap; }
+  .signal-brand img { flex: none; }
   .signal-brand > span { font-family: var(--signal-mono); font-size: 10px; letter-spacing: 0.12em; vertical-align: middle; }
   .signal-nav__links { display: flex; align-items: center; gap: clamp(20px, 2.3vw, 36px); }
   .signal-nav__links a, .signal-footer__bottom nav a { color: var(--signal-body); font-size: 11px; transition: color 180ms ease; }
@@ -261,7 +262,9 @@
   :root { --nav-height: 84px; }
   html { scroll-padding-top: 25px; }
   .signal-nav__inner { padding: 19px 22px; gap: 12px; }
-  .signal-brand { font-size: 27px; }
+  .signal-brand { font-size: 27px; gap: 10px; }
+  .signal-brand img { height: 28px; width: auto; }
+  .signal-brand-text { display: none; }
   .signal-brand > span { font-size: 8px; }
   .signal-nav .signal-button--small { min-height: 36px; padding: 8px 12px; gap: 18px; font-size: 9px; }
   .signal-menu { min-width: 36px; min-height: 36px; }

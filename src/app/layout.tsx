@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { DisplayFont } from "@/components/display-font";
 import "./globals.css";
 import "./signal.css";
 import "./readability.css";
+import "./sections.css";
 import "./delhi-map.css";
 
 // Self-hosted variable fonts: no build-time Google Fonts request, so the build
-// is unaffected by TLS-intercepting proxies (SELF_SIGNED_CERT_IN_CHAIN).
+// is unaffected by TLS-intercepting proxies (SELF_SIGNED_CERT_IN_CHAIN). The
+// display face is loaded at runtime by DisplayFont for the same reason.
 const cormorant = localFont({
   src: [
     { path: "../fonts/CormorantGaramond-Variable.woff2", weight: "300 700", style: "normal" },
@@ -32,7 +35,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+      <body>
+        <DisplayFont />
+        {children}
+      </body>
     </html>
   );
 }

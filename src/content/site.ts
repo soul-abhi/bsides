@@ -108,7 +108,7 @@ export const content = {
   briefing: {
     title: "A fictional war.\nA real cyber-range.",
     paragraphs: [
-      "In a fictional Israel–Iran cyber-conflict, your team plays a Mossad cyber-operation unit. The target is a simulated Iranian nuclear-enrichment facility, not a real-world system.",
+      "In a fictional Israel-Iran cyber-conflict, your team plays a Mossad cyber-operation unit. The target is a simulated Iranian nuclear-enrichment facility, not a real-world system.",
       "Start at the external network. Cross the DMZ, explore the internal systems and reach industrial control. Your objective: stop the simulated centrifuges before enrichment reaches its critical threshold.",
     ],
     scope: "This is a training scenario, not a live operation. Every target belongs to an isolated cyber-range.",
@@ -148,16 +148,13 @@ export const content = {
   ],
 
   footer: {
-    first: "BSides",
-    second: "Delhi",
+    note: "A community-run security conference in New Delhi / NCR.",
     links: [
-      { label: "Official chapter", href: "https://bsidesdelhi.com/" },
+      { label: "Official site", href: "https://bsidesdelhi.com/" },
+      { label: "Instagram", href: "https://instagram.com/securitybsidesdelhi" },
       { label: "Contact", href: "mailto:poc@bsidesdelhi.com" },
       { label: "Rules", href: "/#rules" },
     ],
-    disclaimer: "Fictional scenario. Isolated cyber-range. No live facility or public network is involved.",
-    attribution: "CTF programme concept. Event details await organiser confirmation. No intelligence-agency affiliation.",
-    credit: "Part of the Security BSides community",
-    cta: { label: "Follow the chapter", href: "https://instagram.com/securitybsidesdelhi" },
+    disclaimer: "Fictional scenario. Isolated cyber-range. Event details await organiser confirmation.",
   },
 } as const;
