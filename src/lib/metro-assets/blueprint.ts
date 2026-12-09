@@ -74,19 +74,30 @@ export class BlueprintBuilder {
   }
 }
 
-export function signTexture(lines: { text: string; size: number; weight?: string }[], width = 1024, height = 384, dotMatrix = false) {
+export function signTexture(lines: { text: string; size: number; weight?: string }[], width = 1024, height = 384, dotMatrix = false, logo?: HTMLImageElement) {
   const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Station signage requires a Canvas2D context");
   ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, width, height);
   ctx.strokeStyle = "#adadad"; ctx.lineWidth = 2; ctx.strokeRect(12, 12, width - 24, height - 24);
+  let textLeft = 30;
+  if (logo) {
+    const logoWidth = width * 0.28;
+    const logoHeight = logoWidth * logo.naturalHeight / logo.naturalWidth;
+    ctx.save();
+    ctx.filter = "grayscale(1)";
+    ctx.drawImage(logo, width * 0.04, (height - logoHeight) / 2, logoWidth, logoHeight);
+    ctx.restore();
+    textLeft = width * 0.36;
+  }
+  const textWidth = width - textLeft - 30;
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#f5f5f5";
   const total = lines.reduce((sum, line) => sum + line.size * 1.4, 0);
   let y = (height - total) / 2;
   for (const line of lines) {
     y += line.size * 0.7;
     ctx.font = `${line.weight ?? "500"} ${line.size}px ${dotMatrix ? "monospace" : "Arial, sans-serif"}`;
-    ctx.fillText(line.text, width / 2, y, width - 60);
+    ctx.fillText(line.text, textLeft + textWidth / 2, y, textWidth);
     y += line.size * 0.7;
   }
   if (dotMatrix) {

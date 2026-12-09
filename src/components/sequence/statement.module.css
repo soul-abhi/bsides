@@ -1,0 +1,267 @@
+.briefing {
+  isolation: isolate;
+  background: #000;
+}
+
+.briefing .heading em {
+  -webkit-text-stroke: 1px var(--signal-paper);
+  color: transparent;
+}
+
+.prose {
+  position: relative;
+  padding: clamp(24px, 3vw, 40px);
+  background: linear-gradient(135deg, rgb(255 255 255 / 3%), transparent 65%);
+  border-left: 1px solid var(--signal-rule-strong);
+}
+
+.prose::before,
+.prose::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 20px;
+  height: 1px;
+  background: var(--signal-paper);
+}
+
+.prose::before { top: 0; }
+.prose::after { bottom: 0; }
+
+.briefing .scope {
+  position: relative;
+  padding: 18px 18px 18px 48px;
+  border-left: 0;
+  background: rgb(255 255 255 / 4%);
+}
+
+.scopeIcon {
+  position: absolute;
+  top: 21px;
+  left: 16px;
+  color: var(--signal-paper);
+}
+
+.signal {
+  position: relative;
+  width: min(100%, 360px);
+  height: 220px;
+  margin-top: 36px;
+  overflow: hidden;
+  color: var(--signal-paper);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 88%, transparent);
+}
+
+.signalTicks,
+.signalOrbit,
+.signalInner,
+.signalCore {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.signalTicks {
+  width: 208px;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from 0deg, rgb(247 247 245 / 35%) 0deg 0.5deg, transparent 0.5deg 5deg);
+  mask-image: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+}
+
+.signalOrbit {
+  width: 176px;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-rule-strong);
+}
+
+.signalNode {
+  position: absolute;
+  inset: -4px calc(50% - 4px);
+  transform-origin: center;
+}
+
+.signalNode i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--signal-paper);
+  background: var(--signal-surface);
+}
+
+.signalNode:nth-child(3n + 1) i { background: var(--signal-paper); }
+
+.signalInner {
+  width: 138px;
+  aspect-ratio: 1;
+  border: 1px dashed rgb(247 247 245 / 16%);
+  rotate: -24deg;
+}
+
+.signalCore {
+  display: grid;
+  place-items: center;
+  width: 102px;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-rule);
+  background: radial-gradient(circle at 50% 100%, rgb(255 255 255 / 8%), transparent 75%);
+}
+
+.signalLead,
+.signalTail {
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 104px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--signal-rule-strong));
+}
+
+.signalLead { left: 0; }
+.signalTail { right: 0; rotate: 180deg; }
+
+.facts > .fact {
+  position: relative;
+  overflow: hidden;
+  gap: 24px;
+  transition: background-color 250ms ease;
+}
+
+.fact::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 40px;
+  height: 2px;
+  background: var(--signal-paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms ease;
+}
+
+.fact:hover { background: rgb(255 255 255 / 3%); }
+.fact:hover::after { transform: scaleX(1); }
+
+.fact > dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.factValue { display: inline-flex; align-items: baseline; }
+.facts .fact > dd > span { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.factValue small { margin-left: 6px; font: 400 0.3em var(--signal-mono); color: var(--signal-muted); }
+
+.stageGlyph {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+}
+
+.stageGlyph i {
+  display: block;
+  width: 3px;
+  height: 18px;
+  background: var(--signal-paper);
+  opacity: 0.35;
+  transition: transform 350ms ease, opacity 350ms ease;
+}
+
+.stageGlyph i:nth-child(3n + 1) { height: 34px; opacity: 0.8; }
+.stageGlyph i:nth-child(3n + 2) { height: 26px; }
+.fact:hover .stageGlyph i { transform: scaleY(1.15); opacity: 1; }
+
+.teamGlyph {
+  display: grid;
+  grid-template-columns: repeat(5, 6px);
+  gap: 5px;
+  rotate: -12deg;
+  transition: transform 350ms ease;
+}
+
+.teamGlyph i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgb(247 247 245 / 65%);
+}
+
+.teamGlyph i:nth-child(3n) { background: var(--signal-paper); }
+.fact:hover .teamGlyph { transform: rotate(12deg); }
+
+.clockGlyph {
+  display: block;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--signal-rule-strong);
+  border-radius: 50%;
+}
+
+.clockGlyph::before,
+.clockGlyph::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 1px;
+  background: var(--signal-paper);
+  transform-origin: bottom;
+}
+
+.clockGlyph::before { height: 14px; }
+.clockGlyph::after { height: 10px; rotate: -60deg; }
+
+@keyframes clockTurn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stageWave {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.35; }
+  50% { transform: scaleY(1); opacity: 0.95; }
+}
+
+@keyframes teamWave {
+  0%, 65%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
+  32% { transform: translateY(-2px) scale(1.15); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stageGlyph i { animation: stageWave 2.4s ease-in-out infinite; }
+  .teamGlyph i { animation: teamWave 3.2s ease-in-out infinite; }
+  .clockGlyph::before { animation: clockTurn 12s steps(60, end) infinite; }
+  .clockGlyph::after { animation: clockTurn 144s linear infinite; }
+}
+
+@media (max-width: 900px) {
+  .signal { margin-top: 22px; height: 180px; }
+  .signalTicks { width: 172px; }
+  .signalOrbit { width: 144px; }
+  .signalInner { width: 112px; }
+  .signalCore { width: 86px; }
+  .signalCore svg { width: 50px; }
+  .signalLead, .signalTail { width: calc(50% - 86px); }
+  .facts > .fact { align-items: center; }
+  .fact > dd { width: min(52%, 260px); flex-shrink: 0; }
+  .prose { padding: 24px; }
+}
+
+@media (max-width: 640px) {
+  .signal { width: 100%; }
+  .prose { padding: 20px; }
+  .facts > .fact { gap: 16px; }
+  .stageGlyph { gap: 3px; }
+  .stageGlyph i { width: 2px; }
+  .teamGlyph { grid-template-columns: repeat(5, 4px); gap: 4px; }
+  .teamGlyph i { width: 4px; height: 4px; }
+  .clockGlyph { width: 34px; height: 34px; }
+  .factValue small { margin-left: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fact, .fact::after, .stageGlyph i, .teamGlyph { transition: none; }
+  .fact:hover .stageGlyph i, .fact:hover .teamGlyph { transform: none; }
+}

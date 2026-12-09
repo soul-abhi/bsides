@@ -41,7 +41,7 @@ function distantStation() {
   return root;
 }
 
-export function createMetroStation(index: number) {
+export function createMetroStation(index: number, noticeBoardLogo?: HTMLImageElement) {
   const b = new BlueprintBuilder(`station:${STATIONS[index].name}`, "#bababa");
   const floor = 1.25;
   // Side platform with an actual stairwell void in its floor.
@@ -147,7 +147,7 @@ export function createMetroStation(index: number) {
   }
   display.box([5.2, 0.035, 0.08], [5.6, 3.86, 28.84]);
   root.add(display.finish());
-  const boardTexture = signTexture([{ text: "DELHI METRO", size: 38 }, { text: "COMING SOON", size: 110, weight: "bold" }, { text: "BSIDES DELHI 2027", size: 42 }], 1536, 560, true);
+  const boardTexture = signTexture([{ text: "DELHI METRO", size: 38 }, { text: "COMING SOON", size: 110, weight: "bold" }, { text: "BSIDES DELHI 2027", size: 42 }], 1536, 560, true, noticeBoardLogo);
   const board = signPlane(boardTexture, 5.35, 1.9, [5.6, 4.8, 28.805]);
   board.name = "COMING-SOON:physical-dot-matrix";
   root.add(board);

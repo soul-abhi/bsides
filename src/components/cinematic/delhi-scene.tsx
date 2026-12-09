@@ -68,8 +68,13 @@ function MetroWorld({ progress, onReady, onFailure, onFrame, data, diagnostics, 
     scene.add(root);
     const load = async () => {
       try {
+        const noticeBoardLogo = new Image();
+        noticeBoardLogo.src = "/brand/bsides-delhi-2027.svg";
+        // Decode before painting the canvas texture; retain readable signage if it fails.
+        const logo = await noticeBoardLogo.decode().then(() => noticeBoardLogo, () => undefined);
+        if (abort.signal.aborted) return;
         const train = createMetroTrain(); root.add(train.root);
-        const stations = [createMetroStation(0), createMetroStation(1)]; stations.forEach(station => root.add(station.root));
+        const stations = [createMetroStation(0, logo), createMetroStation(1, logo)]; stations.forEach(station => root.add(station.root));
         const railway = createElevatedRailway(); root.add(railway);
         const geography = createCorridorGeography(data); root.add(geography);
         root.add(createYamuna(data));

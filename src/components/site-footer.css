@@ -83,20 +83,26 @@
 }
 
 .footer-title {
-  max-width: 15ch;
+  max-width: 100%;
   margin-top: clamp(30px, 4vw, 46px);
   color: var(--signal-text);
-  font-family: var(--signal-serif);
-  font-size: clamp(38px, 4.8vw, 68px);
-  font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-family: var(--font-footer-display), Impact, sans-serif;
+  font-size: clamp(60px, 6.4vw, 92px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
 }
 
-.footer-title em {
+.footer-title > span { display: block; }
+
+.footer-title .footer-title__tagline {
+  margin-top: 12px;
   color: #fff;
-  font-weight: 300;
+  font-size: 0.62em;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .footer-note {
@@ -262,7 +268,7 @@
   }
 
   .footer-title {
-    max-width: 18ch;
+    max-width: 740px;
   }
 
   .footer-directory {
@@ -287,7 +293,7 @@
   }
 
   .footer-title {
-    font-size: clamp(34px, 10vw, 48px);
+    font-size: clamp(52px, 14vw, 80px);
   }
 
   .footer-directory {

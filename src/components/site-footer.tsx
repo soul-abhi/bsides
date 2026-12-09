@@ -1,8 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
+import localFont from "next/font/local";
 import { content } from "@/content/site";
 import { BrandEmblem } from "@/components/hero/BrandEmblem";
 import "./site-footer.css";
+
+const footerDisplay = localFont({
+  src: "../fonts/Anton-Regular.ttf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--font-footer-display",
+});
 
 const YEAR = new Date().getFullYear();
 
@@ -27,16 +37,15 @@ export function SiteFooter() {
         <div className="footer-main">
           <div className="footer-signoff">
             <Link href="/" className="footer-logo" aria-label="BSides Delhi home">
-              <BrandEmblem height={42} />
+              <BrandEmblem height={67} />
               <span className="footer-wordmark" aria-hidden="true">
                 {content.wordmark.first} {content.wordmark.second}
               </span>
             </Link>
 
-            <h2 id="footer-title" className="footer-title">
-              New Delhi.
-              <br />
-              <em>Independent by design.</em>
+            <h2 id="footer-title" className={`footer-title ${footerDisplay.variable}`}>
+              <span>New Delhi.</span>
+              <span className="footer-title__tagline">Independent by design.</span>
             </h2>
 
             <p className="footer-note">{content.footer.note}</p>
