@@ -119,7 +119,7 @@
 
 .copy {
   position: absolute;
-  inset: auto 40px 26px;
+  inset: auto 40px 100px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -157,6 +157,45 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.journeyNavigation {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.journeyArrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 85%);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.journeyArrow:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.journeyArrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.journeyArrow svg { transition: transform 180ms ease; }
+.journeyArrow:first-child:hover svg { transform: translateY(-2px); }
+.journeyArrow:last-child:hover svg { transform: translateY(2px); }
 
 .notes {
   position: relative;
@@ -331,6 +370,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .journeyArrow, .journeyArrow svg { transition: none; }
+  .journeyArrow svg { transform: none !important; }
   .canvas {
     opacity: 0 !important;
     visibility: hidden;

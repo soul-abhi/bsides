@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -46,6 +47,18 @@ export function MetroCinematicSection() {
     gaveUp.current = true;
     release();
   }, [release]);
+  const leaveJourney = (direction: "up" | "down") => {
+    const target = direction === "up"
+      ? document.querySelector<HTMLElement>(".landing-top")
+      : document.getElementById("metro-cinematic-notes");
+    if (!target) return;
+    // Release the loading gate before jumping outside the pinned sequence.
+    // An instant jump avoids scrubbing through the whole film on the way out.
+    giveUp();
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+  };
   // Latch synchronously from the scroll handler so momentum, keyboard jumps and
   // in-page anchors cannot carry the visitor past the stage before the lock
   // effect would have run. Re-entrant calls are cheap no-ops while locked.
@@ -237,6 +250,16 @@ export function MetroCinematicSection() {
           <h2 id="metro-cinematic-title">{METRO_CHAPTERS[0].title}</h2>
           <p className={styles.detail} aria-live="polite">{mode === "ready" ? METRO_CHAPTERS[0].detail : mode === "loading" ? holding ? "Loading the 3D journey. Scrolling unlocks as soon as it is ready." : "Preparing the 3D journey…" : "BSides Delhi 2027 / date and venue TBA"}</p>
           <a className={styles.attribution} href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors / ODbL</a>
+        </div>
+        <div className={styles.journeyNavigation} role="group" aria-label="Skip Metro journey">
+          <button type="button" className={styles.journeyArrow}
+            onClick={() => leaveJourney("up")} aria-label="Return to the hero" title="Return to the hero">
+            <ArrowUp size={22} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+          <button type="button" className={styles.journeyArrow}
+            onClick={() => leaveJourney("down")} aria-label="Skip Metro journey to Reading the model" title="Skip to Reading the model">
+            <ArrowDown size={22} strokeWidth={1.7} aria-hidden="true" />
+          </button>
         </div>
       </div>
       <div className={styles.notes} id="metro-cinematic-notes" tabIndex={-1}>
