@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DelhiCinematic from "@/components/cinematic/delhi-cinematic";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "The Metro Journey | BSides Delhi 2027",
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function CinematicPage() {
-  return <DelhiCinematic />;
+  return (
+    <>
+      <DelhiCinematic />
+      <SiteFooter onJourneyPage />
+    </>
+  );
 }

@@ -1,23 +1,44 @@
-.landing-top {
-  --dh-accent: #fff;
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
+.landing-nav {
+  --landing-gutter: clamp(20px, 4vw, 64px);
   background: #000;
+  color: #fff;
 }
-.landing-top .signal-nav__inner { max-width: 1536px; padding: 16px clamp(20px, 4vw, 64px); gap: 24px; }
-.landing-top .signal-nav__links { margin-inline: auto; }
-.landing-top .signal-nav__actions { flex-shrink: 0; }
-.landing-top .signal-button { border-color: #686868; color: #fff; }
-.landing-top .signal-button:hover { background: #fff; border-color: #fff; color: #111; }
+
+.landing-nav {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 16px var(--landing-gutter);
+}
+
+.landing-nav__brand { display: inline-flex; align-items: center; }
+.landing-nav__brand img { filter: grayscale(1); }
+.landing-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 42px);
+  font: 500 clamp(11px, 1.05vw, 14px)/1.4 var(--signal-mono);
+}
+.landing-nav__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.landing-nav__links a:hover { color: #c4c4c4; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-nav__links svg { transition: transform 180ms ease; }
+  .landing-nav__links a:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+}
 
 .delhi-hero {
-  --dh-line: rgb(255 255 255 / 20%);
   position: relative;
-  flex: 1;
+  min-height: calc(100svh - 76px);
   display: flex;
   flex-direction: column;
-  isolation: isolate;
   background: #000;
   color: #fff;
   font-family: var(--signal-mono);
@@ -29,32 +50,12 @@
   align-items: center; gap: clamp(32px, 5vw, 80px);
 }
 .dh-copy { min-width: 0; }
-.dh-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; color: #bcbcbc; font-size: 11px; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; }
-.dh-tag { color: #dedede; }
-.dh-blink { width: 7px; height: 7px; background: var(--dh-accent, #fff); flex-shrink: 0; }
-.dh-rule { height: 1px; width: 20px; background: #666; }
 .dh-title { margin: 0; font: 400 clamp(40px, 5.1vw, 76px)/1.06 var(--signal-display); letter-spacing: -.025em; text-transform: uppercase; color: #fff; }
 .dh-line { display: block; animation: dh-enter .65s cubic-bezier(.2,.75,.15,1) var(--d, 0s) both; }
 .dh-word--accent { color: var(--dh-accent, #fff); }
 .dh-sub { max-width: 49ch; margin-top: 26px; color: #ccc; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; text-wrap: pretty; }
-.dh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.dh-btn {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
-  min-height: 54px; padding: 14px 20px; border: 1px solid #666;
-  font: 600 13px/1.4 var(--signal-mono); letter-spacing: .01em;
-  text-decoration: none; cursor: pointer;
-  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
-}
-.dh-btn--primary { background: var(--dh-accent, #fff); border-color: var(--dh-accent, #fff); color: #101010; }
-.dh-btn--primary:hover { background: #dedede; border-color: #dedede; }
-.dh-btn--ghost { color: #fff; background: #111; }
-.dh-btn--ghost:hover { background: #242424; border-color: #fff; }
-.dh-arrow { display: inline-block; font-size: 19px; line-height: 1; transition: transform .2s ease; }
-.dh-btn--primary:is(:hover, :focus-visible) .dh-arrow { transform: translate(3px, -3px); }
-.dh-btn--ghost:is(:hover, :focus-visible) .dh-arrow { transform: translateY(3px); }
-.dh-btn:active { transform: translateY(1px); }
-.dh-btn:focus-visible, .dh-bottom a:focus-visible { outline: 2px solid #dedede; outline-offset: 5px; }
-.dh-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--dh-line); }
+.dh-bottom a:focus-visible { outline: 2px solid #dedede; outline-offset: 5px; }
+.dh-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
 .dh-meta > div:last-child { grid-column: 1 / -1; }
 .dh-meta dt { margin-bottom: 5px; color: #aaa; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .dh-meta dd { margin: 0; color: #eee; font-size: 13px; line-height: 1.5; }
@@ -62,7 +63,7 @@
 .dh-stage { position: relative; min-width: 0; width: 100%; aspect-ratio: 1; background: #000; isolation: isolate; }
 .dh-stage-inner { position: absolute; inset: 0; display: grid; place-items: center; }
 .dh-canvas { display: block; max-width: 100%; max-height: 100%; border: 0; background: transparent; touch-action: pan-y; user-select: none; cursor: crosshair; }
-.dh-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-inline: clamp(20px, 4vw, 64px); padding-block: 18px; border-top: 1px solid var(--dh-line); color: #aaa; font-size: 11px; letter-spacing: .04em; }
+.dh-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-inline: clamp(20px, 4vw, 64px); padding-block: 18px; color: #aaa; font-size: 11px; letter-spacing: .04em; }
 .dh-bottom a { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; color: #eee; }
 .dh-bottom a:hover { color: #dedede; }
 @keyframes dh-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
@@ -70,11 +71,6 @@
 @media (min-width: 1300px) {
   .dh-meta { grid-template-columns: 1fr 1fr 1.4fr; gap: 16px; }
   .dh-meta > div:last-child { grid-column: auto; }
-}
-@media (max-width: 1100px) and (min-width: 901px) {
-  .landing-top .signal-nav__inner { gap: 16px; }
-  .landing-top .signal-nav__links { gap: 16px; }
-  .dh-eyebrow { letter-spacing: .04em; }
 }
 @media (max-width: 900px) {
   .dh-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -85,16 +81,9 @@
   .dh-meta > div:last-child { grid-column: auto; }
 }
 @media (max-width: 520px) {
-  .landing-top .signal-nav__inner { gap: 10px; padding: 14px 20px; }
-  .landing-top .signal-brand { gap: 8px; }
-  .landing-top .signal-brand-text { letter-spacing: .02em; }
   .dh-main { padding-block: 32px; }
-  .dh-eyebrow { margin-bottom: 22px; font-size: 10px; letter-spacing: .04em; gap: 8px; }
-  .dh-eyebrow .dh-rule { width: 12px; }
   .dh-title { font-size: clamp(32px, 10vw, 52px); }
   .dh-sub { margin-top: 22px; font-size: 15px; line-height: 1.75; }
-  .dh-actions { display: grid; grid-template-columns: 1fr; margin-top: 24px; }
-  .dh-btn { width: 100%; }
   .dh-meta { grid-template-columns: 1fr 1fr; gap: 18px; }
   .dh-meta > div:last-child { grid-column: 1 / -1; }
   .dh-stage-inner { inset: 0; }
@@ -102,6 +91,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dh-line { animation: none; }
-  .dh-btn, .dh-arrow { transition: none; }
-  .dh-btn:active, .dh-btn .dh-arrow { transform: none !important; }
 }

@@ -1,8 +1,12 @@
 "use client";
 
-import type { CSSProperties, MouseEvent } from "react";
+import { type CSSProperties, useCallback, useState } from "react";
+import { preload } from "react-dom";
 import { content } from "@/content/site";
 import HalftoneReveal from "./HalftoneReveal";
+import { HeroIntro } from "./HeroIntro";
+
+const SKULL = "/media/crimson-binary-skull.webp";
 
 const HEADLINE = [
   ["Talks."],
@@ -13,33 +17,17 @@ const HEADLINE = [
 
 const lineDelay = (seconds: number) => ({ "--d": `${seconds.toFixed(2)}s` }) as CSSProperties;
 
-// Jump directly past the scroll-controlled film so its loading gate cannot
-// intercept the CTA's journey to the mission briefing.
-function navigateToSection(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const hash = event.currentTarget.hash;
-  const target = document.getElementById(hash.slice(1));
-  if (!target) return;
-  event.preventDefault();
-  window.history.pushState(null, "", hash);
-  target.tabIndex = -1;
-  target.focus({ preventScroll: true });
-  target.scrollIntoView({ behavior: "instant", block: "start" });
-}
-
 export function DelhiHero() {
+  preload(SKULL, { as: "image", crossOrigin: "anonymous" });
+  const [ready, setReady] = useState(false);
+  const showHero = useCallback(() => setReady(true), []);
+
   return (
-    <section className="delhi-hero" aria-labelledby="hero-title">
+    <section id="hero" className="delhi-hero" aria-labelledby="hero-title">
+      <HeroIntro ready={ready} />
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
-            <p className="dh-eyebrow">
-              <span className="dh-blink" aria-hidden="true" />
-              <span className="dh-tag">Independent by design</span>
-              <span className="dh-rule" aria-hidden="true" />
-              <span>New Delhi / NCR</span>
-            </p>
-
             <h1 id="hero-title" className="dh-title" aria-label={content.ingress.headline}>
               {HEADLINE.map((line, lineNumber) => (
                 <span
@@ -63,22 +51,6 @@ export function DelhiHero() {
 
             <p className="dh-sub">{content.ingress.sub}</p>
 
-            <div className="dh-actions">
-              <a
-                className="dh-btn dh-btn--primary"
-                href={content.ingress.cta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {content.ingress.cta.label}
-                <span className="dh-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a className="dh-btn dh-btn--ghost" href={content.ingress.secondary.href} onClick={navigateToSection}>
-                {content.ingress.secondary.label}
-                <span className="dh-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-
             <dl className="dh-meta">
               <div>
                 <dt>Date</dt>
@@ -98,7 +70,8 @@ export function DelhiHero() {
           <div className="dh-stage">
             <div className="dh-stage-inner">
               <HalftoneReveal
-                src="/media/crimson-binary-skull.webp"
+                src={SKULL}
+                onReady={showHero}
                 mode="mono"
                 shape="dot"
                 cellSize={6}

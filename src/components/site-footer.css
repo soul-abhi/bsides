@@ -1,357 +1,55 @@
-/* Closing frame: editorial sign-off above a full-bleed wireframe of Delhi's
-   heritage skyline. Monochrome, hairline rules, no shadows or colour. */
-
 .footer {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
   background: #000;
-  color: var(--signal-body);
-  border-top: 1px solid var(--signal-rule);
-}
-
-.footer::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  z-index: 1;
-  width: 72px;
-  height: 1px;
-  background: var(--signal-accent);
+  color: #efefef;
 }
 
 .footer-inner {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: clamp(46px, 6vw, 84px) clamp(20px, 3.2vw, 48px) 0;
-}
-
-/* Section masthead */
-.footer-masthead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--signal-rule-strong);
-  color: var(--signal-muted);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.footer-masthead > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--signal-text);
-}
-
-.footer-masthead > span:first-child::before {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--signal-accent);
-}
-
-/* Sign-off and directory */
-.footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(44px, 6.4vw, 110px);
-  padding-block: clamp(44px, 6vw, 78px);
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.footer-logo img {
-  flex: none;
-}
-
-.footer-wordmark {
-  color: var(--signal-text);
-  font-family: var(--signal-mono);
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px clamp(32px, 5vw, 84px);
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(50px, 7vw, 102px) clamp(22px, 5.5vw, 84px) 16px;
 }
 
 .footer-title {
-  max-width: 100%;
-  margin-top: clamp(30px, 4vw, 46px);
-  color: var(--signal-text);
-  font-family: var(--font-footer-display), Impact, sans-serif;
-  font-size: clamp(60px, 6.4vw, 92px);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  font: 600 clamp(34px, 5.8vw, 88px)/1 system-ui, sans-serif;
+  letter-spacing: -0.06em;
 }
-
-.footer-title > span { display: block; }
-
-.footer-title .footer-title__tagline {
-  margin-top: 12px;
-  color: #fff;
-  font-size: 0.62em;
-  line-height: 1.15;
-  letter-spacing: 0;
-  text-wrap: balance;
-}
-
 .footer-note {
-  max-width: 40ch;
-  margin-top: 20px;
-  color: var(--signal-muted);
-  font-size: 13px;
-  line-height: 1.8;
-  text-wrap: pretty;
+  margin-top: 16px;
+  color: #b9b9b9;
+  font: 400 15px/1.55 system-ui, sans-serif;
 }
 
-.footer-directory {
+.footer-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 38px 32px;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  align-self: center;
+  gap: 4px clamp(18px, 4vw, 52px);
+  font: 500 13px/1.5 var(--signal-mono);
 }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.footer-column__label {
-  margin-bottom: 12px;
-  color: var(--signal-muted);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.footer-column ul {
-  display: grid;
-  gap: 1px;
-}
-
-.footer-column a {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 9px;
-  padding-block: 9px;
-  color: var(--signal-body);
-  font-size: 13px;
-  line-height: 1.5;
-  transition: color 180ms ease;
-}
-
-.footer-column a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.45;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-
-.footer-column a:hover,
-.footer-column a:focus-visible {
-  color: var(--signal-text);
-}
-
-.footer-column a:hover::after,
-.footer-column a:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.footer-column a > span {
-  color: var(--signal-muted);
-  font-size: 10px;
-  line-height: 1;
-}
-
-.footer-column--meta {
+.footer-credits {
   grid-column: 1 / -1;
-  padding-top: 24px;
-  border-top: 1px solid var(--signal-rule);
-}
-
-.footer-column--meta .footer-column__label {
-  margin-bottom: 14px;
-}
-
-.footer-column--meta dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.footer-column--meta dt {
-  color: var(--signal-muted);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.footer-column--meta dd {
-  margin-top: 5px;
-  color: var(--signal-text);
-  font-size: 12px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-/* Legal strip */
-.footer-legal {
-  position: relative;
-  z-index: 2;
-  padding-block: 22px 26px;
-  border-top: 1px solid var(--signal-rule);
-  color: var(--signal-muted);
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.footer-legal__row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 28px;
+  gap: 8px 24px;
+  color: #a9a9a9;
+  font: 400 12px/1.6 var(--signal-mono);
 }
+.footer a:hover { color: #fff; }
+.footer-map summary { cursor: pointer; }
+.footer-map summary:hover { color: #fff; }
+.footer-map a { display: block; padding-top: 10px; }
 
-.footer-legal__row > span:nth-child(2) {
-  max-width: 52ch;
-}
-
-.footer-legal__coord {
-  letter-spacing: 0.14em;
-  white-space: nowrap;
-}
-
-.footer-legal p {
-  max-width: 620px;
-  margin-top: 8px;
-  color: var(--signal-muted);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
-/* Ink street scene. Pulled up under the legal strip so the closing copy
-   sits over the black sky of the illustration instead of above it. */
 .footer-skyline {
-  position: relative;
-  z-index: 0;
-  margin-top: clamp(-72px, -4.5vw, -20px);
-  pointer-events: none;
-}
-
-.footer-skyline__image {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(1);
-  opacity: 1;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
 }
 
-@media (max-width: 900px) {
-  .footer-main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
-  }
-
-  .footer-title {
-    max-width: 740px;
-  }
-
-  .footer-directory {
-    max-width: 640px;
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-inner {
-    padding-top: 38px;
-  }
-
-  .footer-masthead {
-    padding-bottom: 14px;
-    font-size: 9px;
-    letter-spacing: 0.1em;
-  }
-
-  .footer-main {
-    padding-block: 36px;
-    gap: 38px;
-  }
-
-  .footer-title {
-    font-size: clamp(52px, 14vw, 80px);
-  }
-
-  .footer-directory {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
-  .footer-column a {
-    padding-block: 11px;
-  }
-
-  .footer-column--meta {
-    grid-column: auto;
-    padding-top: 20px;
-  }
-
-  .footer-column--meta dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .footer-column--meta dl > div:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .footer-legal__row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-column a,
-  .footer-column a::after {
-    transition: none;
-  }
-}
-
-/* Progressive enhancement: the skyline rises with the scroll where
-   scroll-driven animations are supported. Static otherwise. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .footer-skyline__image {
-      animation: footer-skyline-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
-@keyframes footer-skyline-rise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@media (max-width: 660px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
