@@ -31,6 +31,7 @@ export interface HalftoneRevealProps {
   wander?: boolean;
   clickBurst?: boolean;
   intro?: boolean;
+  onReady?: () => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -441,6 +442,7 @@ const HalftoneReveal = ({
   wander = false,
   clickBurst = true,
   intro = true,
+  onReady,
   className = '',
   style
 }: HalftoneRevealProps) => {
@@ -800,6 +802,7 @@ const HalftoneReveal = ({
       state.image = image;
       state.introStart = performance.now();
       wake();
+      onReady?.();
     };
     image.src = src;
 
@@ -877,7 +880,7 @@ const HalftoneReveal = ({
       gl.deleteProgram(maskProgram);
       gl.deleteProgram(viewProgram);
     };
-  }, [src]);
+  }, [src, onReady]);
 
   useEffect(() => {
     settingsRef.current = settings;
