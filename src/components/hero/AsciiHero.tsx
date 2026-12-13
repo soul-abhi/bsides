@@ -1,7 +1,4 @@
-"use client";
-
 import { content } from "@/content/site";
-import { IntroVideo } from "@/components/hero/intro-video";
 import styles from "./AsciiHero.module.css";
 
 export function AsciiHero() {
@@ -28,7 +25,6 @@ export function AsciiHero() {
           <a href={content.ingress.secondary.href} className="signal-text-link">
             {content.ingress.secondary.label}<span aria-hidden="true"> [v]</span>
           </a>
-          <IntroVideo />
         </div>
         <p className={styles.scope}>DATE + VENUE TBA / CTF PROGRAMME PROPOSED</p>
       </div>
