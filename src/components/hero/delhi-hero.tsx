@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useCallback, useState } from "react";
+import type { CSSProperties } from "react";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
 import HalftoneReveal from "./HalftoneReveal";
@@ -19,12 +19,10 @@ const lineDelay = (seconds: number) => ({ "--d": `${seconds.toFixed(2)}s` }) as 
 
 export function DelhiHero() {
   preload(SKULL, { as: "image", crossOrigin: "anonymous" });
-  const [ready, setReady] = useState(false);
-  const showHero = useCallback(() => setReady(true), []);
 
   return (
     <section id="hero" className="delhi-hero" aria-labelledby="hero-title">
-      <HeroIntro ready={ready} />
+      <HeroIntro />
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
@@ -71,7 +69,6 @@ export function DelhiHero() {
             <div className="dh-stage-inner">
               <HalftoneReveal
                 src={SKULL}
-                onReady={showHero}
                 mode="mono"
                 shape="dot"
                 cellSize={6}

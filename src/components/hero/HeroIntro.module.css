@@ -1,125 +1,107 @@
 .intro {
+  --scene: min(84vw, 138vh, 1210px);
   display: none;
   position: fixed;
   inset: 0;
   z-index: 100;
   overflow: hidden;
-  place-items: center;
   background: #000;
-  color: #fff;
+  color: #fff8ee;
   user-select: none;
-  text-transform: uppercase;
+  font: 400 12px/1 var(--font-jetbrains-mono), monospace;
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not(:has(:target)) .intro:not([hidden]) {
-    display: grid;
-    animation: dismiss 0s 4s forwards;
+    display: block;
+    animation: dismiss 0s 4.2s forwards;
+  }
+
+  html:not(:has(:target)) .intro[data-playing]:not([hidden]) {
+    animation: exit 520ms 3.1s cubic-bezier(.45, 0, .5, 1) forwards;
   }
 }
 
-.poster {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: min(100svh, 164vw);
-  transform: rotate(-13deg);
-  font-size: min(36vw, 30svh);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-.back, .front {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  transform: skewX(-7deg);
-}
-
-.back { top: 4%; }
-.front { bottom: 3%; text-shadow: 0 2px 12px #0008; }
-.front small {
-  writing-mode: vertical-rl;
-  font-size: 0.27em;
-  letter-spacing: -0.02em;
-  margin-left: 0.22em;
-}
-
-.poster span {
-  display: flex;
-  align-items: center;
-  position: relative;
-  white-space: nowrap;
-  will-change: transform;
-}
-
-.poster span::before, .poster span::after {
-  content: attr(data-word);
-  position: absolute;
-  color: transparent;
-  text-shadow: none;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 42%);
-}
-.poster span::before { right: calc(100% + 0.12em); }
-.poster span::after { left: calc(100% + 0.12em); }
-
-.art {
-  position: absolute;
-  width: min(96svh, 139vw);
-  aspect-ratio: 3 / 2;
-  transform-origin: 43% 43%;
-  will-change: transform;
-}
-
-.art img {
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-/* Match the opening camera position before the animation takes over. */
-.art:not([style]) { transform: rotate(9deg) scale(3.1); }
-.poster span:not([style]), .art i:not([style]) { visibility: hidden; }
-
-.reflection {
+.intro canvas {
   position: absolute;
   inset: 0;
-  mask: url("/media/bsides-chrome.webp") center / contain no-repeat;
-}
-.reflection i {
-  display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(114deg, transparent 39%, #fff2 45%, #fffa 49%, transparent 51%, #fff3 53%, transparent 58%);
 }
-.crown, .cheek {
+
+.counter, .title {
   position: absolute;
-  width: 16%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, #fff 1%, #fff6 10%, transparent 60%);
+  inset-inline: 0;
+  text-align: center;
+  pointer-events: none;
 }
-.crown { top: 9%; left: 31%; }
-.cheek { top: 44%; left: 45%; width: 11%; }
-.crown::before, .cheek::before {
+
+.counter {
+  top: calc(50% + var(--scene) * .2);
+  letter-spacing: .16em;
+  font-size: clamp(11px, calc(var(--scene) * .014), 16px);
+}
+
+.title {
+  top: calc(50% + var(--scene) * .096);
+  opacity: 0;
+}
+
+.intro[data-playing] .title {
+  animation: focus 780ms 1.73s cubic-bezier(.15, .7, .2, 1) forwards;
+}
+
+.title p {
+  margin: 0;
+  padding-left: .19em;
+  font: 500 calc(var(--scene) * .083)/1.1 var(--font-cormorant), Georgia, serif;
+  letter-spacing: .19em;
+  white-space: nowrap;
+}
+
+.title span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4em;
+  margin-top: calc(var(--scene) * .018);
+  font-size: clamp(11px, calc(var(--scene) * .015), 17px);
+  letter-spacing: .42em;
+  padding-left: .42em;
+}
+
+.title span::before, .title span::after {
   content: "";
+  height: 1px;
+  width: calc(var(--scene) * .075);
+  background: #d51620;
+}
+
+.skip {
   position: absolute;
-  inset: 0;
-  background: white;
-  clip-path: polygon(50% 0, 53% 46%, 100% 50%, 53% 54%, 50% 100%, 47% 54%, 0 50%, 47% 46%);
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 12px;
+  font-size: 11px;
+  color: #bbb;
+  cursor: pointer;
 }
 
-@media (min-aspect-ratio: 5/4) {
-  .back, .front { transform: skewX(-7deg) scaleX(1.32); }
+.skip:hover, .skip:focus-visible { color: #fff; }
+
+@media (max-width: 719px) {
+  .intro { --scene: min(118vw, 138vh); }
 }
 
-@media (max-aspect-ratio: 3/4) {
-  .poster { font-size: min(36vw, 22svh); }
-  .back, .front { transform: skewX(-7deg) scaleY(1.4); }
-  .back { top: 9%; }
-  .front { bottom: 9%; }
+@keyframes focus {
+  from { filter: blur(10px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes exit {
+  to { opacity: 0; visibility: hidden; }
 }
 
 @keyframes dismiss {
-  to { visibility: hidden; pointer-events: none; }
+  to { visibility: hidden; }
 }
