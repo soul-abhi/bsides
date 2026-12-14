@@ -1,36 +1,41 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getImageProps } from "next/image";
+import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { startParticles } from "./intro-particles";
 import styles from "./HeroIntro.module.css";
+
+const reducedBeforeHydration = () => true;
 
 export function HeroIntro() {
   const overlay = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
+  const reduced = useSyncExternalStore(subscribeSiteMotion, siteReducesMotion, reducedBeforeHydration);
 
   useLayoutEffect(() => {
     const root = overlay.current;
-    if (!root || done) return;
-
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches || location.hash || window.scrollY > 0 || getComputedStyle(root).display === "none") {
+    const surface = canvas.current;
+    const heading = title.current;
+    if (!root || !surface || !heading || done) return;
+    if (location.hash || window.scrollY > 0) {
       root.hidden = true;
       return;
     }
+    if (reduced || siteReducesMotion()) return;
 
     const events = new AbortController();
     const options = { signal: events.signal, passive: true };
     const finish = () => setDone(true);
-    for (const event of ["wheel", "scroll", "pagehide"]) {
+    for (const event of ["wheel", "pagehide"]) {
       window.addEventListener(event, finish, options);
     }
+    window.addEventListener("scroll", () => { if (window.scrollY > 0) finish(); }, options);
     window.addEventListener("keydown", event => {
       if (event.key === "Escape" || event.key === "Tab") finish();
     }, options);
-    motion.addEventListener("change", finish, options);
     const deadline = window.setTimeout(finish, 4300);
     const image = new Image();
     const { props } = getImageProps({
@@ -38,15 +43,17 @@ export function HeroIntro() {
     });
     image.srcset = props.srcSet ?? "";
     image.src = props.src;
-    const stop = startParticles(canvas.current!, image, title.current!);
+    root.hidden = false;
     root.dataset.playing = "";
+    const stop = startParticles(surface, image, heading);
 
     return () => {
+      delete root.dataset.playing;
       events.abort();
       clearTimeout(deadline);
       stop?.();
     };
-  }, [done]);
+  }, [done, reduced]);
 
   if (done) return null;
 

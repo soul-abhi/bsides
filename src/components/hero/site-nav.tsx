@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import { MotionToggle } from "@/components/ui/motion-toggle";
 import { BrandEmblem } from "./BrandEmblem";
 
 export function SiteNav() {
@@ -14,6 +15,7 @@ export function SiteNav() {
           <a href="#metro-cinematic">
             Metro journey <ArrowDown size={16} aria-hidden="true" />
           </a>
+          <MotionToggle />
         </nav>
       </div>
     </header>

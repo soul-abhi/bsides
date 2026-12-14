@@ -142,7 +142,7 @@
 @media (prefers-reduced-motion: reduce) {
   .journeyArrow, .journeyArrow svg { transition: none; }
   .journeyArrow svg { transform: none !important; }
-  .canvas {
+  :global(:root:not([data-site-motion="enabled"])) .canvas {
     opacity: 0 !important;
     visibility: hidden;
   }

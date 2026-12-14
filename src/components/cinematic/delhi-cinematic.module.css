@@ -7,6 +7,7 @@
 .root[data-mode="ready"] .fallback { visibility: hidden; }
 .map { object-fit: cover; opacity: 0.32; filter: grayscale(1); }
 .header { position: absolute; inset: 26px 40px auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.headerActions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 16px; }
 .brand { font-size: 16px; letter-spacing: -0.04em; }
 .skip, .hud button { font-size: 11px; min-height: 44px; padding: 12px 0; cursor: pointer; }
 .skip:hover, .hud button:hover { color: var(--signal); opacity: 0.85; }
@@ -40,4 +41,4 @@
   .detail { margin-top: 12px; }
   .hud { bottom: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :global(:root:not([data-site-motion="enabled"])) .canvas { transition: none; } }

@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { DelhiProgress } from "@/components/cinematic/delhi-scene";
+import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { holdPageScroll } from "@/lib/scroll-lock";
 import styles from "./metro-cinematic-section.module.css";
 
@@ -78,25 +79,23 @@ export function MetroCinematicSection() {
   }, [release]);
 
   useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => {
       progress.current.invalidate = null;
-      setMode(media.matches ? "static" : "idle");
+      setMode(siteReducesMotion() ? "static" : "idle");
     };
     const onChange = () => {
       // A lock held mid-load is released if the visitor switches to reduced motion.
-      if (media.matches) release();
+      if (siteReducesMotion()) release();
       apply();
     };
-    if (media.matches) apply();
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+    if (siteReducesMotion()) apply();
+    return subscribeSiteMotion(onChange);
   }, [release]);
 
   // Keep the 3D scene's first render out of the poster animation. An early
   // scroll still starts loading immediately.
   useEffect(() => {
-    if (mode !== "idle" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (mode !== "idle" || siteReducesMotion()) return;
     const start = () => setMode(current => current === "idle" ? "loading" : current);
     const onScroll = () => { if (window.scrollY > 24) start(); };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -117,7 +116,7 @@ export function MetroCinematicSection() {
   // down from below the section, is never intercepted.
   useEffect(() => {
     if (mode !== "idle" && mode !== "loading") return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (siteReducesMotion()) return;
     const element = stage.current;
     if (!element) return;
 

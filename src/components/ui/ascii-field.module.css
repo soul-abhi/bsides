@@ -7,6 +7,10 @@
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-site-motion="enabled"])) .canvas { display: none; }
+}
+
+@media (forced-colors: active) {
   .canvas { display: none; }
 }

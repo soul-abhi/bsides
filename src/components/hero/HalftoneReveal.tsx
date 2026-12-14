@@ -1,5 +1,6 @@
 'use client';
 
+import { siteReducesMotion } from "@/lib/site-motion";
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 const DEFAULT_SRC = 'https://images.unsplash.com/photo-1693250707557-a846a014b321?q=80&w=1400&auto=format&fit=crop';
@@ -580,7 +581,6 @@ const HalftoneReveal = ({
     let masks = [createMask(2, 2), createMask(2, 2)];
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const colorCache = new Map<string, number[]>();
     const bursts: { x: number; y: number; start: number }[] = [];
     const burstData = new Float32Array(MAX_BURSTS * 4);
@@ -685,7 +685,7 @@ const HalftoneReveal = ({
     const drawView = (s: Settings, now: number) => {
       const [fx, fy, fw, fh] = frameRect(s);
       const image = state.image;
-      const intro = !image ? 0 : !s.intro || reduce ? 1 : Math.min(1, (now - state.introStart) / 1000 / INTRO_SECONDS);
+      const intro = !image ? 0 : !s.intro || siteReducesMotion() ? 1 : Math.min(1, (now - state.introStart) / 1000 / INTRO_SECONDS);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(viewProgram);
       gl.activeTexture(gl.TEXTURE0);
@@ -736,7 +736,7 @@ const HalftoneReveal = ({
       const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 1 / 60;
       last = now;
 
-      const wandering = s.wander && !reduce;
+      const wandering = s.wander && !siteReducesMotion();
       let targetX = pointer.x;
       let targetY = pointer.y;
       if (!pointer.inside && wandering) {
