@@ -16,13 +16,20 @@
   gap: 18px;
   max-width: 1600px;
   margin-inline: auto;
-  padding: 16px var(--landing-gutter);
+  padding: 26px var(--landing-gutter);
 }
 
-.landing-nav__brand { display: inline-flex; align-items: center; }
-.landing-nav__brand img { filter: grayscale(1); }
+.landing-nav__brand {
+  display: inline-flex;
+  flex: 0 1 220px;
+  min-width: 0;
+  min-height: 105px;
+  align-items: center;
+}
+.landing-nav__brand img { width: 100%; height: auto; filter: grayscale(1); }
 .landing-nav__links {
   display: flex;
+  flex: none;
   align-items: center;
   gap: clamp(14px, 3vw, 42px);
   font: 500 clamp(11px, 1.05vw, 14px)/1.4 var(--signal-mono);
@@ -36,7 +43,7 @@
 
 .delhi-hero {
   position: relative;
-  min-height: calc(100svh - 76px);
+  min-height: calc(100svh - 157px);
   display: flex;
   flex-direction: column;
   background: #000;
@@ -44,6 +51,9 @@
   font-family: var(--font-chakra-petch), sans-serif;
 }
 .dh-main { flex: 1; display: grid; align-items: center; padding: clamp(36px, 5vh, 72px) clamp(20px, 4vw, 64px); }
+.dh-main, .dh-bottom { position: relative; }
+.dh-ascii-field { opacity: .62; }
+.delhi-hero > [data-playing] ~ .dh-ascii-field { display: none; }
 .dh-grid {
   width: 100%; max-width: 1408px; margin-inline: auto;
   display: grid;
@@ -108,7 +118,23 @@
 .dh-meta dd { margin: 0; color: #eee; font-size: clamp(16px, 1.4vw, 20px); }
 .dh-meta-format { white-space: nowrap; }
 
-.dh-stage { grid-area: artwork; justify-self: center; position: relative; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 1; background: #000; isolation: isolate; }
+.dh-stage { grid-area: artwork; justify-self: center; position: relative; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 1; isolation: isolate; }
+.dh-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  /* Follow the skull silhouette so the ASCII field can reach its edge. */
+  clip-path: polygon(
+    34% 5%, 43% 3%, 63% 4%, 70% 8%, 76% 17%, 76% 24%,
+    71% 30%, 77% 37%, 78% 43%, 78% 55%, 73% 58%, 80% 62%,
+    76% 66%, 74% 73%, 67% 79%, 69% 86%, 67% 92%, 59% 96%,
+    40% 97%, 34% 92%, 30% 85%, 25% 79%, 25% 70%, 20% 66%,
+    16% 62%, 14% 54%, 15% 46%, 14% 34%, 15% 26%, 18% 20%,
+    22% 14%, 28% 9%
+  );
+  pointer-events: none;
+}
 .dh-stage-inner { position: absolute; inset: 0; display: grid; place-items: center; }
 .dh-canvas { display: block; max-width: 100%; max-height: 100%; border: 0; background: transparent; touch-action: pan-y; user-select: none; cursor: crosshair; }
 .dh-bottom { display: flex; justify-content: flex-end; align-items: center; margin-inline: clamp(20px, 4vw, 64px); padding-block: 18px; font-size: 11px; letter-spacing: .04em; }
