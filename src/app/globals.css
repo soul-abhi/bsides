@@ -4,7 +4,7 @@
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  html { color-scheme: dark; }
+  html { color-scheme: dark; background-color: #000; }
   body, h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
   body { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
   ol, ul { padding: 0; list-style: none; }
