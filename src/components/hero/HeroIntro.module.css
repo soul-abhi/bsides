@@ -14,11 +14,11 @@
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not(:has(:target)) .intro:not([hidden]) {
     display: block;
-    animation: dismiss 0s 4.2s forwards;
+    animation: dismiss 0s 4.4s forwards;
   }
 
   html:not(:has(:target)) .intro[data-playing]:not([hidden]) {
-    animation: exit 520ms 3.1s cubic-bezier(.45, 0, .5, 1) forwards;
+    animation: exit 520ms 3.35s cubic-bezier(.45, 0, .5, 1) forwards;
   }
 }
 
@@ -29,26 +29,17 @@
   height: 100%;
 }
 
-.counter, .title {
+.title {
   position: absolute;
   inset-inline: 0;
   text-align: center;
   pointer-events: none;
-}
-
-.counter {
-  top: calc(50% + var(--scene) * .2);
-  letter-spacing: .16em;
-  font-size: clamp(11px, calc(var(--scene) * .014), 16px);
-}
-
-.title {
   top: calc(50% + var(--scene) * .096);
   opacity: 0;
 }
 
 .intro[data-playing] .title {
-  animation: focus 780ms 1.73s cubic-bezier(.15, .7, .2, 1) forwards;
+  animation: focus 550ms 2.04s cubic-bezier(.15, .7, .2, 1) forwards;
 }
 
 .title p {
@@ -94,8 +85,8 @@
 }
 
 @keyframes focus {
-  from { filter: blur(10px); transform: translateY(14px); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes exit {
@@ -104,4 +95,14 @@
 
 @keyframes dismiss {
   to { visibility: hidden; }
+}
+
+/* Keep the covered WebGL stage offscreen until the title settles. Its
+   intersection observer will wake it before the preloader fades. */
+.intro[data-playing] ~ :global(.dh-main) :global(.dh-stage-inner) {
+  animation: deferStage 2.6s;
+}
+
+@keyframes deferStage {
+  from, to { display: none; }
 }

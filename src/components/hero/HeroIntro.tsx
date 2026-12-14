@@ -8,7 +8,7 @@ import styles from "./HeroIntro.module.css";
 export function HeroIntro() {
   const overlay = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
+  const title = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
 
   useLayoutEffect(() => {
@@ -31,14 +31,14 @@ export function HeroIntro() {
       if (event.key === "Escape" || event.key === "Tab") finish();
     }, options);
     motion.addEventListener("change", finish, options);
-    const deadline = window.setTimeout(finish, 4100);
+    const deadline = window.setTimeout(finish, 4300);
     const image = new Image();
     const { props } = getImageProps({
       src: "/media/delhi-heritage-skyline.png", width: 1200, height: 400, alt: "",
     });
     image.srcset = props.srcSet ?? "";
     image.src = props.src;
-    const stop = startParticles(canvas.current!, image, counter.current!);
+    const stop = startParticles(canvas.current!, image, title.current!);
     root.dataset.playing = "";
 
     return () => {
@@ -59,8 +59,7 @@ export function HeroIntro() {
       }}
     >
       <canvas ref={canvas} aria-hidden="true" />
-      <span className={styles.counter} aria-hidden="true" ref={counter}>0%</span>
-      <div className={styles.title} aria-hidden="true">
+      <div ref={title} className={styles.title} aria-hidden="true">
         <p>BSIDES DELHI</p>
         <span>2027</span>
       </div>
