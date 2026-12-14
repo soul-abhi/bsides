@@ -1,4 +1,4 @@
-.root { width: 100%; overflow-x: clip; background: var(--signal-surface); color: var(--signal-text); font-family: var(--font-jetbrains-mono), monospace; }
+.root { width: 100%; overflow-x: clip; background-color: #000; color: var(--signal-text); font-family: var(--font-jetbrains-mono), monospace; }
 .stage { position: relative; width: 100%; max-width: 100vw; height: 100svh; overflow: hidden; isolation: isolate; background: #000; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 85%), transparent 15%, transparent 76%, rgb(0 0 0 / 90%)); }
 .canvas, .fallback { position: absolute; inset: 0; z-index: -2; }
