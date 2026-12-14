@@ -19,6 +19,7 @@ export interface HalftoneRevealProps {
   inkColor?: string;
   accentColor?: string;
   paperColor?: string;
+  transparentPaper?: boolean;
   contrast?: number;
   brightness?: number;
   invert?: boolean;
@@ -114,6 +115,7 @@ uniform float uScale;
 uniform vec3 uInk;
 uniform vec3 uAccent;
 uniform vec3 uPaper;
+uniform bool uTransparentPaper;
 uniform float uContrast;
 uniform float uBrightness;
 uniform float uInvert;
@@ -340,7 +342,11 @@ void main() {
   float k = smoothstep(r + w, r - w, d) * clamp(r / (w * 2.0), 0.0, 1.0);
   vec4 sharp = photo(p, 0.0, 0.0);
   vec3 real = mix(uPaper, sharp.rgb, sharp.a);
-  outColor = vec4(mix(print, real, k), 1.0);
+  vec3 result = mix(print, real, k);
+  // With black paper the RGB channels already carry ink coverage.
+  // Emit premultiplied ink so the original tones are preserved over black.
+  float alpha = uTransparentPaper ? max(result.r, max(result.g, result.b)) : 1.0;
+  outColor = vec4(result, alpha);
 }`;
 
 const MODES: Record<string, number> = { mono: 0, duotone: 1, color: 2 };
@@ -430,6 +436,7 @@ const HalftoneReveal = ({
   inkColor = '#120f17',
   accentColor = '#ff4f2a',
   paperColor = '#ffffff',
+  transparentPaper = false,
   contrast = 1.1,
   brightness = 0,
   invert = false,
@@ -458,7 +465,7 @@ const HalftoneReveal = ({
     dotScale: clamp(dotScale, 0.2, 2),
     inkColor: String(inkColor),
     accentColor: String(accentColor),
-    paperColor: String(paperColor),
+    paperColor: transparentPaper ? '#000000' : String(paperColor),
     contrast,
     brightness,
     invert,
@@ -478,7 +485,8 @@ const HalftoneReveal = ({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
-      alpha: false,
+      alpha: transparentPaper,
+      premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false,
@@ -516,6 +524,7 @@ const HalftoneReveal = ({
       'uInk',
       'uAccent',
       'uPaper',
+      'uTransparentPaper',
       'uContrast',
       'uBrightness',
       'uInvert',
@@ -698,6 +707,7 @@ const HalftoneReveal = ({
       gl.uniform3fv(viewUniforms.uInk, toRgb(s.inkColor));
       gl.uniform3fv(viewUniforms.uAccent, toRgb(s.accentColor));
       gl.uniform3fv(viewUniforms.uPaper, toRgb(s.paperColor));
+      gl.uniform1i(viewUniforms.uTransparentPaper, transparentPaper ? 1 : 0);
       gl.uniform1f(viewUniforms.uContrast, s.contrast);
       gl.uniform1f(viewUniforms.uBrightness, s.brightness);
       gl.uniform1f(viewUniforms.uInvert, s.invert ? 1 : 0);
@@ -880,7 +890,7 @@ const HalftoneReveal = ({
       gl.deleteProgram(maskProgram);
       gl.deleteProgram(viewProgram);
     };
-  }, [src, onReady]);
+  }, [src, onReady, transparentPaper]);
 
   useEffect(() => {
     settingsRef.current = settings;

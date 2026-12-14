@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { content } from "@/content/site";
+import { AsciiField } from "@/components/ui/ascii-field";
 import "./site-footer.css";
 
 const connectLinks = content.footer.links.filter((link) => link.href !== "/#rules");
@@ -9,6 +10,7 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
   return (
     <footer className="footer" id="site-footer" tabIndex={-1} aria-labelledby="footer-title">
       <div className="footer-inner">
+        <AsciiField className="footer-ascii-field" sweep={false} />
         <div>
           <h2 id="footer-title" className="footer-title"><Link href="/">BSides Delhi</Link></h2>
           <p className="footer-note">A community-run security conference in New Delhi.</p>

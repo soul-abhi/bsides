@@ -8,7 +8,7 @@ export function SiteNav() {
       <a href="#main-content" className="signal-skip">Skip to content</a>
       <div className="landing-nav__inner">
         <Link href="/" className="landing-nav__brand" aria-label="BSides Delhi home">
-          <BrandEmblem height={42} />
+          <BrandEmblem height={94} />
         </Link>
         <nav className="landing-nav__links" aria-label="Primary">
           <a href="#metro-cinematic">

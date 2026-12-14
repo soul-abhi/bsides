@@ -3,6 +3,7 @@
 import localFont from "next/font/local";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
+import { AsciiField } from "@/components/ui/ascii-field";
 import HalftoneReveal from "./HalftoneReveal";
 import { HeroIntro } from "./HeroIntro";
 
@@ -23,6 +24,7 @@ export function DelhiHero() {
   return (
     <section id="hero" className={`delhi-hero ${chakraPetch.variable}`} aria-labelledby="hero-title">
       <HeroIntro />
+      <AsciiField className="dh-ascii-field" />
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
@@ -57,7 +59,7 @@ export function DelhiHero() {
                 cellSize={6}
                 angle={45}
                 inkColor="#ffffff"
-                paperColor="#000000"
+                transparentPaper
                 revealRadius={160}
                 dotScale={1}
                 contrast={1.1}
@@ -66,7 +68,6 @@ export function DelhiHero() {
                 roughness={0}
                 misregistration={0}
                 fit="contain"
-                accentColor="#ffffff"
                 softness={0.6}
                 linger={1.2}
                 reverse={false}
