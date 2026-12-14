@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Home } from "lucide-react";
@@ -18,13 +18,6 @@ export default function NotFoundPage() {
 
 function MessageDisplay() {
   const router = useRouter();
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsVisible(true),
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
   const goBack = () => {
     // A direct visit may have no useful history, or may have come from another site.
     const referrer = document.referrer ? new URL(document.referrer) : null;
@@ -34,7 +27,7 @@ function MessageDisplay() {
 
   return (
     <div className={styles.message}>
-      <div className={`${styles.content} ${isVisible ? styles.visible : ""}`} inert={!isVisible}>
+      <div className={styles.content}>
       <p className={styles.label}>Page Not Found</p>
       <h1 id="not-found-title" className={styles.code}>404</h1>
       <p className={styles.description}>

@@ -1,6 +1,8 @@
 "use client";
 
 import localFont from "next/font/local";
+import Image from "next/image";
+import { useCallback, useState } from "react";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
 import { AsciiField } from "@/components/ui/ascii-field";
@@ -19,6 +21,8 @@ const chakraPetch = localFont({
 });
 
 export function DelhiHero() {
+  const [skullReady, setSkullReady] = useState(false);
+  const markSkullReady = useCallback(() => setSkullReady(true), []);
   preload(SKULL, { as: "image", crossOrigin: "anonymous" });
 
   return (
@@ -50,8 +54,18 @@ export function DelhiHero() {
             </dl>
           </div>
 
-          <div className="dh-stage">
+          <div className="dh-stage" data-skull-ready={skullReady}>
             <div className="dh-stage-inner">
+              <Image
+                className="dh-skull-fallback"
+                src={SKULL}
+                alt=""
+                fill
+                sizes="(max-width: 520px) 100vw, 480px"
+                unoptimized
+                crossOrigin="anonymous"
+                hidden={skullReady}
+              />
               <HalftoneReveal
                 src={SKULL}
                 mode="mono"
@@ -74,6 +88,7 @@ export function DelhiHero() {
                 wander={false}
                 clickBurst
                 intro
+                onReady={markSkullReady}
               />
             </div>
           </div>
