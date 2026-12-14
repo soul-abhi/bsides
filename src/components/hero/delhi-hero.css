@@ -141,6 +141,9 @@
   pointer-events: none;
 }
 .dh-stage-inner { position: absolute; inset: 0; display: grid; place-items: center; }
+.dh-stage[data-skull-ready="false"] { isolation: auto; }
+.dh-skull-fallback { object-fit: contain; filter: grayscale(1) brightness(2.1); mix-blend-mode: screen; pointer-events: none; }
+.dh-skull-fallback[hidden] { display: none; }
 .dh-canvas { display: block; max-width: 100%; max-height: 100%; border: 0; background: transparent; touch-action: pan-y; user-select: none; cursor: crosshair; }
 .dh-bottom { display: flex; justify-content: flex-end; align-items: center; margin-inline: clamp(20px, 4vw, 64px); padding-block: 18px; font-size: 11px; letter-spacing: .04em; }
 .dh-bottom a { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; color: #eee; }

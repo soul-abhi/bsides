@@ -76,18 +76,14 @@
 }
 
 /* Scale the laid-out grid so a browser's minimum font size can't enlarge its individual glyphs. */
-@supports (scale: tan(atan2(1px, 2px))) {
-  .ascii-hero__poster {
-    --hd-grid-font-size: 32px;
-    --hd-grid-height: calc(var(--hd-height-in-em) * var(--hd-grid-font-size));
-    width: calc(var(--hd-width-in-em) * var(--hd-grid-font-size));
-    height: var(--hd-grid-height);
-    font-size: var(--hd-grid-font-size);
-    transform-origin: top center;
-    scale: tan(atan2(var(--hd-height), var(--hd-grid-height)));
-    -webkit-text-size-adjust: none;
-    text-size-adjust: none;
-  }
+.ascii-hero__poster[data-ascii-fitted] {
+  width: calc(var(--hd-width-in-em) * var(--hd-grid-font-size));
+  height: calc(var(--hd-height-in-em) * var(--hd-grid-font-size));
+  font-size: var(--hd-grid-font-size);
+  transform-origin: top center;
+  scale: var(--hd-scale);
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
 }
 
 .ascii-hero__poster .ascii-hero__source { user-select: text; }
@@ -120,7 +116,7 @@
 
 @container ascii-viewport (aspect-ratio < 6 / 5) {
   .ascii-hero__hd {
-    --hd-height: min(100cqh, calc(100cqw / var(--hd-aspect)));
+    --hd-zoom: 1;
     --hd-top: min(28px, calc((100cqh - var(--hd-height)) / 2));
   }
 }

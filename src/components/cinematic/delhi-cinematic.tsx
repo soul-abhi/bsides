@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Component, type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -80,6 +80,15 @@ export default function DelhiCinematic() {
     window.scrollTo({ top: Math.round(controller.start + at * (controller.end - controller.start)), behavior: "instant" });
   };
   const staticView = () => { progress.current.invalidate = null; setEnabled(false); setMode("static"); };
+  const skipJourney = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    event.preventDefault();
+    if (mode === "loading") staticView();
+    footer.focus({ preventScroll: true });
+    footer.scrollIntoView({ behavior: "instant", block: "start" });
+  };
   const current = METRO_CHAPTERS[chapter];
 
   return (
@@ -93,9 +102,7 @@ export default function DelhiCinematic() {
           <Link href="/" className={styles.brand}>BSides Delhi</Link>
           <div className={styles.headerActions}>
             <MotionToggle />
-            <a href="#site-footer" className={styles.skip} onClick={() => {
-              if (mode === "loading") staticView();
-            }}>Skip journey</a>
+            <a href="#site-footer" className={styles.skip} onClick={skipJourney}>Skip journey</a>
           </div>
         </header>
         <div className={styles.copy}>
