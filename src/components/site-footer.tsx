@@ -12,6 +12,20 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
         <div>
           <h2 id="footer-title" className="footer-title"><Link href="/">BSides Delhi</Link></h2>
           <p className="footer-note">A community-run security conference in New Delhi.</p>
+          <nav className="footer-socials" aria-label="Social media">
+            {content.footer.socialLinks.map((social) => (
+              <a
+                key={social.icon}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"accessibleLabel" in social ? social.accessibleLabel : undefined}
+              >
+                <Image src={`/media/social/${social.icon}.svg`} width={17} height={17} alt="" unoptimized />
+                {social.label}
+              </a>
+            ))}
+          </nav>
         </div>
         <nav className="footer-links" aria-label="Connect with BSides Delhi">
           {connectLinks.map(({ label, href }) => (
@@ -46,6 +60,9 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
         quality={90}
         sizes="100vw"
       />
+      <p className="footer-signature">
+        made by love &amp; team <span>bsides delhi</span>
+      </p>
     </footer>
   );
 }

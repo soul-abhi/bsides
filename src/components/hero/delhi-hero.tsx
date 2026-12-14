@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import localFont from "next/font/local";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
 import HalftoneReveal from "./HalftoneReveal";
@@ -8,46 +8,29 @@ import { HeroIntro } from "./HeroIntro";
 
 const SKULL = "/media/crimson-binary-skull.webp";
 
-const HEADLINE = [
-  ["Talks."],
-  ["Workshops."],
-  ["Capture"],
-  ["the", "flag."],
-] as const;
-
-const lineDelay = (seconds: number) => ({ "--d": `${seconds.toFixed(2)}s` }) as CSSProperties;
+const chakraPetch = localFont({
+  src: [
+    { path: "../../fonts/ChakraPetch-Regular.woff2", weight: "400" },
+    { path: "../../fonts/ChakraPetch-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-chakra-petch",
+  display: "swap",
+});
 
 export function DelhiHero() {
   preload(SKULL, { as: "image", crossOrigin: "anonymous" });
 
   return (
-    <section id="hero" className="delhi-hero" aria-labelledby="hero-title">
+    <section id="hero" className={`delhi-hero ${chakraPetch.variable}`} aria-labelledby="hero-title">
       <HeroIntro />
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
-            <h1 id="hero-title" className="dh-title" aria-label={content.ingress.headline}>
-              {HEADLINE.map((line, lineNumber) => (
-                <span
-                  className="dh-line"
-                  key={line.join(" ")}
-                  style={lineDelay(0.06 + lineNumber * 0.07)}
-                  aria-hidden="true"
-                >
-                  {line.map((word, index) => {
-                    const accent = lineNumber >= 2;
-                    return (
-                      <span key={word} className={"dh-word" + (accent ? " dh-word--accent" : "")}>
-                        {word}
-                        {index < line.length - 1 ? " " : null}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h1>
+            <h1 id="hero-title" className="dh-title">{content.ingress.headline}</h1>
 
-            <p className="dh-sub">{content.ingress.sub}</p>
+            <div className="dh-introduction">
+              <p>{content.ingress.sub} {content.ingress.invitation}</p>
+            </div>
 
             <dl className="dh-meta">
               <div>
@@ -60,7 +43,7 @@ export function DelhiHero() {
               </div>
               <div>
                 <dt>Format</dt>
-                <dd>Talks · Workshops · CTF</dd>
+                <dd className="dh-meta-format">Talks · Workshops · CTF</dd>
               </div>
             </dl>
           </div>
@@ -96,7 +79,6 @@ export function DelhiHero() {
         </div>
       </div>
       <div className="dh-bottom">
-        <span>Community-run. Curiosity-driven.</span>
         <a href="#metro-cinematic">Discover the community <span aria-hidden="true">↓</span></a>
       </div>
     </section>
