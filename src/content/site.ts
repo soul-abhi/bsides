@@ -99,7 +99,8 @@ export const content = {
   ingress: {
     transmission: "New Delhi. Independent by design.",
     headline: "Talks. Workshops. Capture the flag.",
-    sub: "A community-run security conference in New Delhi / NCR. Bring your research, learn hands-on and meet the people behind the tools.",
+    sub: "A community-run security conference in New Delhi / NCR.",
+    invitation: "Bring your research, learn hands-on and meet the people behind the tools.",
     cta: { label: "Event updates", href: "https://bsidesdelhi.com/" },
     secondary: { label: "Explore the CTF", href: "#about" },
     organiser: "Local volunteers. Security community.",
@@ -151,9 +152,14 @@ export const content = {
     note: "A community-run security conference in New Delhi / NCR.",
     links: [
       { label: "Official site", href: "https://bsidesdelhi.com/" },
-      { label: "Instagram", href: "https://instagram.com/securitybsidesdelhi" },
       { label: "Contact", href: "mailto:poc@bsidesdelhi.com" },
       { label: "Rules", href: "/#rules" },
+    ],
+    socialLinks: [
+      { icon: "instagram", label: "Instagram", href: "https://instagram.com/securitybsidesdelhi" },
+      { icon: "github", label: "GitHub", href: "https://github.com/soul-abhi/bsides", accessibleLabel: "GitHub website repository" },
+      { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/security-bsides-delhi" },
+      { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@BSidesDelhi" },
     ],
     attribution: "No intelligence-agency affiliation.",
     disclaimer: "Fictional scenario. Isolated cyber-range. Event details await organiser confirmation.",
