@@ -11,15 +11,20 @@
   font: 400 12px/1 var(--font-jetbrains-mono), monospace;
 }
 
+.intro[data-playing] {
+  display: block;
+  animation: exit 520ms 3.35s cubic-bezier(.45, 0, .5, 1) forwards;
+}
+
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not(:has(:target)) .intro:not([hidden]) {
+  html:not(:has(:target)) .intro:not([data-playing]):not([hidden]) {
     display: block;
     animation: dismiss 0s 4.4s forwards;
   }
+}
 
-  html:not(:has(:target)) .intro[data-playing]:not([hidden]) {
-    animation: exit 520ms 3.35s cubic-bezier(.45, 0, .5, 1) forwards;
-  }
+@keyframes dismiss {
+  to { visibility: hidden; }
 }
 
 .intro canvas {
@@ -91,10 +96,6 @@
 
 @keyframes exit {
   to { opacity: 0; visibility: hidden; }
-}
-
-@keyframes dismiss {
-  to { visibility: hidden; }
 }
 
 /* Keep the covered WebGL stage offscreen until the title settles. Its

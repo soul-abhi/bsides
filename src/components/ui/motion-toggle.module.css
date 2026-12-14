@@ -1,0 +1,10 @@
+.toggle {
+  min-height: 44px;
+  color: #ccc;
+  font: 500 11px/1.35 var(--font-jetbrains-mono), monospace;
+  text-align: end;
+  cursor: pointer;
+}
+
+.toggle:hover { color: #fff; text-decoration: underline; }
+.toggle:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }

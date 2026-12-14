@@ -10,6 +10,8 @@ import { useGSAP } from "@gsap/react";
 import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { sampleMetroCinematic } from "@/lib/metro-cinematic";
 import type { DelhiProgress } from "./delhi-scene";
+import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
+import { MotionToggle } from "@/components/ui/motion-toggle";
 import styles from "./delhi-cinematic.module.css";
 
 const DelhiScene = dynamic(() => import("./delhi-scene"), { ssr: false });
@@ -44,9 +46,8 @@ export default function DelhiCinematic() {
   }, []);
 
   useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      if (media.matches) { setEnabled(false); setMode("static"); return; }
+      if (siteReducesMotion()) { setEnabled(false); setMode("static"); return; }
       const probe = document.createElement("canvas");
       const context = probe.getContext("webgl2");
       if (!context) { fail(); return; }
@@ -55,8 +56,7 @@ export default function DelhiCinematic() {
       setEnabled(true);
     };
     update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    return subscribeSiteMotion(update);
   }, [fail]);
 
   useGSAP(() => {
@@ -91,9 +91,12 @@ export default function DelhiCinematic() {
         {enabled && <div className={styles.canvas} aria-hidden="true"><SceneBoundary onFailure={fail}><DelhiScene progress={progress} onReady={ready} onFailure={fail} onFrame={updateHud} /></SceneBoundary></div>}
         <header className={styles.header}>
           <Link href="/" className={styles.brand}>BSides Delhi</Link>
-          <a href="#site-footer" className={styles.skip} onClick={() => {
-            if (mode === "loading") staticView();
-          }}>Skip journey</a>
+          <div className={styles.headerActions}>
+            <MotionToggle />
+            <a href="#site-footer" className={styles.skip} onClick={() => {
+              if (mode === "loading") staticView();
+            }}>Skip journey</a>
+          </div>
         </header>
         <div className={styles.copy}>
           <h1>{mode === "ready" ? current.title : "The Metro journey"}</h1>

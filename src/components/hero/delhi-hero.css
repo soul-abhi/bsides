@@ -35,6 +35,7 @@
   font: 500 clamp(11px, 1.05vw, 14px)/1.4 var(--signal-mono);
 }
 .landing-nav__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.landing-nav__links:has([data-motion-toggle]) { display: grid; justify-items: end; gap: 0; }
 .landing-nav__links a:hover { color: #c4c4c4; }
 @media (prefers-reduced-motion: no-preference) {
   .landing-nav__links svg { transition: transform 180ms ease; }
@@ -83,8 +84,12 @@
     }
   }
 
-  @media (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-    .dh-title { animation: dh-gradient-flow 6s ease-in-out infinite alternate; }
+  @media (forced-colors: none) {
+    :root[data-site-motion="enabled"] .dh-title { animation: dh-gradient-flow 6s ease-in-out infinite alternate; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dh-title { animation: dh-gradient-flow 6s ease-in-out infinite alternate; }
+    }
   }
 }
 

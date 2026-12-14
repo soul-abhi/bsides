@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import styles from "./ascii-field.module.css";
 import { CELL_HEIGHT, CELL_WIDTH, createAsciiFlow, type Brush, type Point } from "./ascii-flow";
 
@@ -39,7 +40,6 @@ export function AsciiField({ className = "", sweep = true }: { className?: strin
     const ctx: CanvasRenderingContext2D = context;
 
     const glyphs = makeGlyphs();
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let flow: ReturnType<typeof createAsciiFlow> | undefined;
     let seeds = new Float32Array(0);
     let columns = 0;
@@ -141,7 +141,7 @@ export function AsciiField({ className = "", sweep = true }: { className?: strin
 
     function sync() {
       cancelAnimationFrame(frame);
-      if (visible && !motion.matches && !document.hidden) {
+      if (visible && !siteReducesMotion() && !document.hidden) {
         resize();
         last = performance.now();
         frame = requestAnimationFrame(tick);
@@ -161,7 +161,7 @@ export function AsciiField({ className = "", sweep = true }: { className?: strin
     size.observe(canvas);
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("visibilitychange", sync);
-    motion.addEventListener("change", sync);
+    const unsubscribe = subscribeSiteMotion(sync);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -169,7 +169,7 @@ export function AsciiField({ className = "", sweep = true }: { className?: strin
       size.disconnect();
       window.removeEventListener("pointermove", move);
       document.removeEventListener("visibilitychange", sync);
-      motion.removeEventListener("change", sync);
+      unsubscribe();
     };
   }, [sweep]);
 
