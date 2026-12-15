@@ -7,7 +7,6 @@ import { Component, type MouseEvent, type ReactNode, useCallback, useEffect, use
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { DelhiProgress } from "@/components/cinematic/delhi-scene";
 import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { holdPageScroll } from "@/lib/scroll-lock";
@@ -200,7 +199,7 @@ export function MetroCinematicSection() {
   }, { dependencies: [mode], scope: root, revertOnUpdate: true });
 
   return (
-    <section ref={root} id="metro-cinematic" className={styles.root} data-mode={mode} aria-labelledby="metro-cinematic-title">
+    <section ref={root} id="metro-cinematic" className={styles.root} data-mode={mode} aria-label="Metro journey">
       <div ref={stage} className={styles.stage}>
         <div className={styles.fallback} aria-hidden="true">
           <Image src="/media/delhi-street-map.webp" alt="" fill sizes="100vw" className={styles.map} />
@@ -212,19 +211,12 @@ export function MetroCinematicSection() {
             </SceneBoundary>
           </div>
         )}
-        <div className={styles.header}>
-          <span>Supreme Court → Indraprastha</span>
-          <a className={styles.skip} href="#site-footer" onClick={leaveJourney}>Skip journey</a>
-        </div>
-        <div className={styles.copy}>
-          <h2 id="metro-cinematic-title">The Metro journey</h2>
-          {mode === "ready" && <p className={styles.detail}>{METRO_CHAPTERS[0].detail}</p>}
-          {mode === "loading" && (
-            <p className={styles.detail} role="status">
-              {holding ? "Loading the 3D journey. Scrolling resumes when it’s ready." : "Preparing the 3D journey…"}
-            </p>
-          )}
-        </div>
+        <a className={styles.skip} href="#site-footer" onClick={leaveJourney}>Skip journey</a>
+        {mode === "loading" && (
+          <p className={styles.loading} role="status">
+            {holding ? "Loading the 3D journey. Scrolling resumes when it’s ready." : "Preparing the 3D journey…"}
+          </p>
+        )}
         <a className={styles.journeyArrow} href="#hero" onClick={leaveJourney} aria-label="Return to the hero">
           <ArrowUp size={22} strokeWidth={1.7} aria-hidden="true" />
         </a>

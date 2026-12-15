@@ -87,6 +87,7 @@ export default function DelhiCinematic() {
     footer.scrollIntoView({ behavior: "instant", block: "start" });
   };
   const current = METRO_CHAPTERS[chapter];
+  const detail = mode === "ready" ? current.detail : mode === "loading" ? "Loading the Metro journey…" : undefined;
 
   return (
     <main ref={root} className={styles.root} data-mode={mode} data-chapter={chapter}>
@@ -104,10 +105,10 @@ export default function DelhiCinematic() {
         </header>
         <div className={styles.copy}>
           <h1>{mode === "ready" ? current.title : "The Metro journey"}</h1>
-          <p className={styles.detail} aria-live="polite">{mode === "ready" ? current.detail : mode === "loading" ? "Loading the Metro journey…" : "Supreme Court → Indraprastha"}</p>
+          {detail && <p className={styles.detail} aria-live="polite">{detail}</p>}
           <noscript><p className={styles.detail}>JavaScript is disabled. The static Delhi map is available; the 3D journey requires JavaScript.</p></noscript>
         </div>
-        {mode === "ready" && chapter > 0 && (
+        {mode === "ready" && chapter > 0 && current.detail && (
           <p className={styles.sceneCaption} aria-live="polite">{current.detail}</p>
         )}
         {mode === "ready" && (

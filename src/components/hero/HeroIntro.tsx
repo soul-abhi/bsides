@@ -68,8 +68,7 @@ export function HeroIntro() {
     >
       <canvas ref={canvas} aria-hidden="true" />
       <div ref={title} className={styles.title} aria-hidden="true">
-        <p>BSIDES DELHI</p>
-        <span>{content.event.edition}</span>
+        <p>BSIDES DELHI {content.event.edition}</p>
       </div>
       <button className={styles.skip} type="button" onClick={() => setDone(true)}>Skip intro</button>
     </div>

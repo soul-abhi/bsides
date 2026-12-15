@@ -5,14 +5,8 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Pencerio;
-  src: url("https://cdn.fontshare.com/wf/JHTMMCH42STA2QSQ6HJIQLXVF5XYKGE2/U7SO7OYKWR7QDMUV5H3TFNDGCROM57MD/G56XYV46EA2SFVLDSUV5YAPQZC3YE3ID.woff2") format("woff2");
-  font-weight: 50;
-  font-display: swap;
-}
-
 .footer {
+  --footer-display: Tanker, system-ui, sans-serif;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -37,7 +31,7 @@
 .footer-inner > :not(.footer-ascii-field) { position: relative; }
 
 .footer-title {
-  font: 400 clamp(44px, 7vw, 100px)/1 Tanker, system-ui, sans-serif;
+  font: 400 clamp(44px, 7vw, 100px)/1 var(--footer-display);
 }
 .footer-note {
   margin-top: 16px;
@@ -85,9 +79,6 @@
   font: 400 12px/1.6 var(--signal-mono);
 }
 .footer a:hover { color: #fff; }
-.footer-map summary { cursor: pointer; }
-.footer-map summary:hover { color: #fff; }
-.footer-map a { display: block; padding-top: 10px; }
 
 .footer-skyline {
   position: relative;
@@ -101,24 +92,15 @@
   grid-area: 2 / 1;
   align-self: start;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
   padding-block-start: min(6vw, 84px);
   padding-inline: clamp(22px, 5.5vw, 84px);
   color: #eee;
-  font: 400 13px/1.5 system-ui, sans-serif;
+  font: 400 clamp(16px, 1.7vw, 24px)/1.2 var(--footer-display);
+  letter-spacing: .035em;
   text-shadow: 0 1px 3px #000, 0 0 8px #000;
-}
-
-.footer-signature span {
-  color: #fff;
-  font: 50 clamp(27px, 3.5vw, 40px)/1.2 Pencerio, cursive;
-  -webkit-text-stroke: 0.35px currentColor;
 }
 
 @media (max-width: 660px) {

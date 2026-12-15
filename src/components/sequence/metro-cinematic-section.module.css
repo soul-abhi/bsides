@@ -49,18 +49,10 @@
   filter: grayscale(1);
 }
 
-.header {
-  position: absolute;
-  inset: 26px 40px auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: clamp(11px, 1.2vw, 14px);
-  z-index: 10;
-}
-
 .skip {
+  position: absolute;
+  inset: 26px 40px auto auto;
+  z-index: 10;
   display: inline-flex;
   align-items: center;
   font-size: 11px;
@@ -73,27 +65,10 @@
   text-align: right;
 }
 
-.copy {
+.loading {
   position: absolute;
   inset: auto 40px 100px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
   z-index: 10;
-}
-
-.copy h2 {
-  font-size: clamp(28px, 4vw, 48px);
-  line-height: 1.1;
-  font-weight: 300;
-  font-family: var(--font-cormorant), serif;
-  letter-spacing: -0.03em;
-  color: var(--signal);
-  max-width: 720px;
-}
-
-.detail {
   font-size: 14px;
   line-height: 1.7;
   color: var(--signal-body);
@@ -133,10 +108,8 @@
 .journeyArrow:hover svg { transform: translateY(-2px); }
 
 @media (max-width: 640px) {
-  .header, .copy { inset-inline: 16px; }
-  .header { gap: 12px; }
-  .copy h2 { font-size: clamp(28px, 8vw, 36px); }
-  .detail { font-size: 12px; }
+  .skip { right: 16px; }
+  .loading { inset-inline: 16px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

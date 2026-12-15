@@ -35,22 +35,10 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
               {label}
             </a>
           ))}
-          {onJourneyPage ? (
-            <Link href="/">Conference home</Link>
-          ) : (
-            <Link href="/cinematic" prefetch={false}>Full Metro journey</Link>
-          )}
+          {onJourneyPage && <Link href="/">Conference home</Link>}
         </nav>
         <div className="footer-credits">
           <span>© {new Date().getFullYear()} BSides Delhi</span>
-          <details className="footer-map">
-            <summary>Map credits</summary>
-            <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors / ODbL</a>
-            <a href="/media/delhi/corridor-sources.json">Blue Line sources</a>
-            <a href="/media/delhi/corridor.json.gz" download>Blue Line data (ODbL)</a>
-            <a href="/media/delhi/sources.json">Delhi map sources</a>
-            <a href="/media/delhi/source-geometry.json.gz" download>Delhi map data (ODbL)</a>
-          </details>
         </div>
       </div>
       <Image
@@ -62,9 +50,7 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
         quality={90}
         sizes="100vw"
       />
-      <p className="footer-signature">
-        made by love &amp; team <span>bsides delhi</span>
-      </p>
+      <p className="footer-signature">Made with love by the BSides Delhi team.</p>
     </footer>
   );
 }

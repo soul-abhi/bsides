@@ -48,7 +48,7 @@ function sampleTitle(title: HTMLElement, particles: Particle[], scale: number) {
   if (!ctx || !plate.height) return;
   ctx.textAlign = "center";
   ctx.fillStyle = "white";
-  for (const line of title.querySelectorAll<HTMLElement>("p, span")) {
+  for (const line of title.querySelectorAll<HTMLElement>("p")) {
     const style = getComputedStyle(line);
     const text = line.textContent ?? "";
     const spacing = parseFloat(style.letterSpacing) / scale;

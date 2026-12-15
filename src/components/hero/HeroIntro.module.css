@@ -49,28 +49,9 @@
 
 .title p {
   margin: 0;
-  padding-left: .19em;
-  font: 500 calc(var(--scene) * .083)/1.1 var(--font-cormorant), Georgia, serif;
-  letter-spacing: .19em;
+  font: 700 min(calc(var(--scene) * .083), 7.8vw)/1.1 var(--font-chakra-petch), sans-serif;
+  letter-spacing: -.045em;
   white-space: nowrap;
-}
-
-.title span {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.4em;
-  margin-top: calc(var(--scene) * .018);
-  font-size: clamp(11px, calc(var(--scene) * .015), 17px);
-  letter-spacing: .42em;
-  padding-left: .42em;
-}
-
-.title span::before, .title span::after {
-  content: "";
-  height: 1px;
-  width: calc(var(--scene) * .075);
-  background: #d51620;
 }
 
 .skip {
