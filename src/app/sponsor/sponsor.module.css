@@ -126,7 +126,7 @@
   aspect-ratio: 160 / 88;
   background-image: url("/media/sponsor-preview-logos.webp");
   background-repeat: no-repeat;
-  filter: blur(1px) brightness(1.18);
+  filter: blur(clamp(4px, .45vw, 7px)) brightness(1.18);
 }
 
 @media (max-width: 900px) {
