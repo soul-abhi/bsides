@@ -26,7 +26,7 @@
   min-height: 105px;
   align-items: center;
 }
-.landing-nav__brand img { width: 100%; height: auto; filter: grayscale(1); }
+.landing-nav__brand img { width: 100%; height: auto; }
 .landing-nav__links {
   display: grid;
   justify-items: end;

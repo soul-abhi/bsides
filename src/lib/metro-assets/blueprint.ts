@@ -84,10 +84,7 @@ export function signTexture(lines: { text: string; size: number; weight?: string
   if (logo) {
     const logoWidth = width * 0.28;
     const logoHeight = logoWidth * logo.naturalHeight / logo.naturalWidth;
-    ctx.save();
-    ctx.filter = "grayscale(1)";
     ctx.drawImage(logo, width * 0.04, (height - logoHeight) / 2, logoWidth, logoHeight);
-    ctx.restore();
     textLeft = width * 0.36;
   }
   const textWidth = width - textLeft - 30;

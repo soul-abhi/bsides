@@ -161,7 +161,7 @@ export const content = {
     note: "A community-run security conference in New Delhi / NCR.",
     links: [
       { label: "Official site", href: "https://bsidesdelhi.com/" },
-      { label: "Contact", href: `mailto:${contactEmail}` },
+      { label: contactEmail, href: `mailto:${contactEmail}` },
       { label: "Rules", href: "/#rules" },
     ],
     socialLinks: [

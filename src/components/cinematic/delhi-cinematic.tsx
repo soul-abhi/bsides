@@ -10,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { sampleMetroCinematic } from "@/lib/metro-cinematic";
 import type { DelhiProgress } from "./delhi-scene";
+import { BrandEmblem } from "@/components/hero/BrandEmblem";
 import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { supportsMetroWebGL } from "@/lib/metro-webgl";
 import { MotionToggle } from "@/components/ui/motion-toggle";
@@ -97,7 +98,9 @@ export default function DelhiCinematic() {
         </div>
         {enabled && <div className={styles.canvas} aria-hidden="true"><SceneBoundary onFailure={fail}><DelhiScene progress={progress} onReady={ready} onFailure={fail} onFrame={updateHud} /></SceneBoundary></div>}
         <header className={styles.header}>
-          <Link href="/" className={styles.brand}>BSides Delhi</Link>
+          <Link href="/" className={styles.brand} aria-label="BSides Delhi home">
+            <BrandEmblem height={38} />
+          </Link>
           <div className={styles.headerActions}>
             <MotionToggle />
             <a href="#site-footer" className={styles.skip} onClick={skipJourney}>Skip journey</a>
