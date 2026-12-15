@@ -2,13 +2,13 @@
 .stage { position: relative; width: 100%; max-width: 100vw; height: 100svh; overflow: hidden; isolation: isolate; background: #000; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 85%), transparent 15%, transparent 76%, rgb(0 0 0 / 90%)); }
 .canvas, .fallback { position: absolute; inset: 0; z-index: -2; }
-.canvas { filter: grayscale(1); opacity: 0; transition: opacity 700ms ease; }
+.canvas { opacity: 0; transition: opacity 700ms ease; }
 .root[data-mode="ready"] .canvas { opacity: 1; }
 .root[data-mode="ready"] .fallback { visibility: hidden; }
 .map { object-fit: cover; opacity: 0.32; filter: grayscale(1); }
 .header { position: absolute; inset: 26px 40px auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .headerActions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 16px; }
-.brand { font-size: 16px; letter-spacing: -0.04em; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
 .skip, .hud button { font-size: 11px; min-height: 44px; padding: 12px 0; cursor: pointer; }
 .skip:hover, .hud button:hover { color: var(--signal); opacity: 0.85; }
 .copy { position: absolute; left: 40px; bottom: 190px; max-width: 590px; pointer-events: none; text-shadow: 0 2px 24px #000; }
@@ -24,7 +24,6 @@
 .chapters button[aria-current] { color: var(--signal); }
 @media (max-width: 700px) {
   .header { inset: 15px 20px auto; }
-  .brand { font-size: 13px; }
   .copy { left: 20px; right: 20px; bottom: 205px; }
   .copy h1 { font-size: clamp(42px, 10vw, 64px); max-width: 390px; }
   .hud { inset: auto 20px 15px; font-size: 9px; }

@@ -36,7 +36,6 @@
   opacity: 0;
   transition: opacity 320ms ease;
   pointer-events: none;
-  filter: grayscale(1);
 }
 
 .root[data-mode="ready"] .canvas {
