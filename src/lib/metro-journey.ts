@@ -6,7 +6,7 @@ export const JOURNEY_STAGES = [
   { id: "station", label: "Station", title: "Find your connection.", description: "Research, ideas and people take the same platform.", progress: 0.36 },
   { id: "train", label: "Train", title: "Move together.", description: "A shared journey towards the next gathering.", progress: 0.56 },
   { id: "platform", label: "Platform", title: "The next stop.", description: "The train arrives before its doors open.", progress: 0.78 },
-  { id: "gathering", label: "BSides", title: "See you in Delhi.", description: "BSides Delhi is coming soon. Date and venue remain TBA.", progress: 0.94 },
+  { id: "gathering", label: "BSides", title: "See you in Delhi.", description: "The journey ends with the BSides Delhi conference announcement.", progress: 0.94 },
 ] as const;
 
 export type MetroSample = {

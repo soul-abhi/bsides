@@ -1,4 +1,5 @@
 import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from "three";
+import { content } from "@/content/site";
 import { BlueprintBuilder, signPlane, signTexture, type Triple } from "./blueprint";
 import { railPose, STATIONS } from "../metro-cinematic";
 
@@ -147,9 +148,14 @@ export function createMetroStation(index: number, noticeBoardLogo?: HTMLImageEle
   }
   display.box([5.2, 0.035, 0.08], [5.6, 3.86, 28.84]);
   root.add(display.finish());
-  const boardTexture = signTexture([{ text: "DELHI METRO", size: 38 }, { text: "COMING SOON", size: 110, weight: "bold" }, { text: "BSIDES DELHI 2027", size: 42 }], 1536, 560, true, noticeBoardLogo);
+  const { event } = content;
+  const boardTexture = signTexture([
+    { text: event.name.toUpperCase(), size: 52 },
+    { text: event.date.toUpperCase(), size: 83, weight: "bold" },
+    { text: `VENUE: ${event.venue}`, size: 42 },
+  ], 1536, 560, true, noticeBoardLogo);
   const board = signPlane(boardTexture, 5.35, 1.9, [5.6, 4.8, 28.805]);
-  board.name = "COMING-SOON:physical-dot-matrix";
+  board.name = "conference-announcement:physical-dot-matrix";
   root.add(board);
   const indicator = new Mesh(new PlaneGeometry(0.08, 0.035), new MeshBasicMaterial({ color: "#ffffff" }));
   indicator.position.set(8.12, 3.89, 28.84); indicator.rotation.y = Math.PI; root.add(indicator);

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { content } from "@/content/site";
 import { JOURNEY_STAGES, sampleMetroJourney } from "@/lib/metro-journey";
 import { observeMotionVisibility } from "@/lib/motion-visibility";
 import type { MetroScene } from "@/lib/metro-scene";
@@ -213,9 +214,9 @@ export function MetroJourney({ children, mapImage }: { children: ReactNode; mapI
         </div>
         <div ref={board} className="metro-journey__board" aria-hidden="true">
           <span>THE NEXT GATHERING</span>
-          <strong>BSides Delhi</strong>
-          <em>Coming soon.</em>
-          <span>Date &amp; venue TBA</span>
+          <strong>{content.event.name}</strong>
+          <em><time dateTime={content.event.dateISO}>{content.event.date}</time></em>
+          <span>Venue: {content.event.venue}</span>
         </div>
         <div className="metro-journey__caption">
           <div className="metro-journey__story">

@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getImageProps } from "next/image";
+import { content } from "@/content/site";
 import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { startParticles } from "./intro-particles";
 import styles from "./HeroIntro.module.css";
@@ -68,7 +69,7 @@ export function HeroIntro() {
       <canvas ref={canvas} aria-hidden="true" />
       <div ref={title} className={styles.title} aria-hidden="true">
         <p>BSIDES DELHI</p>
-        <span>2027</span>
+        <span>{content.event.edition}</span>
       </div>
       <button className={styles.skip} type="button" onClick={() => setDone(true)}>Skip intro</button>
     </div>

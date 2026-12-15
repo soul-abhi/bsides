@@ -10,6 +10,7 @@ import { createMetroStation } from "@/lib/metro-assets/station";
 import { createElevatedRailway } from "@/lib/metro-assets/railway";
 import { createCorridorGeography, createYamuna, type CorridorData } from "@/lib/metro-assets/geography";
 import { disposeBlueprint } from "@/lib/metro-assets/blueprint";
+import { metroWebGLOptions } from "@/lib/metro-webgl";
 import manifest from "../../../public/media/delhi/manifest.json";
 
 export type DelhiProgress = { current: number; invalidate: (() => void) | null };
@@ -192,7 +193,7 @@ export default function DelhiScene({ maxDpr = 1.25, ...props }: SceneProps) {
 
   return (
     <Canvas frameloop="demand" dpr={[1, maxDpr]} flat camera={{ position: [-8500, 70000, 14000], near: 1, far: 400000, fov: 47 }}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }} aria-label="Delhi Metro architectural cinematic" fallback={null}>
+      gl={metroWebGLOptions} aria-label="Delhi Metro architectural cinematic" fallback={null}>
       <color attach="background" args={["#000000"]} />
       <fog attach="fog" args={["#000000", 60000, 300000]} />
       <Suspense fallback={null}>

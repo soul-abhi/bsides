@@ -84,17 +84,24 @@ export const missionStages = [
   },
 ] as const;
 
+const event = {
+  name: "BSides Delhi 2027",
+  edition: "’27",
+  date: "March 27th, 2027",
+  dateISO: "2027-03-27",
+  location: "New Delhi / NCR",
+  venue: "TBA",
+  organiser: { before: "Organised by the best in the", keyword: "HACKER", after: "community" },
+  programme: ["Talks", "Workshops", "Trainings", "Villages", "CTFs", "CXO Panel"],
+  website: "https://bsidesdelhi.com/",
+  directory: "https://bsides.org/chapters/",
+  programmeNote: "The CTF below is a proposed programme, not a confirmed BSides Delhi announcement. Dates, team limits and format require organiser confirmation.",
+} as const;
+
 export const content = {
   wordmark: { first: "BSides", second: "Delhi" },
 
-  event: {
-    date: "To be announced",
-    location: "New Delhi / NCR",
-    venue: "Exact venue to be announced",
-    website: "https://bsidesdelhi.com/",
-    directory: "https://bsides.org/chapters/",
-    programmeNote: "The CTF below is a proposed programme, not a confirmed BSides Delhi announcement. Dates, team limits and format require organiser confirmation.",
-  },
+  event,
 
   ingress: {
     transmission: "New Delhi. Independent by design.",
@@ -134,8 +141,8 @@ export const content = {
   },
 
   schedule: [
-    { title: "BSides Delhi", when: "Date to be announced", description: "Event details await organiser confirmation. Follow the official chapter website for announcements." },
-    { title: "New Delhi / NCR", when: "Venue to be announced", description: "The exact venue, travel details and accessibility information will come from the local organising team." },
+    { title: event.name, when: event.date, description: "Follow the official chapter website for programme announcements." },
+    { title: event.location, when: `Venue: ${event.venue}`, description: "The exact venue, travel details and accessibility information will come from the local organising team." },
     { title: "CTF registration", when: "Proposed / not open", description: "Team registration and eligibility will be published once the CTF programme is confirmed." },
     { title: "Online qualifier", when: "Proposed / date pending", description: "The proposed first round is a 24-hour Jeopardy qualifier, with 15 teams advancing." },
     { title: "Attack-Defence final", when: "Proposed / date pending", description: "The proposed final takes place in person on an isolated cyber-range. No public network is in scope." },
@@ -162,6 +169,6 @@ export const content = {
       { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@BSidesDelhi" },
     ],
     attribution: "No intelligence-agency affiliation.",
-    disclaimer: "Fictional scenario. Isolated cyber-range. Event details await organiser confirmation.",
+    disclaimer: "Fictional scenario. Isolated cyber-range. CTF details await organiser confirmation.",
   },
 } as const;

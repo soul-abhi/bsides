@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "The Metro Journey | BSides Delhi 2027",
-  description: "A scroll-controlled blueprint journey from Delhi to the Blue Line: station, train, elevated tracks and a coming-soon reveal. Reference-based architecture, real OSM geography. Venue TBA.",
+  description: "A scroll-controlled journey through Delhi’s Blue Line that ends with the BSides Delhi 2027 announcement.",
 };
 
 export default function CinematicPage() {

@@ -77,7 +77,7 @@ test("the 3D enhancement has local assets, demand rendering, cleanup and motion 
   assert.match(component, /webglcontextlost/);
   assert.match(component, /revertOnUpdate: true/);
   assert.match(component, /Skip journey/);
-  assert.match(component, /Coming soon\./);
+  assert.match(component, /<time dateTime=\{content\.event\.dateISO\}>\{content\.event\.date\}<\/time>/);
   assert.doesNotMatch(scene, /https?:\/\/|setAnimationLoop|requestAnimationFrame|OrbitControls/);
   assert.match(scene, /dispose/);
 });

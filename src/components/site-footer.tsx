@@ -12,8 +12,8 @@ export function SiteFooter({ onJourneyPage = false }: { onJourneyPage?: boolean 
       <div className="footer-inner">
         <AsciiField className="footer-ascii-field" sweep={false} />
         <div>
-          <h2 id="footer-title" className="footer-title"><Link href="/">BSides Delhi</Link></h2>
-          <p className="footer-note">A community-run security conference in New Delhi.</p>
+          <h2 id="footer-title" className="footer-title"><Link href="/">BSides Delhi {content.event.edition}</Link></h2>
+          <p className="footer-note"><time dateTime={content.event.dateISO}>{content.event.date}</time> · Venue: {content.event.venue}</p>
           <nav className="footer-socials" aria-label="Social media">
             {content.footer.socialLinks.map((social) => (
               <a

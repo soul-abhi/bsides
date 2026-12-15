@@ -11,6 +11,7 @@ import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { DelhiProgress } from "@/components/cinematic/delhi-scene";
 import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
 import { holdPageScroll } from "@/lib/scroll-lock";
+import { supportsMetroWebGL } from "@/lib/metro-webgl";
 import styles from "./metro-cinematic-section.module.css";
 
 const DelhiScene = dynamic(() => import("@/components/cinematic/delhi-scene"), { ssr: false });
@@ -34,7 +35,7 @@ export function MetroCinematicSection() {
   // Set only when the gate releases on purpose (timeout or skip link), so a
   // cancelled or superseded lock does not immediately re-engage.
   const gaveUp = useRef(false);
-  const [mode, setMode] = useState<"idle" | "loading" | "ready" | "static" | "failed">("idle");
+  const [mode, setMode] = useState<"checking" | "idle" | "loading" | "ready" | "static" | "failed">("checking");
   const [held, setHeld] = useState(false);
   const enabled = mode === "loading" || mode === "ready";
   const holding = held && mode === "loading";
@@ -53,7 +54,7 @@ export function MetroCinematicSection() {
     if (!target) return;
     event.preventDefault();
     giveUp();
-    if (mode === "idle" || mode === "loading") setMode("static");
+    if (mode === "checking" || mode === "idle" || mode === "loading") setMode("static");
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: "instant", block: "start" });
@@ -81,15 +82,15 @@ export function MetroCinematicSection() {
   useEffect(() => {
     const apply = () => {
       progress.current.invalidate = null;
-      setMode(siteReducesMotion() ? "static" : "idle");
+      if (siteReducesMotion() || !supportsMetroWebGL()) {
+        release();
+        setMode("static");
+        return;
+      }
+      setMode("idle");
     };
-    const onChange = () => {
-      // A lock held mid-load is released if the visitor switches to reduced motion.
-      if (siteReducesMotion()) release();
-      apply();
-    };
-    if (siteReducesMotion()) apply();
-    return subscribeSiteMotion(onChange);
+    apply();
+    return subscribeSiteMotion(apply);
   }, [release]);
 
   // Keep the 3D scene's first render out of the poster animation. An early

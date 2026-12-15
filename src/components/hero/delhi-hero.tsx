@@ -2,14 +2,16 @@
 
 import localFont from "next/font/local";
 import Image from "next/image";
-import { useCallback, useState } from "react";
+import { Fragment, useCallback, useState } from "react";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
 import { AsciiField } from "@/components/ui/ascii-field";
+import { EventDateScratch } from "./event-date-scratch";
 import HalftoneReveal from "./HalftoneReveal";
 import { HeroIntro } from "./HeroIntro";
 
 const SKULL = "/media/crimson-binary-skull.webp";
+const { event, wordmark } = content;
 
 const chakraPetch = localFont({
   src: [
@@ -22,7 +24,9 @@ const chakraPetch = localFont({
 
 export function DelhiHero() {
   const [skullReady, setSkullReady] = useState(false);
+  const [organiserRevealed, setOrganiserRevealed] = useState(false);
   const markSkullReady = useCallback(() => setSkullReady(true), []);
+
   preload(SKULL, { as: "image", crossOrigin: "anonymous" });
 
   return (
@@ -32,26 +36,45 @@ export function DelhiHero() {
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
-            <h1 id="hero-title" className="dh-title">{content.ingress.headline}</h1>
+            <h1 id="hero-title" className="dh-title" aria-label={event.name}>
+              {`${wordmark.first} ${wordmark.second} ${event.edition}`}
+            </h1>
 
-            <div className="dh-introduction">
-              <p>{content.ingress.sub} {content.ingress.invitation}</p>
-            </div>
+            <p className="dh-introduction">
+              {event.organiser.before}{" "}
+              <button
+                type="button"
+                className="dh-organiser-word"
+                aria-label={`Reveal ${event.organiser.keyword}`}
+                aria-pressed={organiserRevealed}
+                onClick={() => setOrganiserRevealed(revealed => !revealed)}
+              >
+                <span className="dh-organiser-mask" aria-hidden="true">******</span>
+                <span className="dh-organiser-keyword" aria-hidden="true">{event.organiser.keyword}</span>
+              </button>{" "}
+              {event.organiser.after}
+            </p>
 
             <dl className="dh-meta">
               <div>
                 <dt>Date</dt>
-                <dd>{content.event.date}</dd>
+                <dd><EventDateScratch /></dd>
               </div>
               <div>
                 <dt>Venue</dt>
-                <dd>New Delhi / NCR</dd>
-              </div>
-              <div>
-                <dt>Format</dt>
-                <dd className="dh-meta-format">Talks · Workshops · CTF</dd>
+                <dd>{event.venue}</dd>
               </div>
             </dl>
+            <div className="dh-programme">
+              <h2>Programme</h2>
+              <p>
+                {event.programme.map((item, index) => (
+                  <Fragment key={item}>
+                    {index > 0 && ", "}<span>{item}</span>
+                  </Fragment>
+                ))}{" "}<span>and much more.</span>
+              </p>
+            </div>
           </div>
 
           <div className="dh-stage" data-skull-ready={skullReady}>
