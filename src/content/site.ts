@@ -1,5 +1,7 @@
 export type SequenceContent = typeof content;
 
+export const contactEmail = "poc@bsidesdelhi.com";
+
 export const delhiLocations = [
   { name: "Connaught Place", code: "CP", area: "Central Delhi", latitude: 28.6315, longitude: 77.2167, description: "The circles of Connaught Place sit at the centre of New Delhi. Start here, then trace the city north towards Old Delhi or south towards the ridge." },
   { name: "Old Delhi", code: "OLD", area: "Shahjahanabad", latitude: 28.6562, longitude: 77.2410, description: "The Red Fort and Chandni Chowk anchor Delhi's historic walled city. On the satellite image, its dense street pattern contrasts with the broad avenues of New Delhi." },
@@ -159,12 +161,12 @@ export const content = {
     note: "A community-run security conference in New Delhi / NCR.",
     links: [
       { label: "Official site", href: "https://bsidesdelhi.com/" },
-      { label: "Contact", href: "mailto:poc@bsidesdelhi.com" },
+      { label: "Contact", href: `mailto:${contactEmail}` },
       { label: "Rules", href: "/#rules" },
     ],
     socialLinks: [
       { icon: "instagram", label: "Instagram", href: "https://instagram.com/securitybsidesdelhi" },
-      { icon: "github", label: "GitHub", href: "https://github.com/soul-abhi/bsides", accessibleLabel: "GitHub website repository" },
+      { icon: "github", label: "GitHub", href: "https://github.com/BSides-Delhi", accessibleLabel: "BSides Delhi on GitHub" },
       { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/security-bsides-delhi" },
       { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@BSidesDelhi" },
     ],

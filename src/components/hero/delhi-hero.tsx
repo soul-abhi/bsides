@@ -1,26 +1,17 @@
 "use client";
 
-import localFont from "next/font/local";
 import Image from "next/image";
 import { Fragment, useCallback, useState } from "react";
 import { preload } from "react-dom";
 import { content } from "@/content/site";
 import { AsciiField } from "@/components/ui/ascii-field";
+import { chakraPetch } from "@/fonts/chakra-petch";
 import { EventDateScratch } from "./event-date-scratch";
 import HalftoneReveal from "./HalftoneReveal";
 import { HeroIntro } from "./HeroIntro";
 
 const SKULL = "/media/crimson-binary-skull.webp";
 const { event, wordmark } = content;
-
-const chakraPetch = localFont({
-  src: [
-    { path: "../../fonts/ChakraPetch-Regular.woff2", weight: "400" },
-    { path: "../../fonts/ChakraPetch-Bold.woff2", weight: "700" },
-  ],
-  variable: "--font-chakra-petch",
-  display: "swap",
-});
 
 export function DelhiHero() {
   const [skullReady, setSkullReady] = useState(false);
@@ -36,7 +27,7 @@ export function DelhiHero() {
       <div className="dh-main">
         <div className="dh-grid">
           <div className="dh-copy">
-            <h1 id="hero-title" className="dh-title" aria-label={event.name}>
+            <h1 id="hero-title" className="hero-display dh-title" aria-label={event.name}>
               {`${wordmark.first} ${wordmark.second} ${event.edition}`}
             </h1>
 

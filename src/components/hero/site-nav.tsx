@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
 import { MotionToggle } from "@/components/ui/motion-toggle";
 import { BrandEmblem } from "./BrandEmblem";
 
-export function SiteNav() {
+export function SiteNav({ onSponsorsPage = false }: { onSponsorsPage?: boolean }) {
   return (
     <header className="landing-nav">
       <a href="#main-content" className="signal-skip">Skip to content</a>
@@ -12,9 +11,11 @@ export function SiteNav() {
           <BrandEmblem height={94} />
         </Link>
         <nav className="landing-nav__links" aria-label="Primary">
-          <a href="#metro-cinematic">
-            Metro journey <ArrowDown size={16} aria-hidden="true" />
-          </a>
+          <div className="landing-nav__destinations">
+            <Link href="/sponsor" aria-current={onSponsorsPage ? "page" : undefined}>
+              Call for Sponsors
+            </Link>
+          </div>
           <MotionToggle />
         </nav>
       </div>
