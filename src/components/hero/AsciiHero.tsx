@@ -26,7 +26,7 @@ export function AsciiHero() {
             {content.ingress.secondary.label}<span aria-hidden="true"> [v]</span>
           </a>
         </div>
-        <p className={styles.scope}>DATE + VENUE TBA / CTF PROGRAMME PROPOSED</p>
+        <p className={styles.scope}><time dateTime={content.event.dateISO}>{content.event.date}</time> / Venue: {content.event.venue}</p>
       </div>
     </section>
   );

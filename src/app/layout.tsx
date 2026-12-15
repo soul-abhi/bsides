@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { DisplayFont } from "@/components/display-font";
+import { content } from "@/content/site";
 import "./globals.css";
 import "./signal.css";
 import "./readability.css";
@@ -28,8 +29,8 @@ const jetbrains = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "BSides Delhi | Security Community",
-  description: "Community-run security talks, workshops, villages and capture the flag in New Delhi / NCR. Event date and venue TBA; CTF programme proposed.",
+  title: `${content.event.name} | Security Community`,
+  description: `${content.event.date} in ${content.event.location}. Venue: ${content.event.venue}. ${content.event.programme.join(", ")} and much more.`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

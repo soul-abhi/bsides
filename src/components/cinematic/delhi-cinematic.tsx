@@ -11,6 +11,7 @@ import METRO_CHAPTERS from "@/content/metro-chapters.json";
 import type { sampleMetroCinematic } from "@/lib/metro-cinematic";
 import type { DelhiProgress } from "./delhi-scene";
 import { siteReducesMotion, subscribeSiteMotion } from "@/lib/site-motion";
+import { supportsMetroWebGL } from "@/lib/metro-webgl";
 import { MotionToggle } from "@/components/ui/motion-toggle";
 import styles from "./delhi-cinematic.module.css";
 
@@ -47,17 +48,13 @@ export default function DelhiCinematic() {
 
   useEffect(() => {
     const update = () => {
-      if (siteReducesMotion()) { setEnabled(false); setMode("static"); return; }
-      const probe = document.createElement("canvas");
-      const context = probe.getContext("webgl2");
-      if (!context) { fail(); return; }
-      context.getExtension("WEBGL_lose_context")?.loseContext();
+      if (siteReducesMotion() || !supportsMetroWebGL()) { setEnabled(false); setMode("static"); return; }
       setMode("loading");
       setEnabled(true);
     };
     update();
     return subscribeSiteMotion(update);
-  }, [fail]);
+  }, []);
 
   useGSAP(() => {
     if (!enabled || mode !== "ready" || !root.current || !stage.current) return;

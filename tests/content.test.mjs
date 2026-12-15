@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { content, delhiLocations, missionStages } from "../src/content/site.ts";
 
-test("the event remains TBA and the competition remains proposed", () => {
-  assert.equal(content.event.date, "To be announced");
-  assert.equal(content.event.venue, "Exact venue to be announced");
+test("the conference has a date, its venue is TBA, and the competition remains proposed", () => {
+  assert.equal(content.event.date, "March 27th, 2027");
+  assert.equal(content.event.dateISO, "2027-03-27");
+  assert.equal(content.event.venue, "TBA");
   assert.match(content.event.programmeNote, /proposed programme, not a confirmed/);
   assert.match(content.schedule.find(item => item.title === "CTF registration").when, /not open/);
   assert.match(content.footer.attribution, /No intelligence-agency affiliation/);

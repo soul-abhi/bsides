@@ -22,7 +22,7 @@ export function CommunityNetwork() {
         <p>BSides Delhi brings the security community together in New Delhi / NCR. Research talks, hands-on learning and the people behind the tools—all in one place.</p>
       </div>
       <div className="signal-community__programme">
-        <span>Research talks</span><span>Hands-on workshops</span><span>Security villages</span><span>Capture the flag</span>
+        {content.event.programme.map(item => <span key={item}>{item}</span>)}
       </div>
       <MetroJourney mapImage={map.image}>
       <figure className="delhi-event-map" aria-describedby="delhi-map-note">
@@ -40,13 +40,13 @@ export function CommunityNetwork() {
           <span className="delhi-event-map__city-note" aria-hidden="true">NEW DELHI / NATIONAL CAPITAL REGION</span>
         </div>
         <figcaption className="delhi-event-map__caption">
-          <p id="delhi-map-note">{map.event.note} Dates and exact venue await organiser confirmation.</p>
+          <p id="delhi-map-note">{map.event.note}</p>
           <a href={map.source} target="_blank" rel="noopener noreferrer">Map data © OpenStreetMap contributors</a>
         </figcaption>
       </figure>
       </MetroJourney>
       <p className="metro-journey__disclaimer">An illustrative journey through Delhi&apos;s metro—not a confirmed event route, station or venue. <a href={map.source} target="_blank" rel="noopener noreferrer">Map data © OpenStreetMap contributors</a>.</p>
-      <div id="delhi-announcement" tabIndex={-1} className="delhi-event-map__details"><p><span className="signal-eyebrow">BSIDES DELHI / COMING SOON</span>New Delhi / NCR<span className="delhi-event-map__status">Date and venue to be announced</span></p><a className="signal-text-link" href={content.event.website} target="_blank" rel="noopener noreferrer">Official event updates <span aria-hidden="true">↗</span></a></div>
+      <div id="delhi-announcement" tabIndex={-1} className="delhi-event-map__details"><p><span className="signal-eyebrow">{content.event.name}</span>{content.event.location}<span className="delhi-event-map__status"><time dateTime={content.event.dateISO}>{content.event.date}</time> · Venue: {content.event.venue}</span></p><a className="signal-text-link" href={content.event.website} target="_blank" rel="noopener noreferrer">Official event updates <span aria-hidden="true">↗</span></a></div>
     </section>
   );
 }
