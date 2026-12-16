@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { DisplayFont } from "@/components/display-font";
+import { VisitTracker } from "@/components/visit-tracker";
 import { content } from "@/content/site";
 import "./globals.css";
 import "./signal.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${cormorant.variable} ${jetbrains.variable}`}>
       <body>
         <DisplayFont />
+        <VisitTracker />
         {children}
       </body>
     </html>
