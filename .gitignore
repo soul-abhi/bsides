@@ -4,3 +4,4 @@ out/
 *.tsbuildinfo
 .env*
 npm-debug.log*
+.env.local*
