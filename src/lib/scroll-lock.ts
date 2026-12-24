@@ -60,11 +60,18 @@ export function holdPageScroll(targetY?: number) {
   const blockKeys = (event: KeyboardEvent) => {
     const target = event.target as HTMLElement | null;
     if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    // Space activates a focused button rather than scrolling.
+    if (event.key === " " && target?.closest("button, summary")) return;
     if (SCROLL_KEYS.has(event.key)) event.preventDefault();
   };
   window.addEventListener("wheel", block, { passive: false });
   window.addEventListener("touchmove", block, { passive: false });
   window.addEventListener("keydown", blockKeys);
+  // Anchor links, focus moves and scroll restoration ignore overflow: hidden.
+  const stay = () => {
+    if (targetY !== undefined && Math.abs(window.scrollY - targetY) > 1) window.scrollTo({ top: targetY, behavior: "instant" });
+  };
+  window.addEventListener("scroll", stay, { passive: true });
   let active = true;
   return () => {
     if (!active) return;
@@ -72,6 +79,7 @@ export function holdPageScroll(targetY?: number) {
     window.removeEventListener("wheel", block);
     window.removeEventListener("touchmove", block);
     window.removeEventListener("keydown", blockKeys);
+    window.removeEventListener("scroll", stay);
     releaseStyles();
     if (targetY !== undefined) window.scrollTo({ top: targetY, behavior: "instant" });
   };
