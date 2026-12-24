@@ -162,7 +162,7 @@ export const content = {
     links: [
       { label: "Official site", href: "https://bsidesdelhi.com/" },
       { label: contactEmail, href: `mailto:${contactEmail}` },
-      { label: "+91 99907 64234", href: "tel:+919990764234" },
+      { label: "+91 93549 03996", href: "tel:+919354903996" },
       { label: "Rules", href: "/#rules" },
     ],
     socialLinks: [
