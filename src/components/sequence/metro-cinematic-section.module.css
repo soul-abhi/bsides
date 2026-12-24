@@ -74,6 +74,20 @@
   max-width: 520px;
 }
 
+.hold {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  margin: 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid #454545;
+  background: #000;
+  color: var(--signal-body);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .journeyArrow {
   position: absolute;
   right: clamp(16px, 3vw, 40px);

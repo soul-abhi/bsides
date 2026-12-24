@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
-import { Component, type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Component, type MouseEvent, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -18,6 +19,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const SCROLL_SCREENS = { compact: 5, wide: 9 };
 const SCRUB_SECONDS = 0.18;
+// Upper bound on the load hold, so a stalled download cannot trap the visitor.
+const HOLD_LIMIT_MS = 30000;
+const HELD_HASHES = new Set(["", "#hero", "#main-content", "#metro-cinematic"]);
 
 class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -30,130 +34,60 @@ export function MetroCinematicSection() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef<DelhiProgress>({ current: 0, invalidate: null });
-  const releaseHold = useRef<(() => void) | null>(null);
-  // Set only when the gate releases on purpose (timeout or skip link), so a
-  // cancelled or superseded lock does not immediately re-engage.
-  const gaveUp = useRef(false);
-  const [mode, setMode] = useState<"checking" | "idle" | "loading" | "ready" | "static" | "failed">("checking");
+  const [mode, setMode] = useState<"checking" | "loading" | "ready" | "static" | "failed">("checking");
   const [held, setHeld] = useState(false);
   const enabled = mode === "loading" || mode === "ready";
   const holding = held && mode === "loading";
-  const release = useCallback(() => {
-    releaseHold.current?.();
-    releaseHold.current = null;
-    setHeld(false);
-  }, []);
-  const giveUp = useCallback(() => {
-    gaveUp.current = true;
-    release();
-  }, [release]);
   const leaveJourney = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
     event.preventDefault();
-    giveUp();
-    if (mode === "checking" || mode === "idle" || mode === "loading") setMode("static");
+    // The hold must be gone before the page can move to the target.
+    flushSync(() => {
+      setHeld(false);
+      setMode(current => current === "checking" || current === "loading" ? "static" : current);
+    });
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: "instant", block: "start" });
   };
-  // Latch synchronously from the scroll handler so momentum, keyboard jumps and
-  // in-page anchors cannot carry the visitor past the stage before the lock
-  // effect would have run. Re-entrant calls are cheap no-ops while locked.
-  const engageHold = useCallback((targetY: number) => {
-    if (gaveUp.current || releaseHold.current) return;
-    releaseHold.current = holdPageScroll(targetY);
-    setHeld(true);
-    setMode(current => current === "idle" ? "loading" : current);
-  }, []);
   const ready = useCallback((invalidate: () => void) => {
     progress.current.invalidate = invalidate;
-    release();
     setMode(current => current === "loading" ? "ready" : current);
-  }, [release]);
+  }, []);
   const fail = useCallback(() => {
     progress.current.invalidate = null;
-    release();
     setMode(current => current === "loading" || current === "ready" ? "failed" : current);
-  }, [release]);
+  }, []);
 
   useEffect(() => {
     const apply = () => {
-      progress.current.invalidate = null;
       if (siteReducesMotion() || !supportsMetroWebGL()) {
-        release();
+        progress.current.invalidate = null;
         setMode("static");
         return;
       }
-      setMode("idle");
+      // Hold unless the visitor deep-linked elsewhere or is already past the journey.
+      const rect = stage.current?.getBoundingClientRect();
+      setHeld(HELD_HASHES.has(window.location.hash) && rect !== undefined && rect.bottom > 0);
+      setMode(current => current === "ready" ? current : "loading");
     };
     apply();
     return subscribeSiteMotion(apply);
-  }, [release]);
-
-  // Keep the 3D scene's first render out of the poster animation. An early
-  // scroll still starts loading immediately.
-  useEffect(() => {
-    if (mode !== "idle" || siteReducesMotion()) return;
-    const start = () => setMode(current => current === "idle" ? "loading" : current);
-    const onScroll = () => { if (window.scrollY > 24) start(); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    // Respect data-saver: only warm in the background when the visitor hasn't
-    // asked the browser to conserve bandwidth.
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    const warmup = saveData ? undefined : window.setTimeout(start, 3250);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(warmup);
-    };
-  }, [mode]);
-
-  // Gate the journey. While it is still loading, the visitor is stopped on the
-  // section's first frame rather than being allowed to scroll through an empty
-  // stage. The handler latches the moment the stage's start reaches the
-  // viewport top, from either idle or loading. Scrolling back up, or scrolling
-  // down from below the section, is never intercepted.
-  useEffect(() => {
-    if (mode !== "idle" && mode !== "loading") return;
-    if (siteReducesMotion()) return;
-    const element = stage.current;
-    if (!element) return;
-
-    let lastY = window.scrollY;
-    const check = () => {
-      const y = window.scrollY;
-      const movingDown = y >= lastY;
-      lastY = y;
-      if (!movingDown) return;
-      const rect = element.getBoundingClientRect();
-      // The stage must have reached the top of the viewport while some of it is
-      // still on screen. A visitor who has reached the footer stays there.
-      if (rect.top > 0 || rect.bottom <= 0) return;
-      engageHold(y + rect.top);
-    };
-
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, [mode, engageHold]);
-
-  // Never trap a visitor behind a stalled download.
-  useEffect(() => {
-    if (!held) return;
-    const timer = window.setTimeout(giveUp, 12000);
-    return () => window.clearTimeout(timer);
-  }, [held, giveUp]);
-
-  // Release the lock on unmount.
-  useEffect(() => () => {
-    releaseHold.current?.();
-    releaseHold.current = null;
   }, []);
+
+  // Keep the visitor on the hero until the journey can be scrolled. A layout
+  // effect, so the lock is released before the scroll pin is measured.
+  useLayoutEffect(() => {
+    if (!holding) return;
+    const release = holdPageScroll(0);
+    const timer = window.setTimeout(() => setMode(current => current === "loading" ? "static" : current), HOLD_LIMIT_MS);
+    return () => {
+      window.clearTimeout(timer);
+      release();
+    };
+  }, [holding]);
 
   useGSAP((_context, contextSafe) => {
     const section = root.current;
@@ -212,15 +146,17 @@ export function MetroCinematicSection() {
           </div>
         )}
         <a className={styles.skip} href="#site-footer" onClick={leaveJourney}>Skip journey</a>
-        {mode === "loading" && (
-          <p className={styles.loading} role="status">
-            {holding ? "Loading the 3D journey. Scrolling resumes when it’s ready." : "Preparing the 3D journey…"}
-          </p>
+        {mode === "loading" && !holding && (
+          <p className={styles.loading} role="status">Preparing the 3D journey…</p>
         )}
         <a className={styles.journeyArrow} href="#hero" onClick={leaveJourney} aria-label="Return to the hero">
           <ArrowUp size={22} strokeWidth={1.7} aria-hidden="true" />
         </a>
       </div>
+      {/* Outside the stage: it is below the fold while the hero is held. */}
+      {holding && (
+        <p className={styles.hold} role="status">Loading the 3D journey. Scrolling resumes when it’s ready.</p>
+      )}
     </section>
   );
 }
