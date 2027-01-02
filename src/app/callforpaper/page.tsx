@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 export default function CallForPaperPage() {
   return (
     <>
-      <SiteNav />
+      <SiteNav onPapersPage />
       <main id="main-content" tabIndex={-1} className={`${shared.page} ${chakraPetch.variable}`}>
         <section className={shared.hero} aria-labelledby="cfp-title">
           <KineticGrid className={shared.kineticGrid} />

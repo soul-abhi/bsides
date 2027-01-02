@@ -1,0 +1,32 @@
+/* Page frame, heading and button come from sponsor.module.css. */
+
+.section { border-top: 1px solid #343434; }
+
+.lead {
+  max-width: 34ch;
+  margin-top: 22px;
+  color: #e6e6e6;
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.section .cta { min-height: 52px; font-size: 14px; }
+
+.details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  gap: 6px 24px;
+  padding-block: 20px;
+  border-top: 1px solid #343434;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.details > div:last-child { border-bottom: 1px solid #343434; }
+.details dt { font-weight: 700; }
+.details dd { max-width: 46ch; color: #d6d6d6; text-wrap: pretty; }
+
+@media (max-width: 570px) {
+  .details > div { grid-template-columns: minmax(0, 1fr); }
+}
